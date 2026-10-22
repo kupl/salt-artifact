@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-10-19T14:05:21.305598+00:00",
+  "raw_evaluations": 12,
+  "normalized_evaluations": 12,
+  "completed_invocations": 3814,
+  "all_model_queries_frozen": true,
+  "initial_static_and_freeze_once_per_project": true,
+  "compressed_context_and_static_filling_retained": true,
+  "evaluation_and_usage_totals_consistent": true,
+  "all_invocations_token_usage_recorded": true,
+  "unrecorded_attempts": [],
+  "elapsed_wall_seconds": 117090.551583
+}

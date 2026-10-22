@@ -1,0 +1,20 @@
+{
+  "eligible_files_total": 43,
+  "parse_failures": {},
+  "project": "black",
+  "python_files_total": 58,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "scripts/diff_shades_gha_helper.py",
+    "src/black/comments.py",
+    "src/black/linegen.py",
+    "src/black/trans.py",
+    "src/blib2to3/pygram.py"
+  ],
+  "selected_files_total": 5,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 5
+}

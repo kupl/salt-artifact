@@ -1,0 +1,22 @@
+{
+  "eligible_files_total": 70,
+  "parse_failures": {},
+  "project": "rich",
+  "python_files_total": 82,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "rich/_windows_renderer.py",
+    "rich/color_triplet.py",
+    "rich/live.py",
+    "rich/palette.py",
+    "rich/protocol.py",
+    "rich/styled.py",
+    "rich/tree.py"
+  ],
+  "selected_files_total": 7,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 7
+}

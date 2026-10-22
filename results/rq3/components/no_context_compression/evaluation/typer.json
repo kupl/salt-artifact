@@ -1,0 +1,1082 @@
+{
+  "project": "typer",
+  "n_funcs": 149,
+  "total": 698,
+  "total_possible": 698,
+  "exact_correct": 546,
+  "base_correct": 638,
+  "exact_acc": 0.7822349570200573,
+  "base_acc": 0.9140401146131805,
+  "exact_precision": 0.7822,
+  "base_precision": 0.914,
+  "exact_recall": 0.7822,
+  "base_recall": 0.914,
+  "coverage": 1.0,
+  "wrong": [
+    {
+      "file": "typer/utils.py",
+      "function": "_split_annotation_from_typer_annotations",
+      "param": "return",
+      "gt_type": "tuple[type, list[typer.models.ParameterInfo]]",
+      "pred_type": "tuple[Any, list[typer.models.ParameterInfo]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_install_completion_arguments",
+      "param": "return",
+      "gt_type": "tuple[click.Parameter, click.Parameter]",
+      "pred_type": "tuple[Union[typer.core.TyperArgument, typer.core.TyperOption], Union[typer.core.TyperArgument, typer.core.TyperOption]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.__init__",
+      "param": "context_settings",
+      "gt_type": "Union[None, dict]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.callback",
+      "param": "context_settings",
+      "gt_type": "Union[None, dict]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.callback",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.command",
+      "param": "context_settings",
+      "gt_type": "Union[None, dict]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.command",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.add_typer",
+      "param": "context_settings",
+      "gt_type": "Union[None, dict]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "Typer.add_typer",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_params_convertors_ctx_param_name_from_function",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "typer.models.CommandFunctionType"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_params_convertors_ctx_param_name_from_function",
+      "param": "return",
+      "gt_type": "tuple[list[Union[click.Argument, click.Option]], dict[str, Any], Union[None, str]]",
+      "pred_type": "tuple[list[Union[typer.core.TyperArgument, typer.core.TyperOption]], dict[str, Callable[[], Any]], Union[None, str]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_command_from_info",
+      "param": "rich_markup_mode",
+      "gt_type": "typer.core.MarkupMode",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "determine_type_convertor",
+      "param": "type_",
+      "gt_type": "Any",
+      "pred_type": "type"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "param_path_convertor",
+      "param": "value",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, pathlib.Path, str]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_enum_convertor",
+      "param": "return",
+      "gt_type": "Callable[[], Any]",
+      "pred_type": "Callable[[], Union[None, enum.Enum]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_list_convertor",
+      "param": "default_value",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_tuple_convertor",
+      "param": "types",
+      "gt_type": "Sequence",
+      "pred_type": "tuple[Any, typer.models.Required]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_tuple_convertor",
+      "param": "return",
+      "gt_type": "Callable[[Union[None, tuple[Any, ...]]], Union[None, tuple[Any, ...]]]",
+      "pred_type": "Callable[[Union[None, tuple[Any, typer.models.Required]]], Union[None, tuple[Any, typer.models.Required]]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_callback",
+      "param": "params",
+      "gt_type": "Sequence[click.Parameter]",
+      "pred_type": "list[Union[typer.core.TyperArgument, typer.core.TyperOption]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_callback",
+      "param": "convertors",
+      "gt_type": "Union[None, dict[str, Callable[[str], Any]]]",
+      "pred_type": "Union[dict[str, Callable[[], Any]], None]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_click_type",
+      "param": "annotation",
+      "gt_type": "Any",
+      "pred_type": "Union[tuple[type, typer.models.Required], type]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "lenient_issubclass",
+      "param": "class_or_tuple",
+      "gt_type": "Union[typer.models.AnyType, tuple[typer.models.AnyType, ...]]",
+      "pred_type": "Union[tuple[type, typer.models.Required], type]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_click_param",
+      "param": "return",
+      "gt_type": "tuple[Union[click.Argument, click.Option], Any]",
+      "pred_type": "tuple[Union[typer.core.TyperArgument, typer.core.TyperOption], Union[None, Callable[[], Any]]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_param_callback",
+      "param": "convertor",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_param_callback",
+      "param": "return",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "BashComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "ZshComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "FishComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "PowerShellComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_typing.py",
+      "function": "is_union",
+      "param": "tp",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/_typing.py",
+      "function": "is_none_type",
+      "param": "type_",
+      "gt_type": "Any",
+      "pred_type": "type"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "default",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "parser",
+      "gt_type": "Union[None, Callable[[str], Any]]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "click_type",
+      "gt_type": "Union[None, click.ParamType]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "confirmation_prompt",
+      "gt_type": "bool",
+      "pred_type": "Union[bool, str]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "min",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "max",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "errors",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "path_type",
+      "gt_type": "Union[None, type[bytes], type[str]]",
+      "pred_type": "Union[None, Callable[[str], Any]]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "typer.models.OptionInfo"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "default",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "autocompletion",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, list, Any], Any]]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "parser",
+      "gt_type": "Union[None, Callable[[str], Any]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "click_type",
+      "gt_type": "Union[None, click.ParamType]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "min",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "max",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "errors",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "path_type",
+      "gt_type": "Union[None, type[bytes], type[str]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "typer.models.ArgumentInfo"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_typer_param_setup_autocompletion_compat",
+      "param": "autocompletion",
+      "gt_type": "Union[None, Callable[[click.Context, list[str], str], list[Union[str, tuple[str, str]]]]]",
+      "pred_type": "Union[None, Callable[[click.Context, list, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_get_default_string",
+      "param": "obj",
+      "gt_type": "Union[TyperArgument, TyperOption]",
+      "pred_type": "click.core.Parameter"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_get_default_string",
+      "param": "default_value",
+      "gt_type": "Union[Any, str, Callable[..., Any], list, tuple[Any, ...]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_extract_default_help_str",
+      "param": "obj",
+      "gt_type": "Union[TyperArgument, TyperOption]",
+      "pred_type": "click.core.Parameter"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_extract_default_help_str",
+      "param": "return",
+      "gt_type": "Union[Any, None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "param_decls",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "type",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "default",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[Context, Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str, Sequence[str]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument._get_default_string",
+      "param": "default_value",
+      "gt_type": "Union[Any, str, Callable[..., Any], list, tuple[Any, ...]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument._extract_default_help_str",
+      "param": "return",
+      "gt_type": "Union[Any, None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "param_decls",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "type",
+      "gt_type": "Union[Any, None, click.types.ParamType]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "default",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.core.Context, click.core.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str, Sequence[str]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "autocompletion",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, list, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption._get_default_string",
+      "param": "default_value",
+      "gt_type": "Union[Any, str, Callable[..., Any], list, tuple[Any, ...]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperOption._extract_default_help_str",
+      "param": "return",
+      "gt_type": "Union[Any, None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_typer_main_shell_completion",
+      "param": "ctx_args",
+      "gt_type": "MutableMapping[str, Any]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperCommand.__init__",
+      "param": "deprecated",
+      "gt_type": "bool",
+      "pred_type": "Union[bool, str]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperCommand.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperCommand._main_shell_completion",
+      "param": "ctx_args",
+      "gt_type": "MutableMapping[str, Any]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperGroup.__init__",
+      "param": "commands",
+      "gt_type": "Union[None, dict[str, click.Command], Sequence[click.Command]]",
+      "pred_type": "Union[dict[str, click.core.Command], None]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperGroup.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperGroup._main_shell_completion",
+      "param": "ctx_args",
+      "gt_type": "MutableMapping[str, Any]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "typer/rich_utils.py",
+      "function": "_get_help_text",
+      "param": "obj",
+      "gt_type": "Union[click.Command, click.Group]",
+      "pred_type": "click.Command"
+    },
+    {
+      "file": "typer/rich_utils.py",
+      "function": "_get_parameter_help",
+      "param": "param",
+      "gt_type": "Union[click.Argument, click.Option, click.Parameter]",
+      "pred_type": "click.core.Parameter"
+    },
+    {
+      "file": "typer/rich_utils.py",
+      "function": "_print_options_panel",
+      "param": "params",
+      "gt_type": "Union[list[click.Argument], list[click.Option]]",
+      "pred_type": "Iterable[Union[click.Argument, click.Option]]"
+    },
+    {
+      "file": "typer/rich_utils.py",
+      "function": "rich_format_help",
+      "param": "obj",
+      "gt_type": "Union[click.Command, click.Group]",
+      "pred_type": "click.Command"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "install_callback",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "Union[bool, str]"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "show_callback",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "Union[bool, str]"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "_install_completion_placeholder_function",
+      "param": "install_completion",
+      "gt_type": "bool",
+      "pred_type": "click.Option"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "_install_completion_placeholder_function",
+      "param": "show_completion",
+      "gt_type": "bool",
+      "pred_type": "click.Option"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "_install_completion_placeholder_function",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "None"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "_install_completion_no_auto_placeholder_function",
+      "param": "install_completion",
+      "gt_type": "typer._completion_shared.Shells",
+      "pred_type": "click.Option"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "_install_completion_no_auto_placeholder_function",
+      "param": "show_completion",
+      "gt_type": "typer._completion_shared.Shells",
+      "pred_type": "click.Option"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "_install_completion_no_auto_placeholder_function",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "None"
+    },
+    {
+      "file": "typer/completion.py",
+      "function": "shell_complete",
+      "param": "ctx_args",
+      "gt_type": "MutableMapping[str, Any]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "Default",
+      "param": "value",
+      "gt_type": "DefaultType",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "Default",
+      "param": "return",
+      "gt_type": "DefaultType",
+      "pred_type": "DefaultPlaceholder"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "CommandInfo.__init__",
+      "param": "context_settings",
+      "gt_type": "Union[None, dict]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "CommandInfo.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "TyperInfo.__init__",
+      "param": "typer_instance",
+      "gt_type": "Union[None, typer.main.Typer]",
+      "pred_type": "typer.main.Typer"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "TyperInfo.__init__",
+      "param": "context_settings",
+      "gt_type": "Union[None, dict]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "TyperInfo.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[CommandFunctionType, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "parser",
+      "gt_type": "Union[None, Callable[[str], Any]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "click_type",
+      "gt_type": "Union[None, click.ParamType]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "min",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "max",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "formats",
+      "gt_type": "Union[None, list[str]]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "errors",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "path_type",
+      "gt_type": "Union[None, type[bytes], type[str]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ParameterInfo.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[CommandFunctionType, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "parser",
+      "gt_type": "Union[None, Callable[[str], Any]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "click_type",
+      "gt_type": "Union[None, click.ParamType]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "confirmation_prompt",
+      "gt_type": "bool",
+      "pred_type": "Union[bool, str]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "min",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "max",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "formats",
+      "gt_type": "Union[None, list[str]]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "errors",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "path_type",
+      "gt_type": "Union[None, type[bytes], type[str]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "OptionInfo.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, click.Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "shell_complete",
+      "gt_type": "Union[None, Callable[[click.Context, click.Parameter, str], Union[list[click.shell_completion.CompletionItem], list[str]]]]",
+      "pred_type": "Union[CommandFunctionType, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "parser",
+      "gt_type": "Union[None, Callable[[str], Any]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "click_type",
+      "gt_type": "Union[None, click.ParamType]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "show_default",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "min",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "max",
+      "gt_type": "Union[None, float, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "formats",
+      "gt_type": "Union[None, list[str]]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "errors",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "path_type",
+      "gt_type": "Union[None, type[bytes], type[str]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "ArgumentInfo.__init__",
+      "param": "rich_help_panel",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "typer/cli.py",
+      "function": "maybe_add_run_to_cli",
+      "param": "cli",
+      "gt_type": "click.Group",
+      "pred_type": "TyperCLIGroup"
+    },
+    {
+      "file": "typer/cli.py",
+      "function": "print_version",
+      "param": "param",
+      "gt_type": "click.Option",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "typer/cli.py",
+      "function": "callback",
+      "param": "path_or_module",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/testing.py",
+      "function": "CliRunner.invoke",
+      "param": "args",
+      "gt_type": "Union[None, str, Sequence[str]]",
+      "pred_type": "Union[None, Sequence[str]]"
+    }
+  ],
+  "covered_slots": 698
+}

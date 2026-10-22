@@ -1,0 +1,18 @@
+{
+  "eligible_files_total": 22,
+  "parse_failures": {},
+  "project": "vnpy",
+  "python_files_total": 33,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "vnpy/chart/manager.py",
+    "vnpy/trader/object.py",
+    "vnpy/trader/utility.py"
+  ],
+  "selected_files_total": 3,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 3
+}

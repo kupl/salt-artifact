@@ -1,0 +1,10 @@
+model,metric,projects,wins,ties,losses,w_plus,p_one_sided_exact,alternative,adjustment
+Gemma4,accuracy,12,11,0,1,75.0,0.001220703125,SALT benefit > 0,none
+Gemma4,llm_calls,12,12,0,0,78.0,0.000244140625,SALT benefit > 0,none
+Gemma4,total_tokens,12,12,0,0,78.0,0.000244140625,SALT benefit > 0,none
+GPT-OSS,accuracy,12,9,0,3,60.0,0.054931640625,SALT benefit > 0,none
+GPT-OSS,llm_calls,12,12,0,0,78.0,0.000244140625,SALT benefit > 0,none
+GPT-OSS,total_tokens,12,12,0,0,78.0,0.000244140625,SALT benefit > 0,none
+GLM-4.7,accuracy,12,10,0,2,74.0,0.001708984375,SALT benefit > 0,none
+GLM-4.7,llm_calls,12,12,0,0,78.0,0.000244140625,SALT benefit > 0,none
+GLM-4.7,total_tokens,12,12,0,0,78.0,0.000244140625,SALT benefit > 0,none

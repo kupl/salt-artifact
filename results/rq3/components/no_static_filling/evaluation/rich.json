@@ -1,0 +1,1733 @@
+{
+  "project": "rich",
+  "n_funcs": 866,
+  "total": 2372,
+  "total_possible": 2372,
+  "exact_correct": 2127,
+  "base_correct": 2219,
+  "exact_acc": 0.8967116357504216,
+  "base_acc": 0.9354974704890388,
+  "exact_precision": 0.8967,
+  "base_precision": 0.9355,
+  "exact_recall": 0.8967,
+  "base_recall": 0.9355,
+  "coverage": 0.9945193929173693,
+  "wrong": [
+    {
+      "file": "rich/logging.py",
+      "function": "RichHandler.__init__",
+      "param": "level",
+      "gt_type": "Union[int, str]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/logging.py",
+      "function": "RichHandler.__init__",
+      "param": "tracebacks_theme",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/logging.py",
+      "function": "RichHandler.__init__",
+      "param": "tracebacks_suppress",
+      "gt_type": "Iterable[Union[str, types.ModuleType]]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "rich/logging.py",
+      "function": "RichHandler.__init__",
+      "param": "log_time_format",
+      "gt_type": "Union[rich._log_render.FormatTimeCallable, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/logging.py",
+      "function": "RichHandler.render_message",
+      "param": "return",
+      "gt_type": "rich.console.ConsoleRenderable",
+      "pred_type": "rich.text.Text"
+    },
+    {
+      "file": "rich/logging.py",
+      "function": "RichHandler.render",
+      "param": "message_renderable",
+      "gt_type": "rich.console.ConsoleRenderable",
+      "pred_type": "rich.text.Text"
+    },
+    {
+      "file": "rich/layout.py",
+      "function": "Layout.__init__",
+      "param": "ratio",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/layout.py",
+      "function": "Layout.renderable",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "Union[Layout, _Placeholder]"
+    },
+    {
+      "file": "rich/layout.py",
+      "function": "Layout.update",
+      "param": "renderable",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "Union[Layout, _Placeholder, rich.console.RenderableType]"
+    },
+    {
+      "file": "rich/panel.py",
+      "function": "Panel.__init__",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/panel.py",
+      "function": "Panel.__init__",
+      "param": "subtitle",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/panel.py",
+      "function": "Panel.fit",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/panel.py",
+      "function": "Panel.fit",
+      "param": "subtitle",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/status.py",
+      "function": "Status.__init__",
+      "param": "spinner_style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/status.py",
+      "function": "Status.update",
+      "param": "spinner_style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/status.py",
+      "function": "Status.__rich__",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.spinner.Spinner"
+    },
+    {
+      "file": "rich/spinner.py",
+      "function": "Spinner.__init__",
+      "param": "text",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "Union[rich.text.Text, str]"
+    },
+    {
+      "file": "rich/spinner.py",
+      "function": "Spinner.render",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "Union[rich.table.Table, rich.text.Text]"
+    },
+    {
+      "file": "rich/spinner.py",
+      "function": "Spinner.update",
+      "param": "text",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "Union[rich.text.Text, str]"
+    },
+    {
+      "file": "rich/__init__.py",
+      "function": "print_json",
+      "param": "json",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/__init__.py",
+      "function": "print_json",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/__init__.py",
+      "function": "print_json",
+      "param": "indent",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/__init__.py",
+      "function": "inspect",
+      "param": "title",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/tree.py",
+      "function": "Tree.__init__",
+      "param": "guide_style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/tree.py",
+      "function": "Tree.add",
+      "param": "guide_style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/tree.py",
+      "function": "Tree.add",
+      "param": "highlight",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "Segment.get_line_length",
+      "param": "line",
+      "gt_type": "list[Segment]",
+      "pred_type": "Iterable[Segment]"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "Segment.get_shape",
+      "param": "return",
+      "gt_type": "tuple[int, int]",
+      "pred_type": "ConsoleDimensions"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "Segment.align_top",
+      "param": "style",
+      "gt_type": "rich.style.Style",
+      "pred_type": "Union[None, rich.style.Style]"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "Segment.align_bottom",
+      "param": "style",
+      "gt_type": "rich.style.Style",
+      "pred_type": "Union[None, rich.style.Style]"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "Segment.align_middle",
+      "param": "style",
+      "gt_type": "rich.style.Style",
+      "pred_type": "Union[None, rich.style.Style]"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "Segment.strip_styles",
+      "param": "segments",
+      "gt_type": "Iterable[Segment]",
+      "pred_type": "Iterable[tuple[str, Union[None, rich.style.Style], Union[None, Sequence[ControlCode]]]]"
+    },
+    {
+      "file": "rich/segment.py",
+      "function": "SegmentLines.__init__",
+      "param": "lines",
+      "gt_type": "Iterable[list[Segment]]",
+      "pred_type": "Iterable[Iterable[Segment]]"
+    },
+    {
+      "file": "rich/palette.py",
+      "function": "Palette.match",
+      "param": "color",
+      "gt_type": "tuple[int, int, int]",
+      "pred_type": "rich.color_triplet.ColorTriplet"
+    },
+    {
+      "file": "rich/palette.py",
+      "function": "ColorBox.__rich_console__",
+      "param": "console",
+      "gt_type": "rich.console.Console",
+      "pred_type": null
+    },
+    {
+      "file": "rich/palette.py",
+      "function": "ColorBox.__rich_console__",
+      "param": "options",
+      "gt_type": "rich.console.ConsoleOptions",
+      "pred_type": null
+    },
+    {
+      "file": "rich/palette.py",
+      "function": "ColorBox.__rich_console__",
+      "param": "return",
+      "gt_type": "Iterable[rich.segment.Segment]",
+      "pred_type": null
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "CodeBlock.__init__",
+      "param": "lexer_name",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "CodeBlock.__init__",
+      "param": "theme",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "Link.__init__",
+      "param": "text",
+      "gt_type": "str",
+      "pred_type": "rich.text.TextType"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "MarkdownContext.__init__",
+      "param": "inline_code_theme",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "MarkdownContext.on_text",
+      "param": "text",
+      "gt_type": "str",
+      "pred_type": "rich.text.TextType"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "Markdown.__init__",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "track",
+      "param": "sequence",
+      "gt_type": "Union[Iterable[ProgressType], Sequence[ProgressType]]",
+      "pred_type": "Iterable"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "track",
+      "param": "completed",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "track",
+      "param": "return",
+      "gt_type": "Iterable[ProgressType]",
+      "pred_type": "Iterable"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "_Reader.readinto",
+      "param": "b",
+      "gt_type": "Union[bytearray, memoryview, mmap.mmap]",
+      "pred_type": "Union[bytearray, memoryview]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "_Reader.write",
+      "param": "s",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "_Reader.writelines",
+      "param": "lines",
+      "gt_type": "Iterable",
+      "pred_type": "Iterable[bytes]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "_ReadContext.__init__",
+      "param": "reader",
+      "gt_type": "_I",
+      "pred_type": "_Reader"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "_ReadContext.__enter__",
+      "param": "return",
+      "gt_type": "_I",
+      "pred_type": "_Reader"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "wrap_file",
+      "param": "total",
+      "gt_type": "int",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "wrap_file",
+      "param": "return",
+      "gt_type": "ContextManager[BinaryIO]",
+      "pred_type": "_Reader"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "open",
+      "param": "mode",
+      "gt_type": "Union[Literal['r'], Literal['rb'], Literal['rt']]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "open",
+      "param": "total",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "open",
+      "param": "return",
+      "gt_type": "Union[ContextManager[BinaryIO], ContextManager[TextIO]]",
+      "pred_type": "Union[_Reader, io.TextIOWrapper]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "SpinnerColumn.__init__",
+      "param": "style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "rich.style.StyleType"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "SpinnerColumn.set_spinner",
+      "param": "spinner_style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "SpinnerColumn.render",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.text.Text"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "BarColumn.__init__",
+      "param": "bar_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "BarColumn.render",
+      "param": "task",
+      "gt_type": "Task",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.track",
+      "param": "sequence",
+      "gt_type": "Union[Iterable[ProgressType], Sequence[ProgressType]]",
+      "pred_type": "Iterable"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.track",
+      "param": "completed",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.track",
+      "param": "return",
+      "gt_type": "Iterable[ProgressType]",
+      "pred_type": "Iterable"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.wrap_file",
+      "param": "total",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.wrap_file",
+      "param": "return",
+      "gt_type": "BinaryIO",
+      "pred_type": "_Reader"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.open",
+      "param": "mode",
+      "gt_type": "Union[Literal['r'], Literal['rb'], Literal['rt']]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.open",
+      "param": "total",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.open",
+      "param": "return",
+      "gt_type": "Union[BinaryIO, TextIO]",
+      "pred_type": "Union[_Reader, io.TextIOWrapper]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.reset",
+      "param": "completed",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.get_renderable",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.console.Group"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.get_renderables",
+      "param": "return",
+      "gt_type": "Iterable[rich.console.RenderableType]",
+      "pred_type": "Iterable[rich.table.Table]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.__rich__",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.console.Group"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.add_task",
+      "param": "completed",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/color.py",
+      "function": "Color.from_rgb",
+      "param": "red",
+      "gt_type": "float",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/color.py",
+      "function": "Color.from_rgb",
+      "param": "green",
+      "gt_type": "float",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/color.py",
+      "function": "Color.from_rgb",
+      "param": "blue",
+      "gt_type": "float",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/pager.py",
+      "function": "SystemPager._pager",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "None"
+    },
+    {
+      "file": "rich/_loop.py",
+      "function": "loop_first",
+      "param": "return",
+      "gt_type": "Iterable[tuple[bool, T]]",
+      "pred_type": "Iterator[tuple[bool, T]]"
+    },
+    {
+      "file": "rich/_loop.py",
+      "function": "loop_last",
+      "param": "return",
+      "gt_type": "Iterable[tuple[bool, T]]",
+      "pred_type": "Iterator[tuple[bool, T]]"
+    },
+    {
+      "file": "rich/_loop.py",
+      "function": "loop_first_last",
+      "param": "return",
+      "gt_type": "Iterable[tuple[bool, bool, T]]",
+      "pred_type": "Iterator[tuple[bool, bool, T]]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "InvalidResponse.__init__",
+      "param": "message",
+      "gt_type": "rich.text.TextType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "InvalidResponse.__rich__",
+      "param": "return",
+      "gt_type": "rich.text.TextType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "PromptBase.ask",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Ellipsis, PromptType]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "PromptBase.ask",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[PromptType, str]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "PromptBase.render_default",
+      "param": "default",
+      "gt_type": "DefaultType",
+      "pred_type": "Union[PromptType, str]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "PromptBase.make_prompt",
+      "param": "default",
+      "gt_type": "DefaultType",
+      "pred_type": "Union[PromptType, str]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "PromptBase.__call__",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Ellipsis, PromptType, str]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "PromptBase.__call__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[PromptType, str]"
+    },
+    {
+      "file": "rich/prompt.py",
+      "function": "Confirm.render_default",
+      "param": "default",
+      "gt_type": "DefaultType",
+      "pred_type": "Union[bool, str]"
+    },
+    {
+      "file": "rich/live.py",
+      "function": "Live.renderable",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "Union[rich.console.RenderableType, rich.screen.Screen]"
+    },
+    {
+      "file": "rich/live.py",
+      "function": "Live.process_renderables",
+      "param": "renderables",
+      "gt_type": "list[rich.console.ConsoleRenderable]",
+      "pred_type": "list[rich.console.RenderableType]"
+    },
+    {
+      "file": "rich/live.py",
+      "function": "Live.process_renderables",
+      "param": "return",
+      "gt_type": "list[rich.console.ConsoleRenderable]",
+      "pred_type": "list[rich.console.RenderableType]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.__add__",
+      "param": "other",
+      "gt_type": "Any",
+      "pred_type": "TextType"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.__add__",
+      "param": "return",
+      "gt_type": "Text",
+      "pred_type": "Union[NotImplemented, Text]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.__eq__",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "Union[Any, bool]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.__contains__",
+      "param": "other",
+      "gt_type": "Any",
+      "pred_type": "TextType"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_markup",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_markup",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_ansi",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_ansi",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_ansi",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_ansi",
+      "param": "tab_size",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.styled",
+      "param": "text",
+      "gt_type": "str",
+      "pred_type": "TextType"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.styled",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.styled",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.assemble",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.assemble",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.assemble",
+      "param": "meta",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.plain",
+      "param": "new_text",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.plain",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.spans",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.highlight_regex",
+      "param": "style",
+      "gt_type": "Union[GetStyleCallable, None, rich.style.StyleType]",
+      "pred_type": "Union[None, rich.style.StyleType, Callable[[str], rich.style.StyleType]]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.truncate",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.align",
+      "param": "align",
+      "gt_type": "rich.align.AlignMethod",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.wrap",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.wrap",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/jupyter.py",
+      "function": "JupyterRenderable._repr_mimebundle_",
+      "param": "include",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Iterable[str]]"
+    },
+    {
+      "file": "rich/jupyter.py",
+      "function": "JupyterRenderable._repr_mimebundle_",
+      "param": "exclude",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Iterable[str]]"
+    },
+    {
+      "file": "rich/jupyter.py",
+      "function": "JupyterMixin._repr_mimebundle_",
+      "param": "include",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Iterable[str]]"
+    },
+    {
+      "file": "rich/jupyter.py",
+      "function": "JupyterMixin._repr_mimebundle_",
+      "param": "exclude",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Iterable[str]]"
+    },
+    {
+      "file": "rich/box.py",
+      "function": "Box.get_row",
+      "param": "level",
+      "gt_type": "Literal['foot', 'head', 'mid', 'row']",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/repr.py",
+      "function": "auto",
+      "param": "return",
+      "gt_type": "Union[Callable[[type[T]], type[T]], type[T]]",
+      "pred_type": "Union[type, Callable[[type], type]]"
+    },
+    {
+      "file": "rich/repr.py",
+      "function": "rich_repr",
+      "param": "return",
+      "gt_type": "Union[Callable[[type[T]], type[T]], type[T]]",
+      "pred_type": "Union[type, Callable[[type], type]]"
+    },
+    {
+      "file": "rich/repr.py",
+      "function": "Foo.__rich_repr__",
+      "param": "return",
+      "gt_type": "Result",
+      "pred_type": "Iterable[Union[str, tuple[str, dict], tuple[str, str]]]"
+    },
+    {
+      "file": "rich/_log_render.py",
+      "function": "LogRender.__init__",
+      "param": "level_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/_log_render.py",
+      "function": "LogRender.__call__",
+      "param": "renderables",
+      "gt_type": "Iterable[rich.console.ConsoleRenderable]",
+      "pred_type": "Iterable[rich.console.RenderableType]"
+    },
+    {
+      "file": "rich/_log_render.py",
+      "function": "LogRender.__call__",
+      "param": "level",
+      "gt_type": "rich.text.TextType",
+      "pred_type": "rich.console.ConsoleRenderable"
+    },
+    {
+      "file": "rich/_log_render.py",
+      "function": "LogRender.__call__",
+      "param": "path",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, rich.text.TextType]"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "_to_str",
+      "param": "size",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "_to_str",
+      "param": "precision",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "_to_str",
+      "param": "separator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "pick_unit_and_suffix",
+      "param": "size",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "pick_unit_and_suffix",
+      "param": "base",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "pick_unit_and_suffix",
+      "param": "return",
+      "gt_type": "tuple[int, str]",
+      "pred_type": "tuple[Union[float, int], str]"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "decimal",
+      "param": "size",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "decimal",
+      "param": "precision",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/filesize.py",
+      "function": "decimal",
+      "param": "separator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/json.py",
+      "function": "JSON.__init__",
+      "param": "indent",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/json.py",
+      "function": "JSON.from_data",
+      "param": "indent",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax.__init__",
+      "param": "lexer",
+      "gt_type": "Union[pygments.lexer.Lexer, str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax.__init__",
+      "param": "line_range",
+      "gt_type": "Union[None, tuple[Union[None, int], Union[None, int]]]",
+      "pred_type": "Union[None, SyntaxPosition]"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax.from_path",
+      "param": "path",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax.from_path",
+      "param": "lexer",
+      "gt_type": "Union[None, pygments.lexer.Lexer, str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax.guess_lexer",
+      "param": "path",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax.highlight",
+      "param": "line_range",
+      "gt_type": "Union[None, tuple[Union[None, int], Union[None, int]]]",
+      "pred_type": "Union[None, SyntaxPosition]"
+    },
+    {
+      "file": "rich/syntax.py",
+      "function": "Syntax._get_syntax",
+      "param": "return",
+      "gt_type": "Iterable[rich.segment.Segment]",
+      "pred_type": "rich.console.RenderResult"
+    },
+    {
+      "file": "rich/_windows_renderer.py",
+      "function": "legacy_windows_render",
+      "param": "buffer",
+      "gt_type": "Iterable[rich.segment.Segment]",
+      "pred_type": "Iterable[tuple[str, Union[None, rich.style.Style], Union[None, Sequence[rich.segment.ControlCode]]]]"
+    },
+    {
+      "file": "rich/abc.py",
+      "function": "RichRenderable.__subclasshook__",
+      "param": "other",
+      "gt_type": "type",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/_fileno.py",
+      "function": "get_fileno",
+      "param": "file_like",
+      "gt_type": "IO[str]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/_null_file.py",
+      "function": "NullFile.truncate",
+      "param": "__size",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/_null_file.py",
+      "function": "NullFile.__enter__",
+      "param": "return",
+      "gt_type": "IO[str]",
+      "pred_type": "NullFile"
+    },
+    {
+      "file": "rich/scope.py",
+      "function": "render_scope",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/scope.py",
+      "function": "render_scope",
+      "param": "return",
+      "gt_type": "rich.console.ConsoleRenderable",
+      "pred_type": "rich.panel.Panel"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "install",
+      "param": "width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "install",
+      "param": "code_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "install",
+      "param": "suppress",
+      "gt_type": "Iterable[Union[str, types.ModuleType]]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "install",
+      "param": "return",
+      "gt_type": "Callable[[type[BaseException], BaseException, Union[None, types.TracebackType]], Any]",
+      "pred_type": "Callable[[type[BaseException], BaseException, types.TracebackType], None]"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.__init__",
+      "param": "width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.__init__",
+      "param": "code_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.__init__",
+      "param": "theme",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, rich.theme.Theme]"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.__init__",
+      "param": "suppress",
+      "gt_type": "Iterable[Union[str, types.ModuleType]]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.from_exception",
+      "param": "exc_type",
+      "gt_type": "type",
+      "pred_type": "type[BaseException]"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.from_exception",
+      "param": "traceback",
+      "gt_type": "Union[None, types.TracebackType]",
+      "pred_type": "types.TracebackType"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.from_exception",
+      "param": "width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.from_exception",
+      "param": "code_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.from_exception",
+      "param": "suppress",
+      "gt_type": "Iterable[Union[str, types.ModuleType]]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "Traceback.extract",
+      "param": "traceback",
+      "gt_type": "Union[None, types.TracebackType]",
+      "pred_type": "types.TracebackType"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "bar",
+      "param": "a",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "foo",
+      "param": "a",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/padding.py",
+      "function": "Padding.__init__",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/rule.py",
+      "function": "Rule.__init__",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/_ratio.py",
+      "function": "ratio_reduce",
+      "param": "ratios",
+      "gt_type": "list[int]",
+      "pred_type": "Sequence[int]"
+    },
+    {
+      "file": "rich/_ratio.py",
+      "function": "ratio_reduce",
+      "param": "maximums",
+      "gt_type": "list[int]",
+      "pred_type": "Sequence[int]"
+    },
+    {
+      "file": "rich/_ratio.py",
+      "function": "ratio_distribute",
+      "param": "ratios",
+      "gt_type": "list[int]",
+      "pred_type": "Sequence[int]"
+    },
+    {
+      "file": "rich/_ratio.py",
+      "function": "ratio_distribute",
+      "param": "minimums",
+      "gt_type": "Union[None, list[int]]",
+      "pred_type": "Union[None, Sequence[int]]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "ConsoleOptions.update",
+      "param": "justify",
+      "gt_type": "Union[JustifyMethod, NoChange, None]",
+      "pred_type": "Union[JustifyMethod, NoChange]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "ConsoleOptions.update",
+      "param": "overflow",
+      "gt_type": "Union[NoChange, None, OverflowMethod]",
+      "pred_type": "Union[NoChange, OverflowMethod]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "ConsoleOptions.update",
+      "param": "no_wrap",
+      "gt_type": "Union[NoChange, None, bool]",
+      "pred_type": "Union[NoChange, bool]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "ConsoleOptions.update",
+      "param": "highlight",
+      "gt_type": "Union[NoChange, None, bool]",
+      "pred_type": "Union[NoChange, bool]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "ConsoleOptions.update",
+      "param": "markup",
+      "gt_type": "Union[NoChange, None, bool]",
+      "pred_type": "Union[NoChange, bool]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "group",
+      "param": "return",
+      "gt_type": "Callable[..., Callable[..., Group]]",
+      "pred_type": "Callable[[Callable[..., Iterable[RenderableType]]], Callable[..., Group]]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "RenderHook.process_renderables",
+      "param": "renderables",
+      "gt_type": "list[ConsoleRenderable]",
+      "pred_type": "list[RenderableType]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "RenderHook.process_renderables",
+      "param": "return",
+      "gt_type": "list[ConsoleRenderable]",
+      "pred_type": "list[RenderableType]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__init__",
+      "param": "color_system",
+      "gt_type": "Union[None, Literal['256', 'auto', 'standard', 'truecolor', 'windows']]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__init__",
+      "param": "log_time_format",
+      "gt_type": "Union[rich._log_render.FormatTimeCallable, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__init__",
+      "param": "highlighter",
+      "gt_type": "Union[HighlighterType, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.file",
+      "param": "new_file",
+      "gt_type": "IO[str]",
+      "pred_type": "Union[None, IO[str]]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.file",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console._buffer_index",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__exit__",
+      "param": "exc_type",
+      "gt_type": "Any",
+      "pred_type": "Union[None, type[BaseException]]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__exit__",
+      "param": "exc_value",
+      "gt_type": "Any",
+      "pred_type": "Union[BaseException, None]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__exit__",
+      "param": "traceback",
+      "gt_type": "Any",
+      "pred_type": "Union[None, types.TracebackType]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.size",
+      "param": "new_size",
+      "gt_type": "tuple[int, int]",
+      "pred_type": "ConsoleDimensions"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.size",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.width",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.height",
+      "param": "height",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.height",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.status",
+      "param": "spinner_style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console._collect_renderables",
+      "param": "return",
+      "gt_type": "list[ConsoleRenderable]",
+      "pred_type": "list[RenderableType]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.rule",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.print_json",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.print_json",
+      "param": "indent",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.update_screen",
+      "param": "region",
+      "gt_type": "Union[None, rich.region.Region]",
+      "pred_type": "Union[None, tuple[int, int, int, int]]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.print_exception",
+      "param": "width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.print_exception",
+      "param": "theme",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, rich.theme.Theme]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.print_exception",
+      "param": "suppress",
+      "gt_type": "Iterable[Union[str, types.ModuleType]]",
+      "pred_type": "tuple[BaseException, ...]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console._render_buffer",
+      "param": "buffer",
+      "gt_type": "Iterable[rich.segment.Segment]",
+      "pred_type": "list[rich.segment.Segment]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.input",
+      "param": "prompt",
+      "gt_type": "rich.text.TextType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.export_html",
+      "param": "theme",
+      "gt_type": "Union[None, rich.terminal_theme.TerminalTheme]",
+      "pred_type": "Union[None, rich.theme.Theme]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.save_html",
+      "param": "theme",
+      "gt_type": "Union[None, rich.terminal_theme.TerminalTheme]",
+      "pred_type": "Union[None, rich.theme.Theme]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.export_svg",
+      "param": "theme",
+      "gt_type": "Union[None, rich.terminal_theme.TerminalTheme]",
+      "pred_type": "Union[None, rich.theme.Theme]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.save_svg",
+      "param": "theme",
+      "gt_type": "Union[None, rich.terminal_theme.TerminalTheme]",
+      "pred_type": "Union[None, rich.theme.Theme]"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "_get_attr_fields",
+      "param": "return",
+      "gt_type": "Sequence[attr.Attribute]",
+      "pred_type": "list"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "Pretty.__init__",
+      "param": "highlighter",
+      "gt_type": "Union[None, rich.console.HighlighterType]",
+      "pred_type": "Union[None, rich.highlighter.ReprHighlighter]"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "Pretty.__init__",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "Pretty.__init__",
+      "param": "overflow",
+      "gt_type": "Union[None, rich.console.OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "Pretty.__init__",
+      "param": "no_wrap",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "_get_braces_for_defaultdict",
+      "param": "_object",
+      "gt_type": "DefaultDict",
+      "pred_type": "collections.defaultdict"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "_get_braces_for_deque",
+      "param": "_object",
+      "gt_type": "Deque",
+      "pred_type": "collections.deque"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "pprint",
+      "param": "console",
+      "gt_type": "Union[None, rich.console.Console]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "rich/containers.py",
+      "function": "Renderables.__iter__",
+      "param": "return",
+      "gt_type": "Iterable[rich.console.RenderableType]",
+      "pred_type": "Iterator[rich.console.RenderableType]"
+    },
+    {
+      "file": "rich/_inspect.py",
+      "function": "get_object_types_mro",
+      "param": "obj",
+      "gt_type": "Union[Any, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/_inspect.py",
+      "function": "get_object_types_mro_as_strings",
+      "param": "return",
+      "gt_type": "Collection[str]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "rich/_win32_console.py",
+      "function": "SetConsoleTextAttribute",
+      "param": "std_handle",
+      "gt_type": "ctypes.c_void_p",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/_win32_console.py",
+      "function": "SetConsoleTextAttribute",
+      "param": "attributes",
+      "gt_type": "ctypes.wintypes.WORD",
+      "pred_type": "Union[ctypes.c_ushort, int]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "caption",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "row_styles",
+      "gt_type": "Union[None, Iterable[rich.style.StyleType]]",
+      "pred_type": "Union[list[rich.style.StyleType], None]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "header_style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "rich.style.StyleType"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "footer_style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "rich.style.StyleType"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.expand",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.get_row_style",
+      "param": "return",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "rich.style.Style"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.padding",
+      "param": "return",
+      "gt_type": "Table",
+      "pred_type": null
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__rich_console__",
+      "param": "return",
+      "gt_type": "rich.console.RenderResult",
+      "pred_type": "Iterable[rich.segment.Segment]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table._render",
+      "param": "return",
+      "gt_type": "rich.console.RenderResult",
+      "pred_type": "Iterable[rich.segment.Segment]"
+    },
+    {
+      "file": "rich/columns.py",
+      "function": "Columns.__init__",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/progress_bar.py",
+      "function": "ProgressBar.__init__",
+      "param": "total",
+      "gt_type": "Union[None, float]",
+      "pred_type": "float"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "_Bit.__get__",
+      "param": "obj",
+      "gt_type": "Style",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "_Bit.__get__",
+      "param": "objtype",
+      "gt_type": "type[Style]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "Style.from_meta",
+      "param": "meta",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "Style._make_ansi_codes",
+      "param": "color_system",
+      "gt_type": "rich.color.ColorSystem",
+      "pred_type": "Union[None, rich.color.ColorSystem]"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "Style.pick_first",
+      "param": "return",
+      "gt_type": "StyleType",
+      "pred_type": "Style"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "Style.__eq__",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "Union[Any, bool]"
+    },
+    {
+      "file": "rich/style.py",
+      "function": "Style.__ne__",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "Union[Any, bool]"
+    }
+  ],
+  "covered_slots": 2359
+}

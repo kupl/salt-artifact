@@ -1,0 +1,13 @@
+{
+  "description": "Four return annotations were already present in the archived stripped input. Preserve them explicitly for input identity; they are excluded from newly inferred static slots. This is not a new inference rule.",
+  "projects": {
+    "pre-commit-hooks": {
+      "pre_commit_hooks/check_yaml.py": [
+        ["def _exhaust(gen):", "def _exhaust(gen) -> None:"],
+        ["def _parse_unsafe(*args, **kwargs):", "def _parse_unsafe(*args, **kwargs) -> None:"],
+        ["def _load_all(*args, **kwargs):", "def _load_all(*args, **kwargs) -> None:"],
+        ["def main(argv = None):", "def main(argv = None) -> int:"]
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "verified_at": "2026-10-18T05:18:20.784289+00:00",
+  "raw_evaluations": 12,
+  "normalized_evaluations": 12,
+  "completed_invocations": 3554,
+  "all_projects_used_full_context_and_standard_repo_map": true,
+  "static_filling_and_feedback_retained": true,
+  "no_frozen_or_shadow_analysis": true,
+  "evaluation_and_usage_totals_consistent": true,
+  "all_invocations_token_usage_recorded": true,
+  "unrecorded_attempts": [],
+  "elapsed_wall_seconds": 49850.747657
+}

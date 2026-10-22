@@ -1,0 +1,109 @@
+{
+  "project": "pre-commit-hooks",
+  "n_funcs": 104,
+  "total": 228,
+  "total_possible": 228,
+  "exact_correct": 215,
+  "base_correct": 220,
+  "exact_acc": 0.9429824561403509,
+  "base_acc": 0.9649122807017544,
+  "exact_precision": 0.943,
+  "base_precision": 0.9649,
+  "exact_recall": 0.943,
+  "base_recall": 0.9649,
+  "coverage": 1.0,
+  "wrong": [
+    {
+      "file": "pre_commit_hooks/no_commit_to_branch.py",
+      "function": "is_on_branch",
+      "param": "protected",
+      "gt_type": "AbstractSet[str]",
+      "pred_type": "frozenset[str]"
+    },
+    {
+      "file": "pre_commit_hooks/no_commit_to_branch.py",
+      "function": "is_on_branch",
+      "param": "patterns",
+      "gt_type": "AbstractSet[str]",
+      "pred_type": "frozenset[str]"
+    },
+    {
+      "file": "pre_commit_hooks/check_executables_have_shebangs.py",
+      "function": "git_ls_files",
+      "param": "return",
+      "gt_type": "Generator[GitLsFile]",
+      "pred_type": "Generator[GitLsFile, None, None]"
+    },
+    {
+      "file": "pre_commit_hooks/check_executables_have_shebangs.py",
+      "function": "has_shebang",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "bool"
+    },
+    {
+      "file": "pre_commit_hooks/removed.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "None"
+    },
+    {
+      "file": "pre_commit_hooks/check_builtin_literals.py",
+      "function": "Visitor.__init__",
+      "param": "ignore",
+      "gt_type": "Union[None, Sequence[str]]",
+      "pred_type": "Union[None, set[str]]"
+    },
+    {
+      "file": "pre_commit_hooks/check_builtin_literals.py",
+      "function": "check_file",
+      "param": "ignore",
+      "gt_type": "Union[None, Sequence[str]]",
+      "pred_type": "Union[None, set[str]]"
+    },
+    {
+      "file": "pre_commit_hooks/check_case_conflict.py",
+      "function": "directories_for",
+      "param": "files",
+      "gt_type": "set[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "pre_commit_hooks/check_json.py",
+      "function": "raise_duplicate_keys",
+      "param": "ordered_pairs",
+      "gt_type": "list[tuple[str, Any]]",
+      "pred_type": "list[tuple]"
+    },
+    {
+      "file": "pre_commit_hooks/check_json.py",
+      "function": "raise_duplicate_keys",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict"
+    },
+    {
+      "file": "pre_commit_hooks/check_yaml.py",
+      "function": "_exhaust",
+      "param": "gen",
+      "gt_type": "Generator[str]",
+      "pred_type": "Iterable"
+    },
+    {
+      "file": "pre_commit_hooks/pretty_format_json.py",
+      "function": "_get_pretty_format",
+      "param": "indent",
+      "gt_type": "str",
+      "pred_type": "Union[int, str]"
+    },
+    {
+      "file": "pre_commit_hooks/sort_simple_yaml.py",
+      "function": "first_key",
+      "param": "lines",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    }
+  ],
+  "covered_slots": 228
+}

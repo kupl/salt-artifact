@@ -1,0 +1,134 @@
+{
+  "pre-commit-hooks": {
+    "done": true,
+    "timestamp": "20260622_071630",
+    "tokens_sent": 562787,
+    "tokens_received": 64729,
+    "tokens_reasoning": 49115,
+    "llm_calls": 101,
+    "elapsed_sec": 877.5,
+    "n_fully_annotated": 104,
+    "n_total_functions": 104
+  },
+  "flake8": {
+    "done": true,
+    "timestamp": "20260622_074756",
+    "tokens_sent": 2204253,
+    "tokens_received": 152446,
+    "tokens_reasoning": 112504,
+    "llm_calls": 204,
+    "elapsed_sec": 1884.1,
+    "n_fully_annotated": 203,
+    "n_total_functions": 203
+  },
+  "typer": {
+    "done": true,
+    "timestamp": "20260622_081418",
+    "tokens_sent": 1762888,
+    "tokens_received": 137092,
+    "tokens_reasoning": 101112,
+    "llm_calls": 149,
+    "elapsed_sec": 1580.0,
+    "n_fully_annotated": 149,
+    "n_total_functions": 149
+  },
+  "private-gpt": {
+    "done": true,
+    "timestamp": "20260622_084422",
+    "tokens_sent": 2551173,
+    "tokens_received": 142558,
+    "tokens_reasoning": 107205,
+    "llm_calls": 188,
+    "elapsed_sec": 1800.8,
+    "n_fully_annotated": 184,
+    "n_total_functions": 185
+  },
+  "pre-commit": {
+    "done": true,
+    "timestamp": "20260622_093755",
+    "tokens_sent": 4990023,
+    "tokens_received": 255446,
+    "tokens_reasoning": 190050,
+    "llm_calls": 331,
+    "elapsed_sec": 3209.5,
+    "n_fully_annotated": 326,
+    "n_total_functions": 327
+  },
+  "vnpy": {
+    "done": true,
+    "timestamp": "20260622_105150",
+    "tokens_sent": 6458043,
+    "tokens_received": 272253,
+    "tokens_reasoning": 202345,
+    "llm_calls": 414,
+    "elapsed_sec": 4432.0,
+    "n_fully_annotated": 409,
+    "n_total_functions": 410
+  },
+  "flask": {
+    "done": true,
+    "timestamp": "20260622_115701",
+    "tokens_sent": 6822405,
+    "tokens_received": 313818,
+    "tokens_reasoning": 239404,
+    "llm_calls": 328,
+    "elapsed_sec": 3907.9,
+    "n_fully_annotated": 326,
+    "n_total_functions": 326
+  },
+  "fastapi": {
+    "done": true,
+    "timestamp": "20260622_130137",
+    "tokens_sent": 6144690,
+    "tokens_received": 284298,
+    "tokens_reasoning": 207183,
+    "llm_calls": 281,
+    "elapsed_sec": 3871.4,
+    "n_fully_annotated": 258,
+    "n_total_functions": 258
+  },
+  "urllib3": {
+    "done": true,
+    "timestamp": "20260622_143401",
+    "tokens_sent": 11031145,
+    "tokens_received": 365941,
+    "tokens_reasoning": 271360,
+    "llm_calls": 441,
+    "elapsed_sec": 5538.2,
+    "n_fully_annotated": 431,
+    "n_total_functions": 433
+  },
+  "poetry": {
+    "done": true,
+    "timestamp": "20260622_173345",
+    "tokens_sent": 24834528,
+    "tokens_received": 653047,
+    "tokens_reasoning": 485506,
+    "llm_calls": 872,
+    "elapsed_sec": 10775.2,
+    "n_fully_annotated": 864,
+    "n_total_functions": 865
+  },
+  "rich": {
+    "done": true,
+    "timestamp": "20260622_210201",
+    "tokens_sent": 37246008,
+    "tokens_received": 675425,
+    "tokens_reasoning": 498162,
+    "llm_calls": 885,
+    "elapsed_sec": 12481.5,
+    "n_fully_annotated": 864,
+    "n_total_functions": 865
+  },
+  "black": {
+    "done": true,
+    "timestamp": "20260623_040043",
+    "tokens_sent": 14552275,
+    "tokens_received": 452982,
+    "tokens_reasoning": 333476,
+    "llm_calls": 558,
+    "elapsed_sec": 8172.9,
+    "n_fully_annotated": 552,
+    "n_total_functions": 552
+  }
+}

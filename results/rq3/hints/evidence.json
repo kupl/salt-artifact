@@ -1,0 +1,827 @@
+{
+  "gemma_salt": {
+    "per_query": {
+      "hinted_queries": 593,
+      "status": {
+        "all_traced": 470,
+        "some_traced": 34,
+        "none_traced": 77,
+        "unresolved_target": 12
+      },
+      "fully_traced": {
+        "queries": 470,
+        "hint_tokens_median": 39,
+        "minimal_tokens_median": 195,
+        "minimal_tokens_mean": 390.46382978723403,
+        "all_call_sites_tokens_median": 488,
+        "all_call_sites_tokens_mean": 1983.2063829787235,
+        "total_hint_tokens": 22815,
+        "total_minimal_tokens": 183518,
+        "total_all_call_sites_tokens": 932107,
+        "queries_needing_code": 355
+      },
+      "fully_traced_needing_level2": {
+        "queries": 74,
+        "minimal_extra_tokens_median": 214,
+        "minimal_extra_tokens_mean": 410.3783783783784,
+        "all_call_sites_extra_tokens_median": 738,
+        "all_call_sites_extra_tokens_mean": 2133.108108108108
+      }
+    },
+    "hint_status_accuracy": {
+      "exact": {
+        "slots": 399,
+        "salt_correct": 0.9122807017543859,
+        "aider_correct": 0.8471177944862155
+      },
+      "partial": {
+        "slots": 68,
+        "salt_correct": 0.6764705882352942,
+        "aider_correct": 0.6470588235294118
+      },
+      "wrong": {
+        "slots": 405,
+        "salt_correct": 0.4024691358024691,
+        "aider_correct": 0.4345679012345679
+      },
+      "no_concrete": {
+        "slots": 1,
+        "salt_correct": 1.0,
+        "aider_correct": 1.0
+      }
+    },
+    "all_hinted": {
+      "slots": 873,
+      "outcome": {
+        "body_local": 156,
+        "1": 421,
+        "unresolved": 178,
+        "2": 81,
+        "4-6": 4,
+        "3": 20,
+        "unresolved_target": 13
+      },
+      "totals_over_traced": {
+        "traced": 682,
+        "hint_tokens": 17598,
+        "minimal_code_tokens": 277750,
+        "all_call_sites_code_tokens": 1250734
+      },
+      "needs_level2": {
+        "slots": 105,
+        "of_traced": 0.15395894428152493,
+        "hint_tokens_median": 25,
+        "min_level1_tokens_median": 217,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 243,
+        "min_extra_tokens_mean": 464.2,
+        "complete_level1_tokens_median": 418,
+        "complete_extra_funcs_median": 2,
+        "complete_extra_tokens_median": 674,
+        "complete_extra_tokens_mean": 2000.4952380952382,
+        "extra_cross_file": 77
+      },
+      "evidence_channel": {
+        "traced": 682,
+        "target_body": 156,
+        "code_already_in_salt_prompt": 166,
+        "hint_only_other_file": 289,
+        "hint_only_same_file_pruned": 71,
+        "median_min_tokens_hint_only": 491,
+        "median_complete_tokens_hint_only": 1300,
+        "depth_ge2_hint_only": 95,
+        "hint_only_callsite_hints": 231,
+        "hint_only_callee_hints": 89,
+        "hint_only_mixed_hints": 40,
+        "median_min_tokens_callsite_hint_only": 500,
+        "median_complete_tokens_callsite_hint_only": 1764,
+        "depth_ge2_callsite_hint_only": 72
+      },
+      "pct_min_depth_ge2_of_traced": 0.14914772727272727,
+      "median_hint_tokens": 25,
+      "median_min_tokens": 379,
+      "mean_min_tokens": 528.041825095057,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.5494296577946768,
+      "median_complete_tokens": 1070,
+      "mean_complete_tokens": 2377.8212927756654,
+      "median_complete_funcs": 3,
+      "pct_complete_cross_file": 0.7110266159695817,
+      "pct_cap_hit": 0.03835227272727273,
+      "aider_correct_when_min_cross_file": {
+        "n": 289,
+        "rate": 0.6782006920415224
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 237,
+        "rate": 0.6835443037974683
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 289,
+        "rate": 0.740484429065744
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 237,
+        "rate": 0.6666666666666666
+      }
+    },
+    "hint_exact_and_salt_correct": {
+      "slots": 364,
+      "outcome": {
+        "1": 157,
+        "unresolved": 114,
+        "2": 49,
+        "4-6": 4,
+        "3": 13,
+        "body_local": 21,
+        "unresolved_target": 6
+      },
+      "totals_over_traced": {
+        "traced": 244,
+        "hint_tokens": 6069,
+        "minimal_code_tokens": 118721,
+        "all_call_sites_code_tokens": 549968
+      },
+      "needs_level2": {
+        "slots": 66,
+        "of_traced": 0.27049180327868855,
+        "hint_tokens_median": 25,
+        "min_level1_tokens_median": 217,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 262,
+        "min_extra_tokens_mean": 462.1060606060606,
+        "complete_level1_tokens_median": 423,
+        "complete_extra_funcs_median": 2,
+        "complete_extra_tokens_median": 785,
+        "complete_extra_tokens_mean": 2079.3939393939395,
+        "extra_cross_file": 47
+      },
+      "evidence_channel": {
+        "traced": 244,
+        "target_body": 21,
+        "code_already_in_salt_prompt": 63,
+        "hint_only_other_file": 128,
+        "hint_only_same_file_pruned": 32,
+        "median_min_tokens_hint_only": 488,
+        "median_complete_tokens_hint_only": 1728,
+        "depth_ge2_hint_only": 61,
+        "hint_only_callsite_hints": 109,
+        "hint_only_callee_hints": 40,
+        "hint_only_mixed_hints": 11,
+        "median_min_tokens_callsite_hint_only": 613,
+        "median_complete_tokens_callsite_hint_only": 2018,
+        "depth_ge2_callsite_hint_only": 48
+      },
+      "pct_min_depth_ge2_of_traced": 0.19584569732937684,
+      "median_hint_tokens": 25,
+      "median_min_tokens": 357,
+      "mean_min_tokens": 532.3811659192825,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.5739910313901345,
+      "median_complete_tokens": 1300,
+      "mean_complete_tokens": 2466.224215246637,
+      "median_complete_funcs": 4,
+      "pct_complete_cross_file": 0.7713004484304933,
+      "pct_cap_hit": 0.032640949554896145,
+      "aider_correct_when_min_cross_file": {
+        "n": 128,
+        "rate": 0.875
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 95,
+        "rate": 0.8842105263157894
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 128,
+        "rate": 1.0
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 95,
+        "rate": 1.0
+      }
+    },
+    "hint_exact_salt_correct_aider_wrong": {
+      "slots": 47,
+      "outcome": {
+        "1": 15,
+        "unresolved": 9,
+        "2": 9,
+        "4-6": 1,
+        "body_local": 6,
+        "unresolved_target": 5,
+        "3": 2
+      },
+      "totals_over_traced": {
+        "traced": 33,
+        "hint_tokens": 855,
+        "minimal_code_tokens": 20957,
+        "all_call_sites_code_tokens": 58438
+      },
+      "needs_level2": {
+        "slots": 12,
+        "of_traced": 0.36363636363636365,
+        "hint_tokens_median": 26,
+        "min_level1_tokens_median": 418,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 484,
+        "min_extra_tokens_mean": 683.1666666666666,
+        "complete_level1_tokens_median": 855,
+        "complete_extra_funcs_median": 1,
+        "complete_extra_tokens_median": 674,
+        "complete_extra_tokens_mean": 1018.25,
+        "extra_cross_file": 9
+      },
+      "evidence_channel": {
+        "traced": 33,
+        "target_body": 6,
+        "code_already_in_salt_prompt": 8,
+        "hint_only_other_file": 16,
+        "hint_only_same_file_pruned": 3,
+        "median_min_tokens_hint_only": 674,
+        "median_complete_tokens_hint_only": 2136,
+        "depth_ge2_hint_only": 12,
+        "hint_only_callsite_hints": 16,
+        "hint_only_callee_hints": 1,
+        "hint_only_mixed_hints": 2,
+        "median_min_tokens_callsite_hint_only": 674,
+        "median_complete_tokens_callsite_hint_only": 2953,
+        "depth_ge2_callsite_hint_only": 9
+      },
+      "pct_min_depth_ge2_of_traced": 0.3333333333333333,
+      "median_hint_tokens": 26,
+      "median_min_tokens": 558,
+      "mean_min_tokens": 776.1851851851852,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.5925925925925926,
+      "median_complete_tokens": 1713,
+      "mean_complete_tokens": 2164.3703703703704,
+      "median_complete_funcs": 3,
+      "pct_complete_cross_file": 0.8518518518518519,
+      "pct_cap_hit": 0.05555555555555555,
+      "aider_correct_when_min_cross_file": {
+        "n": 16,
+        "rate": 0.0
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 11,
+        "rate": 0.0
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 16,
+        "rate": 1.0
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 11,
+        "rate": 1.0
+      }
+    }
+  },
+  "glm_salt": {
+    "per_query": {
+      "hinted_queries": 576,
+      "status": {
+        "all_traced": 443,
+        "some_traced": 38,
+        "none_traced": 84,
+        "unresolved_target": 11
+      },
+      "fully_traced": {
+        "queries": 443,
+        "hint_tokens_median": 39,
+        "minimal_tokens_median": 195,
+        "minimal_tokens_mean": 391.0632054176072,
+        "all_call_sites_tokens_median": 529,
+        "all_call_sites_tokens_mean": 2082.8713318284426,
+        "total_hint_tokens": 20898,
+        "total_minimal_tokens": 173241,
+        "total_all_call_sites_tokens": 922712,
+        "queries_needing_code": 331
+      },
+      "fully_traced_needing_level2": {
+        "queries": 67,
+        "minimal_extra_tokens_median": 214,
+        "minimal_extra_tokens_mean": 396.5074626865672,
+        "all_call_sites_extra_tokens_median": 877,
+        "all_call_sites_extra_tokens_mean": 2179.0149253731342
+      }
+    },
+    "hint_status_accuracy": {
+      "exact": {
+        "slots": 457,
+        "salt_correct": 0.975929978118162,
+        "aider_correct": 0.8927789934354485
+      },
+      "partial": {
+        "slots": 63,
+        "salt_correct": 0.7301587301587301,
+        "aider_correct": 0.8095238095238095
+      },
+      "wrong": {
+        "slots": 396,
+        "salt_correct": 0.5883838383838383,
+        "aider_correct": 0.6060606060606061
+      },
+      "no_concrete": {
+        "slots": 1,
+        "salt_correct": 1.0,
+        "aider_correct": 1.0
+      }
+    },
+    "all_hinted": {
+      "slots": 917,
+      "outcome": {
+        "body_local": 147,
+        "1": 482,
+        "unresolved": 187,
+        "2": 75,
+        "4-6": 4,
+        "3": 13,
+        "unresolved_target": 9
+      },
+      "totals_over_traced": {
+        "traced": 721,
+        "hint_tokens": 18545,
+        "minimal_code_tokens": 309361,
+        "all_call_sites_code_tokens": 1276792
+      },
+      "needs_level2": {
+        "slots": 92,
+        "of_traced": 0.1276005547850208,
+        "hint_tokens_median": 25,
+        "min_level1_tokens_median": 237,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 265,
+        "min_extra_tokens_mean": 475.44565217391306,
+        "complete_level1_tokens_median": 430,
+        "complete_extra_funcs_median": 2,
+        "complete_extra_tokens_median": 877,
+        "complete_extra_tokens_mean": 2204.8695652173915,
+        "extra_cross_file": 69
+      },
+      "evidence_channel": {
+        "traced": 721,
+        "target_body": 147,
+        "code_already_in_salt_prompt": 164,
+        "hint_only_other_file": 279,
+        "hint_only_same_file_pruned": 131,
+        "median_min_tokens_hint_only": 615,
+        "median_complete_tokens_hint_only": 868,
+        "depth_ge2_hint_only": 81,
+        "hint_only_callsite_hints": 225,
+        "hint_only_callee_hints": 154,
+        "hint_only_mixed_hints": 31,
+        "median_min_tokens_callsite_hint_only": 485,
+        "median_complete_tokens_callsite_hint_only": 1872,
+        "depth_ge2_callsite_hint_only": 68
+      },
+      "pct_min_depth_ge2_of_traced": 0.12089356110381078,
+      "median_hint_tokens": 25,
+      "median_min_tokens": 465,
+      "mean_min_tokens": 538.9564459930314,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.48606271777003485,
+      "median_complete_tokens": 862,
+      "mean_complete_tokens": 2224.376306620209,
+      "median_complete_funcs": 3,
+      "pct_complete_cross_file": 0.6202090592334495,
+      "pct_cap_hit": 0.035479632063074903,
+      "aider_correct_when_min_cross_file": {
+        "n": 279,
+        "rate": 0.8602150537634409
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 295,
+        "rate": 0.7694915254237288
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 279,
+        "rate": 0.8602150537634409
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 295,
+        "rate": 0.7830508474576271
+      }
+    },
+    "hint_exact_and_salt_correct": {
+      "slots": 446,
+      "outcome": {
+        "1": 229,
+        "unresolved": 133,
+        "2": 46,
+        "4-6": 4,
+        "3": 9,
+        "body_local": 24,
+        "unresolved_target": 1
+      },
+      "totals_over_traced": {
+        "traced": 312,
+        "hint_tokens": 7540,
+        "minimal_code_tokens": 160898,
+        "all_call_sites_code_tokens": 588530
+      },
+      "needs_level2": {
+        "slots": 59,
+        "of_traced": 0.1891025641025641,
+        "hint_tokens_median": 25,
+        "min_level1_tokens_median": 227,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 343,
+        "min_extra_tokens_mean": 498.06779661016947,
+        "complete_level1_tokens_median": 423,
+        "complete_extra_funcs_median": 2,
+        "complete_extra_tokens_median": 916,
+        "complete_extra_tokens_mean": 2302.9661016949153,
+        "extra_cross_file": 45
+      },
+      "evidence_channel": {
+        "traced": 312,
+        "target_body": 24,
+        "code_already_in_salt_prompt": 59,
+        "hint_only_other_file": 141,
+        "hint_only_same_file_pruned": 88,
+        "median_min_tokens_hint_only": 630,
+        "median_complete_tokens_hint_only": 862,
+        "depth_ge2_hint_only": 54,
+        "hint_only_callsite_hints": 109,
+        "hint_only_callee_hints": 108,
+        "hint_only_mixed_hints": 12,
+        "median_min_tokens_callsite_hint_only": 614,
+        "median_complete_tokens_callsite_hint_only": 2056,
+        "depth_ge2_callsite_hint_only": 46
+      },
+      "pct_min_depth_ge2_of_traced": 0.14014251781472684,
+      "median_hint_tokens": 24,
+      "median_min_tokens": 519,
+      "mean_min_tokens": 558.6736111111111,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.4895833333333333,
+      "median_complete_tokens": 862,
+      "mean_complete_tokens": 2043.5069444444443,
+      "median_complete_funcs": 3,
+      "pct_complete_cross_file": 0.6284722222222222,
+      "pct_cap_hit": 0.026128266033254157,
+      "aider_correct_when_min_cross_file": {
+        "n": 141,
+        "rate": 0.9929078014184397
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 147,
+        "rate": 0.9523809523809523
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 141,
+        "rate": 1.0
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 147,
+        "rate": 1.0
+      }
+    },
+    "hint_exact_salt_correct_aider_wrong": {
+      "slots": 39,
+      "outcome": {
+        "unresolved": 30,
+        "1": 8,
+        "body_local": 1
+      },
+      "totals_over_traced": {
+        "traced": 9,
+        "hint_tokens": 214,
+        "minimal_code_tokens": 4276,
+        "all_call_sites_code_tokens": 5845
+      },
+      "needs_level2": {
+        "slots": 0,
+        "of_traced": 0.0,
+        "hint_tokens_median": null,
+        "min_level1_tokens_median": null,
+        "min_extra_funcs_median": null,
+        "min_extra_tokens_median": null,
+        "min_extra_tokens_mean": null,
+        "complete_level1_tokens_median": null,
+        "complete_extra_funcs_median": null,
+        "complete_extra_tokens_median": null,
+        "complete_extra_tokens_mean": null,
+        "extra_cross_file": 0
+      },
+      "evidence_channel": {
+        "traced": 9,
+        "target_body": 1,
+        "code_already_in_salt_prompt": 2,
+        "hint_only_other_file": 1,
+        "hint_only_same_file_pruned": 5,
+        "median_min_tokens_hint_only": 630,
+        "median_complete_tokens_hint_only": 630,
+        "depth_ge2_hint_only": 0,
+        "hint_only_callsite_hints": 0,
+        "hint_only_callee_hints": 6,
+        "hint_only_mixed_hints": 0,
+        "median_min_tokens_callsite_hint_only": null,
+        "median_complete_tokens_callsite_hint_only": null,
+        "depth_ge2_callsite_hint_only": 0
+      },
+      "pct_min_depth_ge2_of_traced": 0.0,
+      "median_hint_tokens": 26,
+      "median_min_tokens": 630,
+      "mean_min_tokens": 534.5,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.125,
+      "median_complete_tokens": 630,
+      "mean_complete_tokens": 730.625,
+      "median_complete_funcs": 1,
+      "pct_complete_cross_file": 0.375,
+      "pct_cap_hit": 0.0,
+      "aider_correct_when_min_cross_file": {
+        "n": 1,
+        "rate": 0.0
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 7,
+        "rate": 0.0
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 1,
+        "rate": 1.0
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 7,
+        "rate": 1.0
+      }
+    }
+  },
+  "gptoss_salt": {
+    "per_query": {
+      "hinted_queries": 575,
+      "status": {
+        "all_traced": 447,
+        "some_traced": 45,
+        "none_traced": 74,
+        "unresolved_target": 9
+      },
+      "fully_traced": {
+        "queries": 447,
+        "hint_tokens_median": 39,
+        "minimal_tokens_median": 196,
+        "minimal_tokens_mean": 392.0648769574944,
+        "all_call_sites_tokens_median": 529,
+        "all_call_sites_tokens_mean": 2127.1006711409395,
+        "total_hint_tokens": 21506,
+        "total_minimal_tokens": 175253,
+        "total_all_call_sites_tokens": 950814,
+        "queries_needing_code": 331
+      },
+      "fully_traced_needing_level2": {
+        "queries": 68,
+        "minimal_extra_tokens_median": 233,
+        "minimal_extra_tokens_mean": 415.8382352941176,
+        "all_call_sites_extra_tokens_median": 877,
+        "all_call_sites_extra_tokens_mean": 2205.264705882353
+      }
+    },
+    "hint_status_accuracy": {
+      "exact": {
+        "slots": 397,
+        "salt_correct": 0.982367758186398,
+        "aider_correct": 0.8816120906801007
+      },
+      "partial": {
+        "slots": 66,
+        "salt_correct": 0.7121212121212122,
+        "aider_correct": 0.803030303030303
+      },
+      "wrong": {
+        "slots": 381,
+        "salt_correct": 0.5590551181102362,
+        "aider_correct": 0.5511811023622047
+      },
+      "no_concrete": {
+        "slots": 1,
+        "salt_correct": 1.0,
+        "aider_correct": 1.0
+      }
+    },
+    "all_hinted": {
+      "slots": 845,
+      "outcome": {
+        "body_local": 157,
+        "1": 409,
+        "unresolved": 155,
+        "2": 95,
+        "4-6": 4,
+        "3": 14,
+        "unresolved_target": 11
+      },
+      "totals_over_traced": {
+        "traced": 679,
+        "hint_tokens": 17624,
+        "minimal_code_tokens": 291659,
+        "all_call_sites_code_tokens": 1284936
+      },
+      "needs_level2": {
+        "slots": 113,
+        "of_traced": 0.16642120765832105,
+        "hint_tokens_median": 26,
+        "min_level1_tokens_median": 291,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 455,
+        "min_extra_tokens_mean": 497.76106194690266,
+        "complete_level1_tokens_median": 379,
+        "complete_extra_funcs_median": 2,
+        "complete_extra_tokens_median": 632,
+        "complete_extra_tokens_mean": 1915.1238938053098,
+        "extra_cross_file": 69
+      },
+      "evidence_channel": {
+        "traced": 679,
+        "target_body": 157,
+        "code_already_in_salt_prompt": 161,
+        "hint_only_other_file": 282,
+        "hint_only_same_file_pruned": 79,
+        "median_min_tokens_hint_only": 519,
+        "median_complete_tokens_hint_only": 1269,
+        "depth_ge2_hint_only": 102,
+        "hint_only_callsite_hints": 228,
+        "hint_only_callee_hints": 95,
+        "hint_only_mixed_hints": 38,
+        "median_min_tokens_callsite_hint_only": 500,
+        "median_complete_tokens_callsite_hint_only": 1882,
+        "depth_ge2_callsite_hint_only": 67
+      },
+      "pct_min_depth_ge2_of_traced": 0.16691285081240767,
+      "median_hint_tokens": 25,
+      "median_min_tokens": 417,
+      "mean_min_tokens": 558.7337164750958,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.5402298850574713,
+      "median_complete_tokens": 1030,
+      "mean_complete_tokens": 2461.5632183908046,
+      "median_complete_funcs": 3,
+      "pct_complete_cross_file": 0.6896551724137931,
+      "pct_cap_hit": 0.0413589364844904,
+      "aider_correct_when_min_cross_file": {
+        "n": 282,
+        "rate": 0.8049645390070922
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 240,
+        "rate": 0.6916666666666667
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 282,
+        "rate": 0.8156028368794326
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 240,
+        "rate": 0.7416666666666667
+      }
+    },
+    "hint_exact_and_salt_correct": {
+      "slots": 390,
+      "outcome": {
+        "1": 178,
+        "unresolved": 113,
+        "2": 47,
+        "4-6": 4,
+        "body_local": 32,
+        "3": 10,
+        "unresolved_target": 6
+      },
+      "totals_over_traced": {
+        "traced": 271,
+        "hint_tokens": 6726,
+        "minimal_code_tokens": 140089,
+        "all_call_sites_code_tokens": 568038
+      },
+      "needs_level2": {
+        "slots": 61,
+        "of_traced": 0.22509225092250923,
+        "hint_tokens_median": 25,
+        "min_level1_tokens_median": 241,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 356,
+        "min_extra_tokens_mean": 521.4426229508197,
+        "complete_level1_tokens_median": 442,
+        "complete_extra_funcs_median": 2,
+        "complete_extra_tokens_median": 785,
+        "complete_extra_tokens_mean": 2241.1475409836066,
+        "extra_cross_file": 41
+      },
+      "evidence_channel": {
+        "traced": 271,
+        "target_body": 32,
+        "code_already_in_salt_prompt": 57,
+        "hint_only_other_file": 134,
+        "hint_only_same_file_pruned": 48,
+        "median_min_tokens_hint_only": 519,
+        "median_complete_tokens_hint_only": 1353,
+        "depth_ge2_hint_only": 56,
+        "hint_only_callsite_hints": 107,
+        "hint_only_callee_hints": 58,
+        "hint_only_mixed_hints": 17,
+        "median_min_tokens_callsite_hint_only": 613,
+        "median_complete_tokens_callsite_hint_only": 2056,
+        "depth_ge2_callsite_hint_only": 44
+      },
+      "pct_min_depth_ge2_of_traced": 0.17329545454545456,
+      "median_hint_tokens": 25,
+      "median_min_tokens": 465,
+      "mean_min_tokens": 586.1464435146444,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.5606694560669456,
+      "median_complete_tokens": 1190,
+      "mean_complete_tokens": 2376.7280334728034,
+      "median_complete_funcs": 4,
+      "pct_complete_cross_file": 0.7280334728033473,
+      "pct_cap_hit": 0.03125,
+      "aider_correct_when_min_cross_file": {
+        "n": 134,
+        "rate": 0.9626865671641791
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 105,
+        "rate": 0.9333333333333333
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 134,
+        "rate": 1.0
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 105,
+        "rate": 1.0
+      }
+    },
+    "hint_exact_salt_correct_aider_wrong": {
+      "slots": 40,
+      "outcome": {
+        "unresolved": 18,
+        "1": 10,
+        "body_local": 4,
+        "unresolved_target": 6,
+        "2": 2
+      },
+      "totals_over_traced": {
+        "traced": 16,
+        "hint_tokens": 434,
+        "minimal_code_tokens": 9789,
+        "all_call_sites_code_tokens": 13702
+      },
+      "needs_level2": {
+        "slots": 2,
+        "of_traced": 0.125,
+        "hint_tokens_median": 39,
+        "min_level1_tokens_median": 1462,
+        "min_extra_funcs_median": 1,
+        "min_extra_tokens_median": 674,
+        "min_extra_tokens_mean": 674,
+        "complete_level1_tokens_median": 1462,
+        "complete_extra_funcs_median": 1,
+        "complete_extra_tokens_median": 674,
+        "complete_extra_tokens_mean": 674,
+        "extra_cross_file": 0
+      },
+      "evidence_channel": {
+        "traced": 16,
+        "target_body": 4,
+        "code_already_in_salt_prompt": 0,
+        "hint_only_other_file": 5,
+        "hint_only_same_file_pruned": 7,
+        "median_min_tokens_hint_only": 660,
+        "median_complete_tokens_hint_only": 862,
+        "depth_ge2_hint_only": 2,
+        "hint_only_callsite_hints": 1,
+        "hint_only_callee_hints": 9,
+        "hint_only_mixed_hints": 2,
+        "median_min_tokens_callsite_hint_only": 141,
+        "median_complete_tokens_callsite_hint_only": 2682,
+        "depth_ge2_callsite_hint_only": 0
+      },
+      "pct_min_depth_ge2_of_traced": 0.06666666666666667,
+      "median_hint_tokens": 28,
+      "median_min_tokens": 660,
+      "mean_min_tokens": 815.75,
+      "median_min_funcs": 1,
+      "pct_min_cross_file": 0.4166666666666667,
+      "median_complete_tokens": 862,
+      "mean_complete_tokens": 1141.8333333333333,
+      "median_complete_funcs": 2,
+      "pct_complete_cross_file": 0.4166666666666667,
+      "pct_cap_hit": 0.0,
+      "aider_correct_when_min_cross_file": {
+        "n": 5,
+        "rate": 0.0
+      },
+      "aider_correct_when_min_same_file": {
+        "n": 7,
+        "rate": 0.0
+      },
+      "salt_correct_when_min_cross_file": {
+        "n": 5,
+        "rate": 1.0
+      },
+      "salt_correct_when_min_same_file": {
+        "n": 7,
+        "rate": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+run,paper_tables,projects,records,llm_calls,input_tokens,output_tokens,reasoning_tokens,usage_lines,extra_usage_lines,records_without_usage,empty_completions,all_usage_input_tokens,all_usage_output_tokens,matches_reference_usage,evaluation_alignment
+gemma_aider,III/IV,12,5507,5507,126826286,1088934,0,5935,429,1,0,138078193,1265880,True,selected_result_re_evaluated
+gemma_salt,III/IV,12,3300,3300,26626980,327547,0,3361,61,0,0,27294371,344645,True,paper_snapshot_aligned
+gptoss_aider,III/IV,12,4733,4733,95331747,2517699,2127688,4903,170,0,0,98971018,2625931,True,paper_snapshot_aligned
+gptoss_salt,III/IV,12,3167,3167,22782690,2161243,1857300,3250,83,0,0,23277689,2242967,True,paper_snapshot_aligned
+glm_aider,III/IV,12,4752,4752,119160218,3770035,2797422,4914,163,1,0,123542072,3835796,True,paper_snapshot_aligned
+glm_salt,III/IV,12,3146,3146,22765302,2215119,1871997,3198,52,0,0,23196790,2247099,True,paper_snapshot_aligned
+typegen_gptoss,III,12,13702,13702,21484673,4365182,3275820,13702,0,0,49,21484673,4365182,True,usage_and_evaluation_totals_match_slot_alignment_not_audited

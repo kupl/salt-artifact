@@ -1,0 +1,18 @@
+{
+  "eligible_files_total": 21,
+  "parse_failures": {},
+  "project": "flask",
+  "python_files_total": 24,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "src/flask/cli.py",
+    "src/flask/globals.py",
+    "src/flask/sansio/scaffold.py"
+  ],
+  "selected_files_total": 3,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 3
+}

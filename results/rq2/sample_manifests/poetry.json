@@ -1,0 +1,27 @@
+{
+  "eligible_files_total": 120,
+  "parse_failures": {},
+  "project": "poetry",
+  "python_files_total": 165,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "src/poetry/config/config.py",
+    "src/poetry/config/config_source.py",
+    "src/poetry/config/source.py",
+    "src/poetry/console/commands/installer_command.py",
+    "src/poetry/console/commands/search.py",
+    "src/poetry/installation/operations/operation.py",
+    "src/poetry/mixology/incompatibility.py",
+    "src/poetry/mixology/version_solver.py",
+    "src/poetry/publishing/hash_manager.py",
+    "src/poetry/repositories/link_sources/html.py",
+    "src/poetry/repositories/parsers/html_page_parser.py",
+    "src/poetry/utils/_compat.py"
+  ],
+  "selected_files_total": 12,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 12
+}

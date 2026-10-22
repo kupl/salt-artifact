@@ -1,0 +1,382 @@
+{
+  "project": "private-gpt",
+  "n_funcs": 183,
+  "total": 451,
+  "total_possible": 451,
+  "exact_correct": 399,
+  "base_correct": 413,
+  "exact_acc": 0.88470066518847,
+  "base_acc": 0.9157427937915743,
+  "exact_precision": 0.8847,
+  "base_precision": 0.9157,
+  "exact_recall": 0.8847,
+  "base_recall": 0.9157,
+  "coverage": 1.0,
+  "wrong": [
+    {
+      "file": "private_gpt/utils/eta.py",
+      "function": "eta",
+      "param": "iterator",
+      "gt_type": "list",
+      "pred_type": "collections.abc.Sequence"
+    },
+    {
+      "file": "private_gpt/utils/eta.py",
+      "function": "eta",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "collections.abc.Iterator"
+    },
+    {
+      "file": "private_gpt/utils/retry.py",
+      "function": "retry",
+      "param": "exceptions",
+      "gt_type": "Any",
+      "pred_type": "Union[tuple[type[BaseException], ...], type[BaseException]]"
+    },
+    {
+      "file": "private_gpt/utils/retry.py",
+      "function": "retry",
+      "param": "jitter",
+      "gt_type": "Union[tuple[float, float], float]",
+      "pred_type": "float"
+    },
+    {
+      "file": "private_gpt/utils/retry.py",
+      "function": "retry",
+      "param": "return",
+      "gt_type": "collections.abc.Callable[..., Any]",
+      "pred_type": "collections.abc.Callable[[collections.abc.Callable[..., Any]], collections.abc.Callable[..., Any]]"
+    },
+    {
+      "file": "private_gpt/open_ai/openai_models.py",
+      "function": "OpenAICompletion.from_text",
+      "param": "text",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "private_gpt/open_ai/openai_models.py",
+      "function": "OpenAICompletion.json_from_delta",
+      "param": "text",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "private_gpt/open_ai/openai_models.py",
+      "function": "to_openai_response",
+      "param": "response",
+      "gt_type": "Union[llama_index.core.llms.ChatResponse, str]",
+      "pred_type": "llama_index.core.llms.ChatResponse"
+    },
+    {
+      "file": "private_gpt/open_ai/openai_models.py",
+      "function": "to_openai_sse_stream",
+      "param": "response_generator",
+      "gt_type": "collections.abc.Iterator[Union[llama_index.core.llms.ChatResponse, llama_index.core.llms.CompletionResponse, str]]",
+      "pred_type": "collections.abc.Iterator[Union[llama_index.core.llms.ChatResponse, llama_index.core.llms.CompletionResponse]]"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "Source.curate_sources",
+      "param": "sources",
+      "gt_type": "list[private_gpt.server.chunks.chunks_service.Chunk]",
+      "pred_type": "Iterable[private_gpt.server.chunks.chunks_service.Chunk]"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._chat",
+      "param": "history",
+      "gt_type": "list[list[str]]",
+      "pred_type": "list[tuple[str, Union[None, str]]]"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._chat",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._get_default_mode_explanation",
+      "param": "mode",
+      "gt_type": "Modes",
+      "pred_type": "str"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._set_current_mode",
+      "param": "mode",
+      "gt_type": "Modes",
+      "pred_type": "str"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._set_current_mode",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._delete_all_files",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._delete_selected_file",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._deselect_selected_file",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list[Union[gradio.components.Button, gradio.components.Textbox]]"
+    },
+    {
+      "file": "private_gpt/ui/ui.py",
+      "function": "PrivateGptUi._selected_a_file",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list[gradio.components.Component]"
+    },
+    {
+      "file": "private_gpt/settings/yaml.py",
+      "function": "load_yaml_with_envvars",
+      "param": "stream",
+      "gt_type": "TextIO",
+      "pred_type": "Union[str, TextIO]"
+    },
+    {
+      "file": "private_gpt/settings/yaml.py",
+      "function": "load_yaml_with_envvars",
+      "param": "environ",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "private_gpt/settings/yaml.py",
+      "function": "load_yaml_with_envvars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/settings/settings_loader.py",
+      "function": "load_settings_from_profile",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict"
+    },
+    {
+      "file": "private_gpt/server/ingest/ingest_watcher.py",
+      "function": "IngestWatcher.__init__",
+      "param": "on_file_changed",
+      "gt_type": "collections.abc.Callable[[pathlib.Path], None]",
+      "pred_type": "collections.abc.Callable[[pathlib.Path], Any]"
+    },
+    {
+      "file": "private_gpt/server/ingest/ingest_service.py",
+      "function": "IngestService._ingest_data",
+      "param": "file_data",
+      "gt_type": "AnyStr",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "private_gpt/server/recipes/summarize/summarize_service.py",
+      "function": "SummarizeService._summarize",
+      "param": "return",
+      "gt_type": "Union[llama_index.core.types.TokenGen, str]",
+      "pred_type": "Union[str, Generator[str, None, None]]"
+    },
+    {
+      "file": "private_gpt/server/recipes/summarize/summarize_service.py",
+      "function": "SummarizeService.summarize",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "Union[llama_index.core.types.TokenGen, str]"
+    },
+    {
+      "file": "private_gpt/server/recipes/summarize/summarize_service.py",
+      "function": "SummarizeService.stream_summarize",
+      "param": "return",
+      "gt_type": "llama_index.core.types.TokenGen",
+      "pred_type": "Union[llama_index.core.types.TokenGen, str]"
+    },
+    {
+      "file": "private_gpt/components/vector_store/batched_chroma.py",
+      "function": "BatchedChromaVectorStore.__init__",
+      "param": "host",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "private_gpt/components/vector_store/batched_chroma.py",
+      "function": "BatchedChromaVectorStore.__init__",
+      "param": "port",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "private_gpt/components/vector_store/batched_chroma.py",
+      "function": "BatchedChromaVectorStore.__init__",
+      "param": "headers",
+      "gt_type": "Union[dict[str, str], None]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "private_gpt/components/vector_store/batched_chroma.py",
+      "function": "BatchedChromaVectorStore.__init__",
+      "param": "collection_kwargs",
+      "gt_type": "Union[dict, None]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "private_gpt/components/llm/prompt_helper.py",
+      "function": "get_prompt_style",
+      "param": "prompt_style",
+      "gt_type": "Union[None, Literal['chatml', 'default', 'llama2', 'llama3', 'mistral', 'tag']]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "BaseIngestComponent.bulk_ingest",
+      "param": "files",
+      "gt_type": "list[tuple[str, pathlib.Path]]",
+      "pred_type": "Iterable[tuple]"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "BaseIngestComponentWithIndex._initialize_index",
+      "param": "return",
+      "gt_type": "llama_index.core.indices.base.BaseIndex[llama_index.core.data_structs.IndexDict]",
+      "pred_type": "llama_index.core.indices.base.BaseIndex"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "SimpleIngestComponent.__init__",
+      "param": "embed_model",
+      "gt_type": "llama_index.core.embeddings.utils.EmbedType",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "SimpleIngestComponent.ingest",
+      "param": "file_data",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "BatchIngestComponent.__init__",
+      "param": "embed_model",
+      "gt_type": "llama_index.core.embeddings.utils.EmbedType",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "BatchIngestComponent.ingest",
+      "param": "file_data",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "ParallelizedIngestComponent.ingest",
+      "param": "file_name",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "ParallelizedIngestComponent.ingest",
+      "param": "file_data",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "ParallelizedIngestComponent.bulk_ingest",
+      "param": "files",
+      "gt_type": "list[tuple[str, pathlib.Path]]",
+      "pred_type": "list[tuple[Union[pathlib.Path, str], Any]]"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "PipelineIngestComponent.__init__",
+      "param": "embed_model",
+      "gt_type": "llama_index.core.embeddings.utils.EmbedType",
+      "pred_type": "Any"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_component.py",
+      "function": "PipelineIngestComponent.bulk_ingest",
+      "param": "files",
+      "gt_type": "list[tuple[str, pathlib.Path]]",
+      "pred_type": "collections.abc.Iterable[tuple[str, Any]]"
+    },
+    {
+      "file": "private_gpt/components/ingest/ingest_helper.py",
+      "function": "IngestionHelper._load_file_to_documents",
+      "param": "file_name",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "LineIterator.__init__",
+      "param": "stream",
+      "gt_type": "Any",
+      "pred_type": "Iterable[dict[str, Any]]"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "LineIterator.__iter__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Self"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "LineIterator.__next__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "SagemakerLLM.__init__",
+      "param": "endpoint_name",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "SagemakerLLM.__init__",
+      "param": "messages_to_prompt",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "SagemakerLLM.__init__",
+      "param": "completion_to_prompt",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "SagemakerLLM.stream_complete",
+      "param": "return",
+      "gt_type": "llama_index.llms.CompletionResponseGen",
+      "pred_type": "Generator[llama_index.core.llms.CompletionResponse, None, None]"
+    }
+  ],
+  "covered_slots": 451
+}

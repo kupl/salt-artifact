@@ -1,0 +1,1209 @@
+{
+  "black": [
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._get_illegal_split_indices",
+      "param": "return",
+      "gt_type": "set[Index]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/black/cache.py",
+      "function": "Cache.filtered_cached",
+      "param": "return",
+      "gt_type": "tuple[set[pathlib.Path], set[pathlib.Path]]",
+      "pred_type": "tuple[set, set]"
+    },
+    {
+      "file": "src/black/lines.py",
+      "function": "_can_omit_opening_paren",
+      "param": "first",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/lines.py",
+      "function": "_can_omit_closing_paren",
+      "param": "last",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/parsing.py",
+      "function": "lib2to3_parse",
+      "param": "target_versions",
+      "gt_type": "Collection[black.mode.TargetVersion]",
+      "pred_type": "set[black.mode.TargetVersion]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_ipynb_string",
+      "param": "return",
+      "gt_type": "FileContent",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "replace_child",
+      "param": "new_child",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Leaf"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "get_annotation_type",
+      "param": "return",
+      "gt_type": "Literal['param', 'return', None]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/black/handle_ipynb_magics.py",
+      "function": "_is_ipython_magic",
+      "param": "return",
+      "gt_type": "TypeGuard[ast.Attribute]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/black/rusty.py",
+      "function": "Err.__init__",
+      "param": "e",
+      "gt_type": "E",
+      "pred_type": "CannotTransform"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "wrap_stream_for_windows",
+      "param": "return",
+      "gt_type": "Union[colorama.AnsiToWin32, io.TextIOWrapper]",
+      "pred_type": "Union[_io.TextIOWrapper, colorama.ansitowin32.StreamWrapper]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Base.prefix",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "None"
+    },
+    {
+      "file": "src/blackd/__init__.py",
+      "function": "parse_python_variant_header",
+      "param": "return",
+      "gt_type": "tuple[bool, set[black.TargetVersion]]",
+      "pred_type": "tuple[bool, set]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/pgen.py",
+      "function": "ParserGenerator.expect",
+      "param": "value",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "lam_sub",
+      "param": "return",
+      "gt_type": "blib2to3.pytree.NL",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "Driver.parse_tokens",
+      "param": "tokens",
+      "gt_type": "Iterable[blib2to3.pgen2.tokenize.GoodTokenInfo]",
+      "pred_type": "Generator[TokenInfo]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "Driver._partially_consume_prefix",
+      "param": "return",
+      "gt_type": "tuple[str, str]",
+      "pred_type": "tuple[LiteralString, str]"
+    }
+  ],
+  "fastapi": [
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_response_field",
+      "param": "mode",
+      "gt_type": "Literal['serialization', 'validation']",
+      "pred_type": "str"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.validate",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "UploadFile"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.__get_pydantic_json_schema__",
+      "param": "return",
+      "gt_type": "fastapi._compat.JsonSchemaValue",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "Default",
+      "param": "return",
+      "gt_type": "DefaultType",
+      "pred_type": "DefaultPlaceholder"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "_model_dump",
+      "param": "mode",
+      "gt_type": "Literal['json', 'python']",
+      "pred_type": "str"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "routes",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_, _FuncCall_]",
+      "pred_type": "Union[None, Sequence[starlette.routing.BaseRoute]]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "dependency_overrides_provider",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Union[FastAPI, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Path"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Query"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Header"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Cookie"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Body"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Form"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "File"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Depends",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Depends"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Security",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Security"
+    },
+    {
+      "file": "fastapi/encoders.py",
+      "function": "decimal_encoder",
+      "param": "return",
+      "gt_type": "Union[float, int]",
+      "pred_type": "float"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "HTTPException.__init__",
+      "param": "detail",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "ResponseValidationError.__init__",
+      "param": "errors",
+      "gt_type": "Sequence",
+      "pred_type": "list[dict[str, Any]]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "analyze_param",
+      "param": "annotation",
+      "gt_type": "Any",
+      "pred_type": "type"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_pydantic_json_schema__",
+      "param": "return",
+      "gt_type": "fastapi._compat.JsonSchemaValue",
+      "pred_type": "dict[str, str]"
+    }
+  ],
+  "flake8": [
+    {
+      "file": "src/flake8/processor.py",
+      "function": "FileProcessor.build_ast",
+      "param": "return",
+      "gt_type": "ast.AST",
+      "pred_type": "ast.Module"
+    },
+    {
+      "file": "src/flake8/exceptions.py",
+      "function": "PluginRequestedUnknownParameters.__init__",
+      "param": "exception",
+      "gt_type": "Exception",
+      "pred_type": "AttributeError"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.show_source",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.write",
+      "param": "line",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.write",
+      "param": "source",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/default.py",
+      "function": "SimpleFormatter.format",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    }
+  ],
+  "flask": [
+    {
+      "file": "src/flask/__init__.py",
+      "function": "__getattr__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "_lazy_sha1",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "_hashlib.HASH"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "send_from_directory",
+      "param": "directory",
+      "gt_type": "Union[os.PathLike[str], str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "_make_timedelta",
+      "param": "value",
+      "gt_type": "Union[None, datetime.timedelta, int]",
+      "pred_type": "Union[None, datetime.timedelta, float]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.handle_http_exception",
+      "param": "e",
+      "gt_type": "werkzeug.exceptions.HTTPException",
+      "pred_type": "Union[werkzeug.exceptions.HTTPException, werkzeug.routing.RoutingException]"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.from_pyfile",
+      "param": "filename",
+      "gt_type": "Union[os.PathLike[str], str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.from_object",
+      "param": "obj",
+      "gt_type": "Union[Any, str]",
+      "pred_type": "types.ModuleType"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list[Union[bytes, os.PathLike[str], str]]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskCliRunner.invoke",
+      "param": "args",
+      "gt_type": "Any",
+      "pred_type": "Union[None, cabc.Sequence[str], str]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskCliRunner.invoke",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "click.testing.Result"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagBytes.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagBytes.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagMarkup.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagMarkup.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "markupsafe.Markup"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagUUID.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "uuid.UUID"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "setupmethod",
+      "param": "return",
+      "gt_type": "F",
+      "pred_type": "TypeVar[F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.jinja_loader",
+      "param": "return",
+      "gt_type": "Union[None, jinja2.BaseLoader]",
+      "pred_type": "Union[None, jinja2.FileSystemLoader]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "_path_is_relative_to",
+      "param": "base",
+      "gt_type": "str",
+      "pred_type": "Union[PathLike[str], str]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "_make_timedelta",
+      "param": "value",
+      "gt_type": "Union[None, datetime.timedelta, int]",
+      "pred_type": "Union[None, datetime.timedelta, float]"
+    }
+  ],
+  "poetry": [
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.create_package_source",
+      "param": "return",
+      "gt_type": "poetry.repositories.http_repository.HTTPRepository",
+      "pred_type": "Union[poetry.repositories.legacy_repository.LegacyRepository, poetry.repositories.pypi_repository.PyPiRepository]"
+    },
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.create_pyproject_from_package",
+      "param": "package",
+      "gt_type": "poetry.core.packages.package.Package",
+      "pred_type": "src.poetry.mixology.ProjectPackage"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "function": "FileCache._serialize",
+      "param": "payload",
+      "gt_type": "CacheItem[T]",
+      "pred_type": "CacheItem"
+    },
+    {
+      "file": "src/poetry/utils/isolated_build.py",
+      "function": "isolated_builder",
+      "param": "distribution",
+      "gt_type": "build.DistributionType",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser._parse_simple",
+      "param": "return",
+      "gt_type": "Union[DependencySpec, None]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "download_file",
+      "param": "session",
+      "gt_type": "Union[None, poetry.utils.authenticator.Authenticator, requests.Session]",
+      "pred_type": "Union[None, poetry.utils.authenticator.Authenticator]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "Downloader.__init__",
+      "param": "session",
+      "gt_type": "Union[None, poetry.utils.authenticator.Authenticator, requests.Session]",
+      "pred_type": "Union[None, poetry.utils.authenticator.Authenticator]"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "PackageFilterPolicy.normalize",
+      "param": "return",
+      "gt_type": "list[str]",
+      "pred_type": "Union[list[Union[packaging.utils.NormalizedName, str]], list[str]]"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.config_source",
+      "param": "return",
+      "gt_type": "poetry.config.config_source.ConfigSource",
+      "pred_type": "poetry.config.dict_config_source.DictConfigSource"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.auth_config_source",
+      "param": "return",
+      "gt_type": "poetry.config.config_source.ConfigSource",
+      "pred_type": "poetry.config.dict_config_source.DictConfigSource"
+    },
+    {
+      "file": "src/poetry/installation/installer.py",
+      "function": "Installer.__init__",
+      "param": "installed",
+      "gt_type": "Union[None, poetry.repositories.Repository]",
+      "pred_type": "Union[None, poetry.repositories.installed_repository.InstalledRepository]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._create_directory_url_reference",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[dict[str, bool], str]]"
+    },
+    {
+      "file": "src/poetry/plugins/plugin_manager.py",
+      "function": "ProjectPluginCache._config",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "src/poetry/layouts/__init__.py",
+      "function": "layout",
+      "param": "return",
+      "gt_type": "type[poetry.layouts.layout.Layout]",
+      "pred_type": "Union[type[poetry.layouts.layout.Layout], type[poetry.layouts.src.SrcLayout]]"
+    },
+    {
+      "file": "src/poetry/repositories/http_repository.py",
+      "function": "HTTPRepository._get_page",
+      "param": "return",
+      "gt_type": "poetry.repositories.link_sources.base.LinkSource",
+      "pred_type": "poetry.repositories.link_sources.html.HTMLPage"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider.search_for",
+      "param": "return",
+      "gt_type": "list[poetry.packages.DependencyPackage]",
+      "pred_type": "poetry.packages.package_collection.PackageCollection"
+    },
+    {
+      "file": "src/poetry/puzzle/transaction.py",
+      "function": "Transaction.calculate_operations",
+      "param": "return",
+      "gt_type": "list[poetry.installation.operations.operation.Operation]",
+      "pred_type": "list[poetry.installation.operations.Uninstall]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "dfs_visit",
+      "param": "back_edges",
+      "gt_type": "dict[DFSNodeID, list[PackageNode]]",
+      "pred_type": "collections.defaultdict"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "PackageNode.reachable",
+      "param": "return",
+      "gt_type": "collections.abc.Sequence[PackageNode]",
+      "pred_type": "list[PackageNode]"
+    },
+    {
+      "file": "src/poetry/console/commands/group_command.py",
+      "function": "GroupCommand.default_group",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "None"
+    },
+    {
+      "file": "src/poetry/console/io/inputs/run_argv_input.py",
+      "function": "RunArgvInput.first_argument",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "function": "Git.info",
+      "param": "repo",
+      "gt_type": "Union[dulwich.repo.Repo, pathlib.Path]",
+      "pred_type": "dataclasses.InitVar[Union[dulwich.repo.Repo, pathlib.Path]]"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "function": "urlpathjoin",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "Literal[b'']"
+    }
+  ],
+  "pre-commit": [
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "setup_cmd",
+      "param": "cmd",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "tuple[str, str]"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "basic_health_check",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "None"
+    },
+    {
+      "file": "pre_commit/languages/golang.py",
+      "function": "_open_archive",
+      "param": "return",
+      "gt_type": "ContextManager[ExtractAll]",
+      "pred_type": "tarfile.TarFile"
+    }
+  ],
+  "pre-commit-hooks": [
+    {
+      "file": "pre_commit_hooks/check_executables_have_shebangs.py",
+      "function": "has_shebang",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "bool"
+    }
+  ],
+  "private-gpt": [
+    {
+      "file": "private_gpt/open_ai/openai_models.py",
+      "function": "to_openai_response",
+      "param": "response",
+      "gt_type": "Union[llama_index.core.llms.ChatResponse, str]",
+      "pred_type": "llama_index.core.llms.ChatResponse"
+    },
+    {
+      "file": "private_gpt/components/llm/prompt_helper.py",
+      "function": "AbstractPromptStyle.messages_to_prompt",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "None"
+    },
+    {
+      "file": "private_gpt/components/llm/prompt_helper.py",
+      "function": "AbstractPromptStyle.completion_to_prompt",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "None"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "LineIterator.__iter__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Self"
+    },
+    {
+      "file": "private_gpt/components/llm/custom/sagemaker.py",
+      "function": "LineIterator.__next__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    }
+  ],
+  "rich": [
+    {
+      "file": "rich/panel.py",
+      "function": "Panel.__init__",
+      "param": "border_style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/panel.py",
+      "function": "Panel.fit",
+      "param": "border_style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/status.py",
+      "function": "Status.__rich__",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.spinner.Spinner"
+    },
+    {
+      "file": "rich/tree.py",
+      "function": "Tree.__init__",
+      "param": "guide_style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "MarkdownElement.__rich_console__",
+      "param": "return",
+      "gt_type": "rich.console.RenderResult",
+      "pred_type": "tuple"
+    },
+    {
+      "file": "rich/markdown.py",
+      "function": "Markdown.__init__",
+      "param": "markup",
+      "gt_type": "str",
+      "pred_type": "rich.text.TextType"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "SpinnerColumn.__init__",
+      "param": "style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "rich.style.StyleType"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.wrap_file",
+      "param": "return",
+      "gt_type": "BinaryIO",
+      "pred_type": "_Reader"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.open",
+      "param": "return",
+      "gt_type": "Union[BinaryIO, TextIO]",
+      "pred_type": "Union[_Reader, _io.TextIOWrapper[_Reader]]"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.get_renderable",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.console.Group"
+    },
+    {
+      "file": "rich/progress.py",
+      "function": "Progress.__rich__",
+      "param": "return",
+      "gt_type": "rich.console.RenderableType",
+      "pred_type": "rich.console.Group"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.__getitem__",
+      "param": "return",
+      "gt_type": "Text",
+      "pred_type": "Union[None, Text]"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.from_ansi",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.styled",
+      "param": "style",
+      "gt_type": "rich.style.StyleType",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.stylize",
+      "param": "style",
+      "gt_type": "Union[rich.style.Style, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/text.py",
+      "function": "Text.align",
+      "param": "align",
+      "gt_type": "rich.align.AlignMethod",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/repr.py",
+      "function": "rich_repr",
+      "param": "return",
+      "gt_type": "Union[Callable[[type[T]], type[T]], type[T]]",
+      "pred_type": "None"
+    },
+    {
+      "file": "rich/scope.py",
+      "function": "render_scope",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/scope.py",
+      "function": "render_scope",
+      "param": "return",
+      "gt_type": "rich.console.ConsoleRenderable",
+      "pred_type": "rich.panel.Panel"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "bar",
+      "param": "a",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/traceback.py",
+      "function": "foo",
+      "param": "a",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "rich/align.py",
+      "function": "Align.center",
+      "param": "style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/align.py",
+      "function": "Align.center",
+      "param": "vertical",
+      "gt_type": "Union[None, VerticalAlignMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.__init__",
+      "param": "color_system",
+      "gt_type": "Union[None, Literal['256', 'auto', 'standard', 'truecolor', 'windows']]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.print",
+      "param": "overflow",
+      "gt_type": "Union[None, OverflowMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/console.py",
+      "function": "Console.input",
+      "param": "stream",
+      "gt_type": "Union[None, TextIO]",
+      "pred_type": "Union[None, IO[str]]"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "Pretty.__init__",
+      "param": "justify",
+      "gt_type": "Union[None, rich.console.JustifyMethod]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/pretty.py",
+      "function": "is_expandable",
+      "param": "obj",
+      "gt_type": "Any",
+      "pred_type": "RichCast"
+    },
+    {
+      "file": "rich/_inspect.py",
+      "function": "get_object_types_mro_as_strings",
+      "param": "return",
+      "gt_type": "Collection[str]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "title",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "caption",
+      "gt_type": "Union[None, rich.text.TextType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "border_style",
+      "gt_type": "Union[None, rich.style.StyleType]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.__init__",
+      "param": "caption_justify",
+      "gt_type": "rich.console.JustifyMethod",
+      "pred_type": "str"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.add_column",
+      "param": "width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, rich.padding.PaddingDimensions]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.add_column",
+      "param": "min_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, rich.padding.PaddingDimensions]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.add_column",
+      "param": "max_width",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, rich.padding.PaddingDimensions]"
+    },
+    {
+      "file": "rich/table.py",
+      "function": "Table.add_column",
+      "param": "ratio",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, rich.padding.PaddingDimensions]"
+    }
+  ],
+  "typer": [
+    {
+      "file": "typer/main.py",
+      "function": "get_install_completion_arguments",
+      "param": "return",
+      "gt_type": "tuple[click.Parameter, click.Parameter]",
+      "pred_type": "tuple[Union[typer.core.TyperArgument, typer.core.TyperOption], Union[typer.core.TyperArgument, typer.core.TyperOption]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_tuple_convertor",
+      "param": "types",
+      "gt_type": "Sequence",
+      "pred_type": "tuple[Any, typer.models.Required]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "BashComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "ZshComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "FishComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/_completion_classes.py",
+      "function": "PowerShellComplete.source_vars",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Option",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "typer.models.OptionInfo"
+    },
+    {
+      "file": "typer/params.py",
+      "function": "Argument",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "typer.models.ArgumentInfo"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "_extract_default_help_str",
+      "param": "obj",
+      "gt_type": "Union[TyperArgument, TyperOption]",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "type",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "default",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "callback",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[Context, Parameter, Any], Any]]"
+    },
+    {
+      "file": "typer/core.py",
+      "function": "TyperArgument.__init__",
+      "param": "envvar",
+      "gt_type": "Union[None, str, list[str]]",
+      "pred_type": "Union[None, str, Sequence[str]]"
+    },
+    {
+      "file": "typer/models.py",
+      "function": "Default",
+      "param": "return",
+      "gt_type": "DefaultType",
+      "pred_type": "DefaultPlaceholder"
+    },
+    {
+      "file": "typer/cli.py",
+      "function": "maybe_add_run_to_cli",
+      "param": "cli",
+      "gt_type": "click.Group",
+      "pred_type": "TyperCLIGroup"
+    }
+  ],
+  "urllib3": [
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict._copy_from",
+      "param": "other",
+      "gt_type": "HTTPHeaderDict",
+      "pred_type": "ValidHTTPHeaderSource"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "ConnectionPool.__exit__",
+      "param": "return",
+      "gt_type": "Literal[False]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._get_timeout",
+      "param": "timeout",
+      "gt_type": "_TYPE_TIMEOUT",
+      "pred_type": "src.urllib3.util.timeout.Timeout"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._make_request",
+      "param": "timeout",
+      "gt_type": "_TYPE_TIMEOUT",
+      "pred_type": "src.urllib3.util.timeout.Timeout"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.get_redirect_location",
+      "param": "return",
+      "gt_type": "Union[None, str, Literal[False]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_url_from_connection",
+      "param": "conn",
+      "gt_type": "Union[HTTPConnection, HTTPSConnection]",
+      "pred_type": "HTTPConnection"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "HostChangedError.__init__",
+      "param": "pool",
+      "gt_type": "src.urllib3.connectionpool.ConnectionPool",
+      "pred_type": "HTTPConnectionPool"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "HeaderParsingError.__init__",
+      "param": "unparsed_data",
+      "gt_type": "Union[None, bytes, str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager.__exit__",
+      "param": "return",
+      "gt_type": "Literal[False]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/util/ssl_match_hostname.py",
+      "function": "_dnsname_match",
+      "param": "return",
+      "gt_type": "Union[None, bool, Match[str]]",
+      "pred_type": "Union[None, bool, re.Match[str]]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport._ssl_io_loop",
+      "param": "return",
+      "gt_type": "_ReturnValue",
+      "pred_type": "TypeVar[_ReturnValue]"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.load_verify_locations",
+      "param": "cafile",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, io.BytesIO]"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/response.py",
+      "function": "EmscriptenHttpResponseWrapper.__init__",
+      "param": "connection",
+      "gt_type": "Union[None, src.urllib3._base_connection.BaseHTTPConnection, src.urllib3._base_connection.BaseHTTPSConnection]",
+      "pred_type": "Union[EmscriptenHTTPConnection, None]"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/response.py",
+      "function": "EmscriptenHttpResponseWrapper._init_length",
+      "param": "request_method",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/connection.py",
+      "function": "EmscriptenHTTPConnection.__init__",
+      "param": "timeout",
+      "gt_type": "src.urllib3.util.timeout._TYPE_TIMEOUT",
+      "pred_type": "float"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/connection.py",
+      "function": "EmscriptenHTTPConnection.getresponse",
+      "param": "return",
+      "gt_type": "src.urllib3.response.BaseHTTPResponse",
+      "pred_type": "src.urllib3.contrib.emscripten.response.EmscriptenHttpResponseWrapper"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/connection.py",
+      "function": "EmscriptenHTTPSConnection.__init__",
+      "param": "timeout",
+      "gt_type": "src.urllib3.util.timeout._TYPE_TIMEOUT",
+      "pred_type": "float"
+    }
+  ],
+  "vnpy": [
+    {
+      "file": "vnpy/rpc/server.py",
+      "function": "RpcServer.publish",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "float"
+    },
+    {
+      "file": "vnpy/trader/setting.py",
+      "function": "get_settings",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[bool, int, str]]"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.query_bar_history",
+      "param": "return",
+      "gt_type": "Union[None, list[vnpy.trader.object.BarData]]",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.query_tick_history",
+      "param": "return",
+      "gt_type": "Union[None, list[vnpy.trader.object.TickData]]",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_bf_optimization",
+      "param": "max_workers",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    }
+  ]
+}

@@ -1,0 +1,1621 @@
+{
+  "project": "urllib3",
+  "n_funcs": 451,
+  "total": 1232,
+  "total_possible": 1232,
+  "exact_correct": 1003,
+  "base_correct": 1064,
+  "exact_acc": 0.8141233766233766,
+  "base_acc": 0.8636363636363636,
+  "exact_precision": 0.8141,
+  "base_precision": 0.8636,
+  "exact_recall": 0.8141,
+  "base_recall": 0.8636,
+  "coverage": 0.939935064935065,
+  "wrong": [
+    {
+      "file": "noxfile.py",
+      "function": "tests_impl",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "tests_impl",
+      "param": "extras",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "tests_impl",
+      "param": "byte_string_comparisons",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "tests_impl",
+      "param": "integration",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "tests_impl",
+      "param": "pytest_extra_args",
+      "gt_type": "list[str]",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "tests_impl",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "test",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "test",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "test_integration",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "test_integration",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "test_brotlipy",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "test_brotlipy",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "git_clone",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "git_clone",
+      "param": "git_url",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "git_clone",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "downstream_botocore",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "downstream_botocore",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "downstream_requests",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "downstream_requests",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "format",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "format",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "lint",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "lint",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "pyodideconsole",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "pyodideconsole",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "emscripten",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "emscripten",
+      "param": "runner",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "emscripten",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "mypy",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "mypy",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "docs",
+      "param": "session",
+      "gt_type": "nox.Session",
+      "pred_type": null
+    },
+    {
+      "file": "noxfile.py",
+      "function": "docs",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HasGettableStringKeys.keys",
+      "param": "return",
+      "gt_type": "Iterator[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "RecentlyUsedContainer.__iter__",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": "Iterator[_KT]"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.add",
+      "param": "key",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict._copy_from",
+      "param": "other",
+      "gt_type": "HTTPHeaderDict",
+      "pred_type": "ValidHTTPHeaderSource"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.__ior__",
+      "param": "other",
+      "gt_type": "Any",
+      "pred_type": "ValidHTTPHeaderSource"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.__or__",
+      "param": "other",
+      "gt_type": "Any",
+      "pred_type": "ValidHTTPHeaderSource"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.__ror__",
+      "param": "other",
+      "gt_type": "Any",
+      "pred_type": "ValidHTTPHeaderSource"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "body",
+      "gt_type": "Union[None, src._base_connection._TYPE_BODY]",
+      "pred_type": "Union[None, bytes, str, IO[bytes], IO[str], Iterable[Union[bytes, str]]]"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "fields",
+      "gt_type": "Union[None, src.filepost._TYPE_FIELDS]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[None, src._collections.HTTPHeaderDict, Mapping[str, str]]"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "preload_content",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "decode_content",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "redirect",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "retries",
+      "gt_type": "Union[None, bool, int, src.util.retry.Retry]",
+      "pred_type": "Union[None, int, src.util.retry.Retry]"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "timeout",
+      "gt_type": "Union[None, float, int, src.util.timeout.Timeout]",
+      "pred_type": "Union[float, src.util.timeout.Timeout]"
+    },
+    {
+      "file": "src/urllib3/__init__.py",
+      "function": "request",
+      "param": "return",
+      "gt_type": "src.response.BaseHTTPResponse",
+      "pred_type": "src.response.HTTPResponse"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "ConnectionPool.__exit__",
+      "param": "return",
+      "gt_type": "Literal[False]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool.__init__",
+      "param": "retries",
+      "gt_type": "Union[None, bool, int, src.urllib3.util.retry.Retry]",
+      "pred_type": "Union[None, src.urllib3.util.retry.Retry]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._get_conn",
+      "param": "timeout",
+      "gt_type": "Union[None, float]",
+      "pred_type": "_TYPE_TIMEOUT"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._put_conn",
+      "param": "conn",
+      "gt_type": "Union[None, src.urllib3._base_connection.BaseHTTPConnection]",
+      "pred_type": "src.urllib3._base_connection.BaseHTTPConnection"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._get_timeout",
+      "param": "timeout",
+      "gt_type": "_TYPE_TIMEOUT",
+      "pred_type": "src.urllib3.util.timeout.Timeout"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._make_request",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, str], None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool._make_request",
+      "param": "timeout",
+      "gt_type": "_TYPE_TIMEOUT",
+      "pred_type": "src.urllib3.util.timeout.Timeout"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool.urlopen",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, str], None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool.urlopen",
+      "param": "retries",
+      "gt_type": "Union[None, bool, int, src.urllib3.util.retry.Retry]",
+      "pred_type": "Union[None, int, src.urllib3.util.retry.Retry]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool.urlopen",
+      "param": "pool_timeout",
+      "gt_type": "Union[None, int]",
+      "pred_type": "_TYPE_TIMEOUT"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPConnectionPool.urlopen",
+      "param": "body_pos",
+      "gt_type": "Union[None, src.urllib3.util.request._TYPE_BODY_POSITION]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPSConnectionPool.__init__",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, str], None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPSConnectionPool.__init__",
+      "param": "retries",
+      "gt_type": "Union[None, bool, int, src.urllib3.util.retry.Retry]",
+      "pred_type": "Union[None, int, src.urllib3.util.retry.Retry]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPSConnectionPool.__init__",
+      "param": "ssl_minimum_version",
+      "gt_type": "Union[None, ssl.TLSVersion]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPSConnectionPool.__init__",
+      "param": "ssl_maximum_version",
+      "gt_type": "Union[None, ssl.TLSVersion]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPSConnectionPool._prepare_proxy",
+      "param": "conn",
+      "gt_type": "src.urllib3.connection.HTTPSConnection",
+      "pred_type": "src.urllib3._base_connection.BaseHTTPConnection"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "HTTPSConnectionPool._validate_conn",
+      "param": "conn",
+      "gt_type": "src.urllib3._base_connection.BaseHTTPConnection",
+      "pred_type": "src.urllib3._base_connection.BaseHTTPSConnection"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "_url_from_pool",
+      "param": "pool",
+      "gt_type": "Union[HTTPConnectionPool, HTTPSConnectionPool]",
+      "pred_type": "ConnectionPool"
+    },
+    {
+      "file": "src/urllib3/connectionpool.py",
+      "function": "_close_pool_connections",
+      "param": "pool",
+      "gt_type": "queue.LifoQueue",
+      "pred_type": "queue.Queue"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.__init__",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[bytes, bytes], Mapping[str, str]]",
+      "pred_type": "Union[dict, None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.__init__",
+      "param": "status",
+      "gt_type": "int",
+      "pred_type": "Union[int, str]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.get_redirect_location",
+      "param": "return",
+      "gt_type": "Union[None, str, Literal[False]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.data",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.url",
+      "param": "url",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.url",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.stream",
+      "param": "amt",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.read1",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.read_chunked",
+      "param": "return",
+      "gt_type": "Iterator[bytes]",
+      "pred_type": "Union[None, Iterator[bytes]]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse._decode",
+      "param": "data",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse._decode",
+      "param": "decode_content",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse._decode",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.readinto",
+      "param": "b",
+      "gt_type": "bytearray",
+      "pred_type": "Union[bytearray, memoryview]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.getheader",
+      "param": "default",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "BaseHTTPResponse.getheader",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.__init__",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[bytes, bytes], Mapping[str, str]]",
+      "pred_type": "Union[dict, None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.__init__",
+      "param": "connection",
+      "gt_type": "Union[None, src.urllib3.connection.HTTPConnection]",
+      "pred_type": "Union[None, src.urllib3._base_connection.BaseHTTPConnection]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.data",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse._raw_read",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.read",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.read1",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.stream",
+      "param": "amt",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse._handle_chunk",
+      "param": "return",
+      "gt_type": "bytes",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.read_chunked",
+      "param": "amt",
+      "gt_type": "Union[None, int]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.read_chunked",
+      "param": "decode_content",
+      "gt_type": "Union[None, bool]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.read_chunked",
+      "param": "return",
+      "gt_type": "Generator[bytes, None, None]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/response.py",
+      "function": "HTTPResponse.url",
+      "param": "url",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/urllib3/_request_methods.py",
+      "function": "RequestMethods.__init__",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, str], None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/_request_methods.py",
+      "function": "RequestMethods.urlopen",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, str], None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/_request_methods.py",
+      "function": "RequestMethods.urlopen",
+      "param": "multipart_boundary",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes]"
+    },
+    {
+      "file": "src/urllib3/_request_methods.py",
+      "function": "RequestMethods.request_encode_url",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, str], None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/fields.py",
+      "function": "RequestField.__init__",
+      "param": "data",
+      "gt_type": "_TYPE_FIELD_VALUE",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/fields.py",
+      "function": "RequestField._render_parts",
+      "param": "header_parts",
+      "gt_type": "Union[dict[str, Union[None, _TYPE_FIELD_VALUE]], Sequence[tuple[str, Union[None, _TYPE_FIELD_VALUE]]]]",
+      "pred_type": "Union[dict[str, Union[None, bytes, str]], Iterable[tuple[str, Union[None, bytes, str]]]]"
+    },
+    {
+      "file": "src/urllib3/filepost.py",
+      "function": "iter_field_objects",
+      "param": "return",
+      "gt_type": "Iterable[src.urllib3.fields.RequestField]",
+      "pred_type": "Iterator[src.urllib3.fields.RequestField]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPConnection.__init__",
+      "param": "socket_options",
+      "gt_type": "Union[None, src.urllib3.util.connection._TYPE_SOCKET_OPTIONS]",
+      "pred_type": "src.urllib3.util.connection._TYPE_SOCKET_OPTIONS"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPConnection.request",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "host",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "port",
+      "gt_type": "Union[None, int]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "timeout",
+      "gt_type": "src.urllib3.util.timeout._TYPE_TIMEOUT",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "source_address",
+      "gt_type": "Union[None, tuple[str, int]]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "blocksize",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "socket_options",
+      "gt_type": "Union[None, src.urllib3.util.connection._TYPE_SOCKET_OPTIONS]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "proxy",
+      "gt_type": "Union[None, src.urllib3.util.url.Url]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "proxy_config",
+      "gt_type": "Union[None, src.urllib3._base_connection.ProxyConfig]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "cert_reqs",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "assert_hostname",
+      "gt_type": "Union[None, str, Literal[False]]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "assert_fingerprint",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "server_hostname",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ssl_context",
+      "gt_type": "Union[None, ssl.SSLContext]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ca_certs",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ca_cert_dir",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ca_cert_data",
+      "gt_type": "Union[None, bytes, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ssl_minimum_version",
+      "gt_type": "Union[None, int]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ssl_maximum_version",
+      "gt_type": "Union[None, int]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "ssl_version",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "cert_file",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "key_file",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.__init__",
+      "param": "key_password",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "key_file",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "cert_file",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "cert_reqs",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "key_password",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "ca_certs",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "assert_hostname",
+      "gt_type": "Union[None, str, Literal[False]]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "assert_fingerprint",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "ca_cert_dir",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection.set_cert",
+      "param": "ca_cert_data",
+      "gt_type": "Union[None, bytes, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection._connect_tls_proxy",
+      "param": "hostname",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection._connect_tls_proxy",
+      "param": "sock",
+      "gt_type": "socket.socket",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "HTTPSConnection._connect_tls_proxy",
+      "param": "return",
+      "gt_type": "ssl.SSLSocket",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_ssl_wrap_socket_and_match_hostname",
+      "param": "sock",
+      "gt_type": "socket.socket",
+      "pred_type": "Union[socket.socket, src.urllib3.util.ssltransport.SSLTransport]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_ssl_wrap_socket_and_match_hostname",
+      "param": "key_password",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_ssl_wrap_socket_and_match_hostname",
+      "param": "assert_hostname",
+      "gt_type": "Union[None, str, Literal[False]]",
+      "pred_type": "Union[None, bool, str]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_ssl_wrap_socket_and_match_hostname",
+      "param": "ssl_context",
+      "gt_type": "Union[None, ssl.SSLContext]",
+      "pred_type": "Union[None, src.urllib3.util.ssltransport.SSLTransport, ssl.SSLContext]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_match_hostname",
+      "param": "cert",
+      "gt_type": "Union[None, src.urllib3.util.ssl_._TYPE_PEER_CERT_RET_DICT]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_match_hostname",
+      "param": "asserted_hostname",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_wrap_proxy_error",
+      "param": "proxy_scheme",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/connection.py",
+      "function": "_url_from_connection",
+      "param": "conn",
+      "gt_type": "Union[HTTPConnection, HTTPSConnection]",
+      "pred_type": "HTTPConnection"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "HostChangedError.__init__",
+      "param": "pool",
+      "gt_type": "src.urllib3.connectionpool.ConnectionPool",
+      "pred_type": "HTTPConnectionPool"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "HostChangedError.__init__",
+      "param": "retries",
+      "gt_type": "Union[int, src.urllib3.util.retry.Retry]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "InvalidChunkLength.__init__",
+      "param": "length",
+      "gt_type": "bytes",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "HeaderParsingError.__init__",
+      "param": "defects",
+      "gt_type": "list[email.errors.MessageDefect]",
+      "pred_type": "Union[list[email.errors.MessageDefect], None, email.errors.MessageDefect]"
+    },
+    {
+      "file": "src/urllib3/exceptions.py",
+      "function": "HeaderParsingError.__init__",
+      "param": "unparsed_data",
+      "gt_type": "Union[None, bytes, str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager.__exit__",
+      "param": "return",
+      "gt_type": "Literal[False]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager._new_pool",
+      "param": "port",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager.connection_from_host",
+      "param": "host",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager.connection_from_host",
+      "param": "scheme",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager.connection_from_url",
+      "param": "pool_kwargs",
+      "gt_type": "Union[dict[str, Any], None]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "ProxyManager.__init__",
+      "param": "proxy_url",
+      "gt_type": "str",
+      "pred_type": "Union[src.urllib3.connectionpool.HTTPConnectionPool, str]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "ProxyManager.connection_from_host",
+      "param": "host",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "ProxyManager.connection_from_host",
+      "param": "scheme",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "ProxyManager.connection_from_host",
+      "param": "pool_kwargs",
+      "gt_type": "Union[dict[str, Any], None]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "proxy_from_url",
+      "param": "url",
+      "gt_type": "str",
+      "pred_type": "Union[src.urllib3.connectionpool.HTTPConnectionPool, str]"
+    },
+    {
+      "file": "src/urllib3/util/util.py",
+      "function": "reraise",
+      "param": "tp",
+      "gt_type": "Union[None, type[BaseException]]",
+      "pred_type": "type[BaseException]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "_is_bpo_43522_fixed",
+      "param": "pypy_version_info",
+      "gt_type": "Union[None, _TYPE_VERSION_INFO]",
+      "pred_type": "Union[None, tuple[int, int, int]]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "_is_has_never_check_common_name_reliable",
+      "param": "pypy_version_info",
+      "gt_type": "Union[None, _TYPE_VERSION_INFO]",
+      "pred_type": "Union[None, tuple[int, int, int]]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "assert_fingerprint",
+      "param": "cert",
+      "gt_type": "Union[None, bytes]",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "resolve_cert_reqs",
+      "param": "candidate",
+      "gt_type": "Union[None, int, str]",
+      "pred_type": "Union[None, int, ssl.VerifyMode, str]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "resolve_cert_reqs",
+      "param": "return",
+      "gt_type": "ssl.VerifyMode",
+      "pred_type": "Union[int, ssl.VerifyMode]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "create_urllib3_context",
+      "param": "cert_reqs",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, int, ssl.VerifyMode]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "create_urllib3_context",
+      "param": "ssl_minimum_version",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, ssl.TLSVersion]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "create_urllib3_context",
+      "param": "ssl_maximum_version",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, ssl.TLSVersion]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "ssl_wrap_socket",
+      "param": "key_password",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "ssl_wrap_socket",
+      "param": "return",
+      "gt_type": "Union[src.urllib3.util.ssltransport.SSLTransport, ssl.SSLSocket]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/util/ssl_.py",
+      "function": "_is_key_file_encrypted",
+      "param": "key_file",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_match_hostname.py",
+      "function": "_dnsname_match",
+      "param": "dn",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/util/ssl_match_hostname.py",
+      "function": "_dnsname_match",
+      "param": "return",
+      "gt_type": "Union[None, bool, Match[str]]",
+      "pred_type": "Union[None, bool, re.Match[str]]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_match_hostname.py",
+      "function": "_ipaddress_match",
+      "param": "ipname",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/urllib3/util/ssl_match_hostname.py",
+      "function": "match_hostname",
+      "param": "cert",
+      "gt_type": "Union[None, src.urllib3.util.ssl_._TYPE_PEER_CERT_RET_DICT]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.__init__",
+      "param": "total",
+      "gt_type": "Union[None, bool, int]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.__init__",
+      "param": "redirect",
+      "gt_type": "Union[None, bool, int]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.__init__",
+      "param": "allowed_methods",
+      "gt_type": "Union[None, Collection[str]]",
+      "pred_type": "Collection[str]"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.__init__",
+      "param": "backoff_max",
+      "gt_type": "float",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.from_int",
+      "param": "retries",
+      "gt_type": "Union[None, Retry, bool, int]",
+      "pred_type": "Union[None, Retry, int]"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.from_int",
+      "param": "redirect",
+      "gt_type": "Union[None, bool, int]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/urllib3/util/retry.py",
+      "function": "Retry.from_int",
+      "param": "default",
+      "gt_type": "Union[None, Retry, bool, int]",
+      "pred_type": "Union[None, Retry]"
+    },
+    {
+      "file": "src/urllib3/util/timeout.py",
+      "function": "Timeout.resolve_default_timeout",
+      "param": "return",
+      "gt_type": "Union[None, float]",
+      "pred_type": "_TYPE_TIMEOUT"
+    },
+    {
+      "file": "src/urllib3/util/timeout.py",
+      "function": "Timeout.read_timeout",
+      "param": "return",
+      "gt_type": "Union[None, float]",
+      "pred_type": "_TYPE_TIMEOUT"
+    },
+    {
+      "file": "src/urllib3/util/url.py",
+      "function": "_encode_invalid_chars",
+      "param": "component",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/util/url.py",
+      "function": "_encode_invalid_chars",
+      "param": "allowed_chars",
+      "gt_type": "Container[str]",
+      "pred_type": "set[str]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport.read",
+      "param": "buffer",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Union[None, _WriteBuffer]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport.recv",
+      "param": "return",
+      "gt_type": "Union[bytes, int]",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport.recv_into",
+      "param": "return",
+      "gt_type": "Union[None, bytes, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport.makefile",
+      "param": "return",
+      "gt_type": "Union[socket.SocketIO, BinaryIO, TextIO]",
+      "pred_type": "io.IOBase"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport.getpeercert",
+      "param": "return",
+      "gt_type": "src.urllib3.util.ssl_._TYPE_PEER_CERT_RET",
+      "pred_type": "Union[dict, None, bytes]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport.shared_ciphers",
+      "param": "return",
+      "gt_type": "Union[list[tuple[str, str, int]], None]",
+      "pred_type": "list[tuple[str, str]]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport._wrap_ssl_read",
+      "param": "buffer",
+      "gt_type": "Union[None, bytearray]",
+      "pred_type": "Union[None, bytearray, memoryview]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport._wrap_ssl_read",
+      "param": "return",
+      "gt_type": "Union[bytes, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport._ssl_io_loop",
+      "param": "arg1",
+      "gt_type": "Union[None, bytes, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/urllib3/util/ssltransport.py",
+      "function": "SSLTransport._ssl_io_loop",
+      "param": "arg2",
+      "gt_type": "Union[None, bytearray]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/urllib3/util/request.py",
+      "function": "set_file_position",
+      "param": "body",
+      "gt_type": "Any",
+      "pred_type": "BinaryIO"
+    },
+    {
+      "file": "src/urllib3/util/request.py",
+      "function": "set_file_position",
+      "param": "pos",
+      "gt_type": "Union[None, _TYPE_BODY_POSITION]",
+      "pred_type": "Union[None, _TYPE_FAILEDTELL, int]"
+    },
+    {
+      "file": "src/urllib3/util/request.py",
+      "function": "set_file_position",
+      "param": "return",
+      "gt_type": "Union[None, _TYPE_BODY_POSITION]",
+      "pred_type": "Union[None, _TYPE_FAILEDTELL, int]"
+    },
+    {
+      "file": "src/urllib3/util/request.py",
+      "function": "rewind_body",
+      "param": "body",
+      "gt_type": "IO[AnyStr]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/util/request.py",
+      "function": "body_to_chunks",
+      "param": "body",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/contrib/socks.py",
+      "function": "SOCKSConnection.__init__",
+      "param": "_socks_options",
+      "gt_type": "_TYPE_SOCKS_OPTIONS",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "WrappedSocket.settimeout",
+      "param": "timeout",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "WrappedSocket.getpeercert",
+      "param": "return",
+      "gt_type": "Union[dict[str, list], None]",
+      "pred_type": "Union[dict[str, Any], None, bytes]"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.load_verify_locations",
+      "param": "cafile",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.load_verify_locations",
+      "param": "capath",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.load_cert_chain",
+      "param": "password",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, bytes, str]"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.set_alpn_protocols",
+      "param": "protocols",
+      "gt_type": "list[Union[bytes, str]]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.set_alpn_protocols",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.minimum_version",
+      "param": "minimum_version",
+      "gt_type": "int",
+      "pred_type": "ssl.TLSVersion"
+    },
+    {
+      "file": "src/urllib3/contrib/pyopenssl.py",
+      "function": "PyOpenSSLContext.maximum_version",
+      "param": "maximum_version",
+      "gt_type": "int",
+      "pred_type": "ssl.TLSVersion"
+    },
+    {
+      "file": "src/urllib3/http2/connection.py",
+      "function": "HTTP2Connection.putheader",
+      "param": "header",
+      "gt_type": "Union[bytes, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/http2/connection.py",
+      "function": "HTTP2Connection.endheaders",
+      "param": "message_body",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/urllib3/http2/connection.py",
+      "function": "HTTP2Connection.send",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "src.urllib3._base_connection._TYPE_BODY"
+    },
+    {
+      "file": "src/urllib3/http2/connection.py",
+      "function": "HTTP2Connection.set_tunnel",
+      "param": "headers",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[None, src.urllib3._collections.HTTPHeaderDict]"
+    },
+    {
+      "file": "src/urllib3/http2/connection.py",
+      "function": "HTTP2Response.__init__",
+      "param": "request_url",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/response.py",
+      "function": "EmscriptenHttpResponseWrapper.__init__",
+      "param": "connection",
+      "gt_type": "Union[None, src.urllib3._base_connection.BaseHTTPConnection, src.urllib3._base_connection.BaseHTTPSConnection]",
+      "pred_type": "Union[EmscriptenHTTPConnection, None]"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/response.py",
+      "function": "EmscriptenHttpResponseWrapper.connection",
+      "param": "return",
+      "gt_type": "Union[None, src.urllib3._base_connection.BaseHTTPConnection, src.urllib3._base_connection.BaseHTTPSConnection]",
+      "pred_type": null
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/response.py",
+      "function": "EmscriptenHttpResponseWrapper.stream",
+      "param": "amt",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/response.py",
+      "function": "EmscriptenHttpResponseWrapper._init_length",
+      "param": "request_method",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/connection.py",
+      "function": "EmscriptenHTTPConnection.__init__",
+      "param": "timeout",
+      "gt_type": "src.urllib3.util.timeout._TYPE_TIMEOUT",
+      "pred_type": "float"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/connection.py",
+      "function": "EmscriptenHTTPConnection.getresponse",
+      "param": "return",
+      "gt_type": "src.urllib3.response.BaseHTTPResponse",
+      "pred_type": "src.urllib3.contrib.emscripten.response.EmscriptenHttpResponseWrapper"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/connection.py",
+      "function": "EmscriptenHTTPSConnection.__init__",
+      "param": "timeout",
+      "gt_type": "src.urllib3.util.timeout._TYPE_TIMEOUT",
+      "pred_type": "float"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/fetch.py",
+      "function": "_ReadStream.__init__",
+      "param": "int_buffer",
+      "gt_type": "pyodide.ffi.JsArray",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/fetch.py",
+      "function": "_ReadStream.__init__",
+      "param": "byte_buffer",
+      "gt_type": "pyodide.ffi.JsArray",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/fetch.py",
+      "function": "_ReadStream.__init__",
+      "param": "worker",
+      "gt_type": "pyodide.ffi.JsProxy",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/fetch.py",
+      "function": "_ReadStream.__init__",
+      "param": "request",
+      "gt_type": "src.urllib3.contrib.emscripten.request.EmscriptenRequest",
+      "pred_type": "Union[None, src.urllib3.contrib.emscripten.request.EmscriptenRequest]"
+    },
+    {
+      "file": "src/urllib3/contrib/emscripten/fetch.py",
+      "function": "_ReadStream.readinto",
+      "param": "byte_obj",
+      "gt_type": "Buffer",
+      "pred_type": "bytearray"
+    }
+  ],
+  "covered_slots": 1158
+}

@@ -1,0 +1,843 @@
+{
+  "black": [
+    {
+      "file": "src/black/trans.py",
+      "function": "original_is_simple_lookup_func",
+      "param": "step",
+      "gt_type": "Literal[-1, 1]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "is_expression_chained",
+      "param": "chained_leaves",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringTransformer.do_transform",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "CustomSplitMapMixin._get_key",
+      "param": "return",
+      "gt_type": "CustomSplitMapMixin._Key",
+      "pred_type": "tuple[StringID, str]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringMerger.do_transform",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringMerger._remove_backslash_line_continuation_chars",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringMerger._merge_string_group",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenStripper.do_transform",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenStripper._transform_to_new_line",
+      "param": "string_and_rpar_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "BaseStringSplitter._prefer_paren_wrap_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "BaseStringSplitter._prefer_paren_wrap_match",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Index, None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter.do_transform",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._iter_nameescape_slices",
+      "param": "return",
+      "gt_type": "Iterator[tuple[Index, Index]]",
+      "pred_type": "Iterator[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._iter_fexpr_slices",
+      "param": "return",
+      "gt_type": "Iterator[tuple[Index, Index]]",
+      "pred_type": "Iterator[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._get_illegal_split_indices",
+      "param": "return",
+      "gt_type": "set[Index]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._get_string_operator_leaves",
+      "param": "leaves",
+      "gt_type": "Iterable[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._return_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._return_match",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Index, None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._else_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._else_match",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Index, None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._assert_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._assert_match",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Index, None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._assign_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._assign_match",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Index, None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._dict_or_lambda_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._dict_or_lambda_match",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Index, None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper.do_transform",
+      "param": "string_indices",
+      "gt_type": "list[int]",
+      "pred_type": "list[Index]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParser.parse",
+      "param": "leaves",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "insert_str_child_factory",
+      "param": "return",
+      "gt_type": "Callable[[LN], None]",
+      "pred_type": "Callable[[blib2to3.pytree.Leaf], None]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "is_valid_index_factory",
+      "param": "seq",
+      "gt_type": "Sequence",
+      "pred_type": "Collection"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "generate_comments",
+      "param": "leaf",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Leaf"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "normalize_trailing_prefix",
+      "param": "leaf",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Leaf"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "children_contains_fmt_on",
+      "param": "container",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "contains_pragma_comment",
+      "param": "comment_list",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Collection[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/blib2to3/pygram.py",
+      "function": "initialize",
+      "param": "cache_dir",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, os.PathLike[str]]"
+    }
+  ],
+  "fastapi": [
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "servers",
+      "gt_type": "Union[None, list[dict[str, Union[Any, str]]]]",
+      "pred_type": "Union[None, list[dict[str, Any]]]"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "contact",
+      "gt_type": "Union[None, dict[str, Union[Any, str]]]",
+      "pred_type": "Union[None, dict[str, Any]]"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "license_info",
+      "gt_type": "Union[None, dict[str, Union[Any, str]]]",
+      "pred_type": "Union[None, dict[str, Any]]"
+    }
+  ],
+  "flake8": [
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_explicitly_chosen",
+      "param": "option",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_explicitly_chosen",
+      "param": "extend",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "option",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "default",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "extended_default",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "extend",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/checker.py",
+      "function": "FileChecker._extract_syntax_information",
+      "param": "exception",
+      "gt_type": "Exception",
+      "pred_type": "Union[SyntaxError, tokenize.TokenError]"
+    },
+    {
+      "file": "src/flake8/checker.py",
+      "function": "find_offset",
+      "param": "offset",
+      "gt_type": "int",
+      "pred_type": "Union[tuple[int, int], int]"
+    },
+    {
+      "file": "src/flake8/checker.py",
+      "function": "find_offset",
+      "param": "mapping",
+      "gt_type": "flake8.processor._LogicalMapping",
+      "pred_type": "Sequence[tuple[int, tuple[int, int]]]"
+    }
+  ],
+  "flask": [
+    {
+      "file": "src/flask/cli.py",
+      "function": "_called_with_wrong_args",
+      "param": "f",
+      "gt_type": "Callable[..., src.flask.Flask]",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "prepare_import",
+      "param": "path",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "get_version",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "ScriptInfo.__init__",
+      "param": "create_app",
+      "gt_type": "Union[None, Callable[..., src.flask.Flask]]",
+      "pred_type": "Union[None, Callable[[], src.flask.Flask]]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_set_app",
+      "param": "param",
+      "gt_type": "click.Option",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_set_debug",
+      "param": "param",
+      "gt_type": "click.Option",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_env_file_callback",
+      "param": "param",
+      "gt_type": "click.Option",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "FlaskGroup.__init__",
+      "param": "create_app",
+      "gt_type": "Union[None, Callable[..., src.flask.Flask]]",
+      "pred_type": "Union[None, Callable[[], src.flask.Flask]]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "show_server_banner",
+      "param": "debug",
+      "gt_type": "bool",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "CertParamType.convert",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[ssl.SSLContext, str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_validate_key",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_validate_key",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "reload",
+      "gt_type": "bool",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "debugger",
+      "gt_type": "bool",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "cert",
+      "gt_type": "Union[None, tuple[str, Union[None, str]], ssl.SSLContext, Literal['adhoc']]",
+      "pred_type": "Union[None, tuple[str, str], ssl.SSLContext, str]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.endpoint",
+      "param": "return",
+      "gt_type": "Callable[[F], F]",
+      "pred_type": "Callable[[T_route], T_route]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "_path_is_relative_to",
+      "param": "base",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    }
+  ],
+  "poetry": [
+    {
+      "file": "src/poetry/utils/_compat.py",
+      "function": "encode",
+      "param": "string",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/poetry/utils/_compat.py",
+      "function": "is_relative_to",
+      "param": "other",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/config/source.py",
+      "function": "Source.to_dict",
+      "param": "return",
+      "gt_type": "dict[str, Union[bool, str]]",
+      "pred_type": "dict[str, str]"
+    }
+  ],
+  "pre-commit": [
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store._complete_clone",
+      "param": "git_cmd",
+      "gt_type": "Callable[..., None]",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store._shallow_clone",
+      "param": "git_cmd",
+      "gt_type": "Callable[..., None]",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store.delete_configs",
+      "param": "configs",
+      "gt_type": "list[str]",
+      "pred_type": "collections.abc.Sequence[str]"
+    },
+    {
+      "file": "pre_commit/commands/autoupdate.py",
+      "function": "_original_lines",
+      "param": "rev_infos",
+      "gt_type": "list[Union[None, RevInfo]]",
+      "pred_type": "collections.abc.Sequence[Union[None, RevInfo]]"
+    },
+    {
+      "file": "pre_commit/commands/autoupdate.py",
+      "function": "_write_new_config",
+      "param": "rev_infos",
+      "gt_type": "list[Union[None, RevInfo]]",
+      "pred_type": "collections.abc.Sequence[Union[None, RevInfo]]"
+    }
+  ],
+  "pre-commit-hooks": [
+    {
+      "file": "pre_commit_hooks/check_case_conflict.py",
+      "function": "directories_for",
+      "param": "files",
+      "gt_type": "set[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "pre_commit_hooks/check_case_conflict.py",
+      "function": "find_conflicting_filenames",
+      "param": "filenames",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "pre_commit_hooks/check_shebang_scripts_are_executable.py",
+      "function": "check_shebangs",
+      "param": "paths",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    }
+  ],
+  "private-gpt": [
+    {
+      "file": "private_gpt/server/ingest/ingest_watcher.py",
+      "function": "IngestWatcher.__init__",
+      "param": "on_file_changed",
+      "gt_type": "collections.abc.Callable[[pathlib.Path], None]",
+      "pred_type": "collections.abc.Callable[[pathlib.Path], Any]"
+    }
+  ],
+  "typer": [
+    {
+      "file": "typer/main.py",
+      "function": "get_command",
+      "param": "return",
+      "gt_type": "click.Command",
+      "pred_type": "Union[typer.core.TyperCommand, typer.core.TyperGroup]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "solve_typer_info_help",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_params_convertors_ctx_param_name_from_function",
+      "param": "return",
+      "gt_type": "tuple[list[Union[click.Argument, click.Option]], dict[str, Any], Union[None, str]]",
+      "pred_type": "tuple[list[click.Parameter], dict[str, Callable[[], Any]], Union[None, str]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_command_from_info",
+      "param": "return",
+      "gt_type": "click.Command",
+      "pred_type": "typer.core.TyperCommand"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "param_path_convertor",
+      "param": "value",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, os.PathLike, str]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_enum_convertor",
+      "param": "return",
+      "gt_type": "Callable[[], Any]",
+      "pred_type": "Callable[[], Union[None, enum.Enum]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_list_convertor",
+      "param": "default_value",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "generate_tuple_convertor",
+      "param": "return",
+      "gt_type": "Callable[[Union[None, tuple[Any, ...]]], Union[None, tuple[Any, ...]]]",
+      "pred_type": "Callable[[Union[None, Sequence]], Union[None, tuple[Any, ...]]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_callback",
+      "param": "convertors",
+      "gt_type": "Union[None, dict[str, Callable[[str], Any]]]",
+      "pred_type": "Union[None, dict[str, Callable[[], Any]]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_click_param",
+      "param": "return",
+      "gt_type": "tuple[Union[click.Argument, click.Option], Any]",
+      "pred_type": "tuple[Union[typer.core.TyperArgument, typer.core.TyperOption], Union[None, Callable[[], Any]]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_param_callback",
+      "param": "convertor",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "typer/main.py",
+      "function": "get_param_completion",
+      "param": "return",
+      "gt_type": "Union[None, Callable[..., Any]]",
+      "pred_type": "Union[None, Callable[[click.Context, list[str], str], Any]]"
+    },
+    {
+      "file": "typer/testing.py",
+      "function": "CliRunner.invoke",
+      "param": "env",
+      "gt_type": "Union[None, Mapping[str, str]]",
+      "pred_type": "Union[None, Mapping[str, Union[None, str]]]"
+    }
+  ],
+  "urllib3": [
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HasGettableStringKeys.keys",
+      "param": "return",
+      "gt_type": "Iterator[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.__setitem__",
+      "param": "key",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.setdefault",
+      "param": "key",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/urllib3/_collections.py",
+      "function": "HTTPHeaderDict.add",
+      "param": "key",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "PoolManager._new_pool",
+      "param": "port",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "ProxyManager.__init__",
+      "param": "proxy_url",
+      "gt_type": "str",
+      "pred_type": "Union[src.urllib3.connectionpool.HTTPConnectionPool, str]"
+    },
+    {
+      "file": "src/urllib3/poolmanager.py",
+      "function": "proxy_from_url",
+      "param": "url",
+      "gt_type": "str",
+      "pred_type": "Union[src.urllib3.connectionpool.HTTPConnectionPool, str]"
+    }
+  ],
+  "vnpy": [
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_index",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_datetime",
+      "param": "return",
+      "gt_type": "datetime.datetime",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_bar",
+      "param": "return",
+      "gt_type": "vnpy.trader.object.BarData",
+      "pred_type": "Union[None, vnpy.trader.object.BarData]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_price_range",
+      "param": "min_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_price_range",
+      "param": "max_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_volume_range",
+      "param": "min_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_volume_range",
+      "param": "max_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "save_json",
+      "param": "data",
+      "gt_type": "dict",
+      "pred_type": "Any"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "round_to",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "round_to",
+      "param": "target",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "floor_to",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "floor_to",
+      "param": "target",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "ceil_to",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "ceil_to",
+      "param": "target",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "get_digits",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, int]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "BarGenerator.__init__",
+      "param": "on_bar",
+      "gt_type": "Callable",
+      "pred_type": "Callable[[vnpy.trader.object.BarData], None]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "BarGenerator.__init__",
+      "param": "on_window_bar",
+      "gt_type": "Callable",
+      "pred_type": "Union[None, Callable[[vnpy.trader.object.BarData], None]]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "BarGenerator.__init__",
+      "param": "daily_end",
+      "gt_type": "datetime.time",
+      "pred_type": "Union[None, datetime.time]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "ArrayManager.std",
+      "param": "nbdev",
+      "gt_type": "int",
+      "pred_type": "float"
+    }
+  ]
+}

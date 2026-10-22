@@ -1,0 +1,19 @@
+{
+  "eligible_files_total": 39,
+  "parse_failures": {},
+  "project": "urllib3",
+  "python_files_total": 42,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "dummyserver/testcase.py",
+    "src/urllib3/_collections.py",
+    "src/urllib3/poolmanager.py",
+    "src/urllib3/util/response.py"
+  ],
+  "selected_files_total": 4,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 4
+}

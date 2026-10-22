@@ -1,0 +1,16 @@
+name: Reproduction smoke checks
+
+on: [push, pull_request]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -c reproduce/constraints-py313.txt -e '.[reproduce,dev]' -e ./vendor
+      - run: python -m pip check
+      - run: python scripts/build_rq1_tables.py --check
+      - run: python -m pytest tests/test_reproduction.py tests/test_component_ablations.py tests/test_postprocess_namedtuple_elements.py tests/test_rq1_logs.py

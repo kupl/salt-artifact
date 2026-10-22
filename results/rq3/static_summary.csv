@@ -1,0 +1,4 @@
+system,correct_slots,inferred_slots,all_slots,recall_pct,precision_pct
+hityper,2550,5325,12984,19.64,47.89
+pyrefly,3266,3651,12984,25.15,89.45
+salt,3537,3706,12984,27.24,95.44

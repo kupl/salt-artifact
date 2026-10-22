@@ -1,0 +1,18 @@
+{
+  "eligible_files_total": 25,
+  "parse_failures": {},
+  "project": "flake8",
+  "python_files_total": 34,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "src/flake8/__init__.py",
+    "src/flake8/checker.py",
+    "src/flake8/style_guide.py"
+  ],
+  "selected_files_total": 3,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 3
+}

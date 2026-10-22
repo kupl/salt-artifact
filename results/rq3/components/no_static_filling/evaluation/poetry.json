@@ -1,0 +1,1390 @@
+{
+  "project": "poetry",
+  "n_funcs": 865,
+  "total": 1825,
+  "total_possible": 1825,
+  "exact_correct": 1629,
+  "base_correct": 1701,
+  "exact_acc": 0.8926027397260274,
+  "base_acc": 0.932054794520548,
+  "exact_precision": 0.8926,
+  "base_precision": 0.9321,
+  "exact_recall": 0.8926,
+  "base_recall": 0.9321,
+  "coverage": 1.0,
+  "wrong": [
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.create_pool",
+      "param": "sources",
+      "gt_type": "collections.abc.Iterable[dict[str, Any]]",
+      "pred_type": "Union[list[dict[str, Any]], tuple]"
+    },
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.create_package_source",
+      "param": "source",
+      "gt_type": "dict[str, str]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.create_package_source",
+      "param": "return",
+      "gt_type": "poetry.repositories.http_repository.HTTPRepository",
+      "pred_type": "Union[poetry.repositories.legacy_repository.LegacyRepository, poetry.repositories.pypi_repository.PyPiRepository, poetry.repositories.single_page_repository.SinglePageRepository]"
+    },
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.create_pyproject_from_package",
+      "param": "package",
+      "gt_type": "poetry.core.packages.package.Package",
+      "pred_type": "ProjectPackage"
+    },
+    {
+      "file": "src/poetry/factory.py",
+      "function": "Factory.validate",
+      "param": "return",
+      "gt_type": "dict[str, list[str]]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/poetry/poetry.py",
+      "function": "Poetry.__init__",
+      "param": "local_config",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "pathlib.Path"
+    },
+    {
+      "file": "src/poetry/utils/pip.py",
+      "function": "pip_install",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "function": "FileCache.put",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "T"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "function": "FileCache._deserialize",
+      "param": "data_raw",
+      "gt_type": "bytes",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "function": "ArtifactCache._get_directory_from_hash",
+      "param": "key_parts",
+      "gt_type": "Any",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "function": "ArtifactCache.get_cached_archive_for_link",
+      "param": "download_func",
+      "gt_type": "Union[None, collections.abc.Callable[[str, pathlib.Path], None]]",
+      "pred_type": "Union[None, collections.abc.Callable[[str, pathlib.Path], Any]]"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "function": "ArtifactCache.get_cached_archive_for_git",
+      "param": "env",
+      "gt_type": "poetry.utils.env.Env",
+      "pred_type": "Union[None, poetry.utils.env.Env]"
+    },
+    {
+      "file": "src/poetry/utils/isolated_build.py",
+      "function": "isolated_builder",
+      "param": "distribution",
+      "gt_type": "build.DistributionType",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/utils/isolated_build.py",
+      "function": "isolated_builder",
+      "param": "python_executable",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/utils/extras.py",
+      "function": "get_extra_package_names",
+      "param": "packages",
+      "gt_type": "collections.abc.Iterable[poetry.core.packages.package.Package]",
+      "pred_type": "collections.abc.Collection[poetry.core.packages.package.Package]"
+    },
+    {
+      "file": "src/poetry/utils/extras.py",
+      "function": "get_extra_package_names",
+      "param": "extras",
+      "gt_type": "collections.abc.Mapping[packaging.utils.NormalizedName, collections.abc.Iterable[packaging.utils.NormalizedName]]",
+      "pred_type": "collections.abc.Mapping[str, collections.abc.Iterable[str]]"
+    },
+    {
+      "file": "src/poetry/utils/extras.py",
+      "function": "get_extra_package_names",
+      "param": "extra_names",
+      "gt_type": "collections.abc.Collection[packaging.utils.NormalizedName]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/poetry/utils/extras.py",
+      "function": "get_extra_package_names",
+      "param": "return",
+      "gt_type": "set[packaging.utils.NormalizedName]",
+      "pred_type": "set[str]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "dependency_to_specification",
+      "param": "specification",
+      "gt_type": "BaseSpec",
+      "pred_type": "Union[dict[str, Any], tomlkit.items.InlineTable]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "dependency_to_specification",
+      "param": "return",
+      "gt_type": "BaseSpec",
+      "pred_type": "Union[dict[str, Any], tomlkit.items.InlineTable]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser.parse",
+      "param": "return",
+      "gt_type": "DependencySpec",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser._parse_pep508",
+      "param": "return",
+      "gt_type": "Union[DependencySpec, None]",
+      "pred_type": "Union[dict[str, Any], None, tomlkit.items.InlineTable]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser._parse_git_url",
+      "param": "return",
+      "gt_type": "Union[DependencySpec, None]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser._parse_url",
+      "param": "return",
+      "gt_type": "Union[DependencySpec, None]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser._parse_path",
+      "param": "return",
+      "gt_type": "Union[DependencySpec, None]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "src/poetry/utils/dependency_specification.py",
+      "function": "RequirementsParser._parse_simple",
+      "param": "return",
+      "gt_type": "Union[DependencySpec, None]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/poetry/utils/_compat.py",
+      "function": "encode",
+      "param": "string",
+      "gt_type": "str",
+      "pred_type": "Union[bytes, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "directory",
+      "param": "path",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "directory",
+      "param": "return",
+      "gt_type": "collections.abc.Iterator[pathlib.Path]",
+      "pred_type": "collections.abc.Iterator[Union[pathlib.Path, str]]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "_on_rm_error",
+      "param": "func",
+      "gt_type": "collections.abc.Callable[[str], None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "merge_dicts",
+      "param": "d1",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "merge_dicts",
+      "param": "d2",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "collections.abc.Mapping"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "download_file",
+      "param": "dest",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "download_file",
+      "param": "session",
+      "gt_type": "Union[None, poetry.utils.authenticator.Authenticator, requests.Session]",
+      "pred_type": "Union[None, poetry.utils.authenticator.Authenticator]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "Downloader.__init__",
+      "param": "dest",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "Downloader.__init__",
+      "param": "session",
+      "gt_type": "Union[None, poetry.utils.authenticator.Authenticator, requests.Session]",
+      "pred_type": "Union[None, poetry.utils.authenticator.Authenticator]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "get_package_version_display_string",
+      "param": "root",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": "Union[None, pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "paths_csv",
+      "param": "paths",
+      "gt_type": "list[pathlib.Path]",
+      "pred_type": "list"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "get_real_windows_path",
+      "param": "path",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "get_highest_priority_hash_type",
+      "param": "hash_types",
+      "gt_type": "collections.abc.Collection[str]",
+      "pred_type": "Union[None, collections.abc.Collection]"
+    },
+    {
+      "file": "src/poetry/utils/helpers.py",
+      "function": "extractall",
+      "param": "source",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/utils/shell.py",
+      "function": "Shell.activate",
+      "param": "return",
+      "gt_type": "Union[None, int]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/poetry/utils/authenticator.py",
+      "function": "AuthenticatorRepositoryConfig.certs",
+      "param": "config",
+      "gt_type": "poetry.config.config.Config",
+      "pred_type": "Union[None, poetry.config.config.Config]"
+    },
+    {
+      "file": "src/poetry/pyproject/toml.py",
+      "function": "PyProjectTOML.data",
+      "param": "return",
+      "gt_type": "tomlkit.toml_document.TOMLDocument",
+      "pred_type": "Union[None, tomlkit.toml_document.TOMLDocument]"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "int_normalizer",
+      "param": "val",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.config_source",
+      "param": "return",
+      "gt_type": "poetry.config.config_source.ConfigSource",
+      "pred_type": "poetry.config.dict_config_source.DictConfigSource"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.auth_config_source",
+      "param": "return",
+      "gt_type": "poetry.config.config_source.ConfigSource",
+      "pred_type": "poetry.config.dict_config_source.DictConfigSource"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.set_config_source",
+      "param": "config_source",
+      "gt_type": "poetry.config.config_source.ConfigSource",
+      "pred_type": "poetry.config.dict_config_source.DictConfigSource"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.set_auth_config_source",
+      "param": "config_source",
+      "gt_type": "poetry.config.config_source.ConfigSource",
+      "pred_type": "poetry.config.dict_config_source.DictConfigSource"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.merge",
+      "param": "config",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config.get",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/poetry/config/config.py",
+      "function": "Config._get_normalizer",
+      "param": "return",
+      "gt_type": "collections.abc.Callable[[str], Any]",
+      "pred_type": "collections.abc.Callable[[], Any]"
+    },
+    {
+      "file": "src/poetry/config/source.py",
+      "function": "Source.to_dict",
+      "param": "return",
+      "gt_type": "dict[str, Union[bool, str]]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "metadata_from_wheel_url",
+      "param": "session",
+      "gt_type": "Union[poetry.utils.authenticator.Authenticator, requests.Session]",
+      "pred_type": "requests.Session"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "MergeIntervals.__init__",
+      "param": "left",
+      "gt_type": "collections.abc.Iterable[int]",
+      "pred_type": "Union[list[int], tuple[int, ...]]"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "MergeIntervals.__init__",
+      "param": "right",
+      "gt_type": "collections.abc.Iterable[int]",
+      "pred_type": "Union[list[int], tuple[int, ...]]"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "ReadOnlyIOWrapper.name",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "ReadOnlyIOWrapper.write",
+      "param": "s",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "ReadOnlyIOWrapper.writelines",
+      "param": "lines",
+      "gt_type": "collections.abc.Iterable",
+      "pred_type": "collections.abc.Iterable[bytes]"
+    },
+    {
+      "file": "src/poetry/inspection/lazy_wheel.py",
+      "function": "LazyFileOverHTTP.__init__",
+      "param": "session",
+      "gt_type": "Union[poetry.utils.authenticator.Authenticator, requests.Session]",
+      "pred_type": "requests.Session"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo.__init__",
+      "param": "files",
+      "gt_type": "Union[None, Sequence[Mapping[str, str]]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo.__init__",
+      "param": "yanked",
+      "gt_type": "Union[bool, str]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo.__init__",
+      "param": "cache_version",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, poetry.core.constraints.version.Version]"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo.cache_version",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, poetry.core.constraints.version.Version]"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo._requirements_from_distribution",
+      "param": "dist",
+      "gt_type": "Union[pkginfo.BDist, pkginfo.SDist, pkginfo.Wheel]",
+      "pred_type": "pkginfo.Distribution"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo._from_distribution",
+      "param": "dist",
+      "gt_type": "Union[pkginfo.BDist, pkginfo.SDist, pkginfo.Wheel]",
+      "pred_type": "pkginfo.Distribution"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "function": "PackageInfo._get_poetry_package",
+      "param": "return",
+      "gt_type": "Union[None, poetry.core.packages.project_package.ProjectPackage]",
+      "pred_type": "Union[None, poetry.core.packages.package.Package]"
+    },
+    {
+      "file": "src/poetry/installation/wheel_installer.py",
+      "function": "WheelDestination.write_to_fs",
+      "param": "scheme",
+      "gt_type": "installer.utils.Scheme",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/installation/wheel_installer.py",
+      "function": "WheelInstaller.install",
+      "param": "wheel",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/installation/installer.py",
+      "function": "Installer.__init__",
+      "param": "installed",
+      "gt_type": "Union[None, poetry.repositories.Repository]",
+      "pred_type": "Union[None, poetry.repositories.installed_repository.InstalledRepository]"
+    },
+    {
+      "file": "src/poetry/installation/installer.py",
+      "function": "Installer.extras",
+      "param": "extras",
+      "gt_type": "list[str]",
+      "pred_type": "collections.abc.Iterable[str]"
+    },
+    {
+      "file": "src/poetry/installation/installer.py",
+      "function": "Installer._execute",
+      "param": "operations",
+      "gt_type": "list[poetry.installation.operations.operation.Operation]",
+      "pred_type": "collections.abc.Iterable[poetry.installation.operations.operation.Operation]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._execute_install",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._execute_update",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._execute_uninstall",
+      "param": "operation",
+      "gt_type": "poetry.installation.operations.Uninstall",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._install",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._update",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._prepare_archive",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._prepare_git_archive",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._download",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._download_link",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._download_archive",
+      "param": "operation",
+      "gt_type": "Union[poetry.installation.operations.Install, poetry.installation.operations.Update]",
+      "pred_type": "poetry.installation.operations.operation.Operation"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._download_archive",
+      "param": "dest",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._create_git_url_reference",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[dict[str, str], str]]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._create_url_url_reference",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[dict[str, dict[str, str]], str]]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._create_file_url_reference",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[dict[str, dict[str, str]], str]]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._create_directory_url_reference",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[dict[str, bool], str]]"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "function": "Executor._get_archive_info",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, dict[str, str]]"
+    },
+    {
+      "file": "src/poetry/installation/chooser.py",
+      "function": "Chooser._sort_key",
+      "param": "return",
+      "gt_type": "tuple[int, int, int, poetry.core.constraints.version.Version, tuple[Any, ...], int]",
+      "pred_type": "tuple[int, int, int, poetry.core.constraints.version.Version, Union[tuple, tuple[int, str]], int]"
+    },
+    {
+      "file": "src/poetry/plugins/application_plugin.py",
+      "function": "ApplicationPlugin.commands",
+      "param": "return",
+      "gt_type": "list[type[poetry.console.commands.command.Command]]",
+      "pred_type": "list[poetry.console.commands.command.Command]"
+    },
+    {
+      "file": "src/poetry/plugins/plugin_manager.py",
+      "function": "PluginManager.add_project_plugin_path",
+      "param": "directory",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/plugins/plugin_manager.py",
+      "function": "PluginManager._add_plugin",
+      "param": "plugin",
+      "gt_type": "poetry.plugins.plugin.Plugin",
+      "pred_type": "Union[poetry.plugins.application_plugin.ApplicationPlugin, poetry.plugins.plugin.Plugin]"
+    },
+    {
+      "file": "src/poetry/plugins/plugin_manager.py",
+      "function": "ProjectPluginCache._plugin_section",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[list[str], str]]"
+    },
+    {
+      "file": "src/poetry/plugins/plugin_manager.py",
+      "function": "ProjectPluginCache._config",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "src/poetry/packages/direct_origin.py",
+      "function": "_get_package_from_git",
+      "param": "source_root",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/packages/direct_origin.py",
+      "function": "DirectOrigin._download_file",
+      "param": "dest",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/packages/direct_origin.py",
+      "function": "DirectOrigin.get_package_from_vcs",
+      "param": "source_root",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/packages/locker.py",
+      "function": "Locker.set_lock_data",
+      "param": "root",
+      "gt_type": "poetry.core.packages.package.Package",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/poetry/packages/locker.py",
+      "function": "Locker._compute_lock_data",
+      "param": "root",
+      "gt_type": "poetry.core.packages.package.Package",
+      "pred_type": "ProjectPackage"
+    },
+    {
+      "file": "src/poetry/publishing/uploader.py",
+      "function": "Uploader.auth",
+      "param": "username",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/publishing/uploader.py",
+      "function": "Uploader.auth",
+      "param": "password",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/publishing/uploader.py",
+      "function": "Uploader.upload",
+      "param": "cert",
+      "gt_type": "Union[bool, pathlib.Path]",
+      "pred_type": "Union[bool, pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/publishing/uploader.py",
+      "function": "Uploader._prepare_data",
+      "param": "return",
+      "gt_type": "list[tuple[str, str]]",
+      "pred_type": "list[tuple[str, Any]]"
+    },
+    {
+      "file": "src/poetry/publishing/publisher.py",
+      "function": "Publisher.publish",
+      "param": "repository_name",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/publishing/publisher.py",
+      "function": "Publisher.publish",
+      "param": "username",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/publishing/publisher.py",
+      "function": "Publisher.publish",
+      "param": "password",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/publishing/publisher.py",
+      "function": "Publisher.publish",
+      "param": "cert",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": "Union[None, bool, pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "function": "Application.register_command_loggers",
+      "param": "event",
+      "gt_type": "cleo.events.event.Event",
+      "pred_type": "cleo.events.console_command_event.ConsoleCommandEvent"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "function": "Application.register_command_loggers",
+      "param": "_",
+      "gt_type": "cleo.events.event_dispatcher.EventDispatcher",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "function": "Application.configure_env",
+      "param": "event",
+      "gt_type": "cleo.events.event.Event",
+      "pred_type": "cleo.events.console_command_event.ConsoleCommandEvent"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "function": "Application.configure_env",
+      "param": "_",
+      "gt_type": "cleo.events.event_dispatcher.EventDispatcher",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "function": "Application.configure_installer_for_event",
+      "param": "event",
+      "gt_type": "cleo.events.event.Event",
+      "pred_type": "cleo.events.console_command_event.ConsoleCommandEvent"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "function": "Application.configure_installer_for_event",
+      "param": "_",
+      "gt_type": "cleo.events.event_dispatcher.EventDispatcher",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/poetry/layouts/layout.py",
+      "function": "Layout.__init__",
+      "param": "dependencies",
+      "gt_type": "Union[None, collections.abc.Mapping[str, Union[collections.abc.Mapping[str, Any], str]]]",
+      "pred_type": "Union[dict[str, str], None]"
+    },
+    {
+      "file": "src/poetry/layouts/layout.py",
+      "function": "Layout.__init__",
+      "param": "dev_dependencies",
+      "gt_type": "Union[None, collections.abc.Mapping[str, Union[collections.abc.Mapping[str, Any], str]]]",
+      "pred_type": "Union[dict[str, str], None]"
+    },
+    {
+      "file": "src/poetry/layouts/__init__.py",
+      "function": "layout",
+      "param": "return",
+      "gt_type": "type[poetry.layouts.layout.Layout]",
+      "pred_type": "Union[type[poetry.layouts.layout.Layout], type[poetry.layouts.src.SrcLayout]]"
+    },
+    {
+      "file": "src/poetry/mixology/version_solver.py",
+      "function": "DependencyCache._search_for",
+      "param": "return",
+      "gt_type": "list[poetry.packages.DependencyPackage]",
+      "pred_type": "Union[list, None, poetry.packages.PackageCollection]"
+    },
+    {
+      "file": "src/poetry/mixology/version_solver.py",
+      "function": "DependencyCache.search_for",
+      "param": "return",
+      "gt_type": "list[poetry.packages.DependencyPackage]",
+      "pred_type": "Union[list, poetry.packages.PackageCollection]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility.__init__",
+      "param": "cause",
+      "gt_type": "poetry.mixology.incompatibility_cause.IncompatibilityCauseError",
+      "pred_type": "Union[poetry.mixology.incompatibility_cause.ConflictCauseError, poetry.mixology.incompatibility_cause.DependencyCauseError, poetry.mixology.incompatibility_cause.NoVersionsCauseError, poetry.mixology.incompatibility_cause.PythonCauseError, poetry.mixology.incompatibility_cause.RootCauseError]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility.cause",
+      "param": "return",
+      "gt_type": "poetry.mixology.incompatibility_cause.IncompatibilityCauseError",
+      "pred_type": "Union[poetry.mixology.incompatibility_cause.ConflictCauseError, poetry.mixology.incompatibility_cause.DependencyCauseError, poetry.mixology.incompatibility_cause.NoVersionsCauseError, poetry.mixology.incompatibility_cause.PythonCauseError, poetry.mixology.incompatibility_cause.RootCauseError]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility.and_to_string",
+      "param": "this_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility.and_to_string",
+      "param": "other_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility._try_requires_both",
+      "param": "this_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility._try_requires_both",
+      "param": "other_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility._try_requires_through",
+      "param": "this_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility._try_requires_through",
+      "param": "other_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility._try_requires_forbidden",
+      "param": "this_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/incompatibility.py",
+      "function": "Incompatibility._try_requires_forbidden",
+      "param": "other_line",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/mixology/assignment.py",
+      "function": "Assignment.__init__",
+      "param": "cause",
+      "gt_type": "Union[None, poetry.mixology.incompatibility.Incompatibility]",
+      "pred_type": "Union[None, poetry.mixology.term.Term]"
+    },
+    {
+      "file": "src/poetry/mixology/assignment.py",
+      "function": "Assignment.cause",
+      "param": "return",
+      "gt_type": "Union[None, poetry.mixology.incompatibility.Incompatibility]",
+      "pred_type": "Union[None, poetry.mixology.term.Term]"
+    },
+    {
+      "file": "src/poetry/mixology/assignment.py",
+      "function": "Assignment.derivation",
+      "param": "cause",
+      "gt_type": "poetry.mixology.incompatibility.Incompatibility",
+      "pred_type": "poetry.mixology.term.Term"
+    },
+    {
+      "file": "src/poetry/mixology/result.py",
+      "function": "SolverResult.__init__",
+      "param": "attempted_solutions",
+      "gt_type": "int",
+      "pred_type": "list[poetry.core.packages.package.Package]"
+    },
+    {
+      "file": "src/poetry/mixology/result.py",
+      "function": "SolverResult.attempted_solutions",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "list[poetry.core.packages.package.Package]"
+    },
+    {
+      "file": "src/poetry/mixology/partial_solution.py",
+      "function": "PartialSolution.derive",
+      "param": "cause",
+      "gt_type": "poetry.mixology.incompatibility.Incompatibility",
+      "pred_type": "poetry.mixology.term.Term"
+    },
+    {
+      "file": "src/poetry/version/version_selector.py",
+      "function": "VersionSelector.find_best_candidate",
+      "param": "source",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/poetry/repositories/installed_repository.py",
+      "function": "InstalledRepository.get_package_vcs_properties_from_path",
+      "param": "src",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[Repo, pathlib.Path]"
+    },
+    {
+      "file": "src/poetry/repositories/pypi_repository.py",
+      "function": "PyPiRepository.get_package_info",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/repositories/pypi_repository.py",
+      "function": "PyPiRepository._get_package_info",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/repositories/pypi_repository.py",
+      "function": "PyPiRepository._get_release_info",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/repositories/pypi_repository.py",
+      "function": "PyPiRepository._get_release_info",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/pypi_repository.py",
+      "function": "PyPiRepository._get_page",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/repositories/repository.py",
+      "function": "Repository.package",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/legacy_repository.py",
+      "function": "LegacyRepository.package",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/legacy_repository.py",
+      "function": "LegacyRepository._get_page",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/repositories/http_repository.py",
+      "function": "HTTPRepository._download",
+      "param": "dest",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "src/poetry/repositories/http_repository.py",
+      "function": "HTTPRepository._get_page",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/repositories/http_repository.py",
+      "function": "HTTPRepository._get_page",
+      "param": "return",
+      "gt_type": "poetry.repositories.link_sources.base.LinkSource",
+      "pred_type": "poetry.repositories.link_sources.html.HTMLPage"
+    },
+    {
+      "file": "src/poetry/repositories/repository_pool.py",
+      "function": "RepositoryPool.package",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/abstract_repository.py",
+      "function": "AbstractRepository.package",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/cached_repository.py",
+      "function": "CachedRepository._get_release_info",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/cached_repository.py",
+      "function": "CachedRepository.get_release_info",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/cached_repository.py",
+      "function": "CachedRepository.package",
+      "param": "version",
+      "gt_type": "poetry.core.constraints.version.Version",
+      "pred_type": "Union[poetry.core.constraints.version.Version, str]"
+    },
+    {
+      "file": "src/poetry/repositories/single_page_repository.py",
+      "function": "SinglePageRepository._get_page",
+      "param": "name",
+      "gt_type": "packaging.utils.NormalizedName",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Indicator.context",
+      "param": "return",
+      "gt_type": "collections.abc.Iterator[collections.abc.Callable[[Union[None, str]], None]]",
+      "pred_type": "contextlib.AbstractContextManager[Callable[[Union[None, str]], None]]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider.use_latest",
+      "param": "return",
+      "gt_type": "collections.abc.Collection[packaging.utils.NormalizedName]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider.use_source_root",
+      "param": "source_root",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[None, pathlib.Path]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider.use_latest_for",
+      "param": "names",
+      "gt_type": "collections.abc.Collection[packaging.utils.NormalizedName]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider.search_for",
+      "param": "return",
+      "gt_type": "list[poetry.packages.DependencyPackage]",
+      "pred_type": "poetry.packages.package_collection.PackageCollection"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider._group_by_source",
+      "param": "dependencies",
+      "gt_type": "collections.abc.Iterable[poetry.core.packages.dependency.Dependency]",
+      "pred_type": "list[poetry.core.packages.dependency.Dependency]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider._merge_dependencies_by_constraint",
+      "param": "dependencies",
+      "gt_type": "collections.abc.Iterable[poetry.core.packages.dependency.Dependency]",
+      "pred_type": "list[poetry.core.packages.dependency.Dependency]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider._is_relevant_marker",
+      "param": "active_extras",
+      "gt_type": "Union[None, collections.abc.Collection[packaging.utils.NormalizedName]]",
+      "pred_type": "Union[None, set[str]]"
+    },
+    {
+      "file": "src/poetry/puzzle/provider.py",
+      "function": "Provider._resolve_overlapping_markers",
+      "param": "active_extras",
+      "gt_type": "Union[None, collections.abc.Collection[packaging.utils.NormalizedName]]",
+      "pred_type": "Union[None, set[str]]"
+    },
+    {
+      "file": "src/poetry/puzzle/transaction.py",
+      "function": "Transaction.__init__",
+      "param": "result_packages",
+      "gt_type": "list[tuple[poetry.core.packages.package.Package, int]]",
+      "pred_type": "list[tuple[poetry.core.packages.package.Package, Union[float, int]]]"
+    },
+    {
+      "file": "src/poetry/puzzle/transaction.py",
+      "function": "Transaction.__init__",
+      "param": "root_package",
+      "gt_type": "Union[None, poetry.core.packages.package.Package]",
+      "pred_type": "Union[None, ProjectPackage]"
+    },
+    {
+      "file": "src/poetry/puzzle/transaction.py",
+      "function": "Transaction.calculate_operations",
+      "param": "extras",
+      "gt_type": "Union[None, set[packaging.utils.NormalizedName]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "src/poetry/puzzle/exceptions.py",
+      "function": "OverrideNeededError.overrides",
+      "param": "return",
+      "gt_type": "tuple[dict[poetry.core.packages.package.Package, dict[str, poetry.core.packages.dependency.Dependency]], ...]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "Solver.solve",
+      "param": "use_latest",
+      "gt_type": "Union[None, collections.abc.Collection[packaging.utils.NormalizedName]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "DFSNode.visit",
+      "param": "parents",
+      "gt_type": "list[PackageNode]",
+      "pred_type": "list[DFSNode]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "depth_first_search",
+      "param": "source",
+      "gt_type": "PackageNode",
+      "pred_type": "DFSNode"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "depth_first_search",
+      "param": "return",
+      "gt_type": "list[list[PackageNode]]",
+      "pred_type": "list[list[DFSNode]]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "dfs_visit",
+      "param": "node",
+      "gt_type": "PackageNode",
+      "pred_type": "DFSNode"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "dfs_visit",
+      "param": "back_edges",
+      "gt_type": "dict[DFSNodeID, list[PackageNode]]",
+      "pred_type": "dict[DFSNodeID, list[DFSNode]]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "dfs_visit",
+      "param": "sorted_nodes",
+      "gt_type": "list[PackageNode]",
+      "pred_type": "list[DFSNode]"
+    },
+    {
+      "file": "src/poetry/puzzle/solver.py",
+      "function": "PackageNode.reachable",
+      "param": "return",
+      "gt_type": "collections.abc.Sequence[PackageNode]",
+      "pred_type": "list[PackageNode]"
+    },
+    {
+      "file": "src/poetry/repositories/link_sources/html.py",
+      "function": "HTMLPage._link_cache",
+      "param": "return",
+      "gt_type": "poetry.repositories.link_sources.base.LinkCache",
+      "pred_type": "DefaultDict[str, DefaultDict[poetry.core.version.version.Version, list[poetry.core.packages.utils.link.Link]]]"
+    },
+    {
+      "file": "src/poetry/repositories/link_sources/json.py",
+      "function": "SimpleJsonPage._link_cache",
+      "param": "return",
+      "gt_type": "poetry.repositories.link_sources.base.LinkCache",
+      "pred_type": "dict[str, dict[Version, list[poetry.core.packages.utils.link.Link]]]"
+    },
+    {
+      "file": "src/poetry/console/commands/build.py",
+      "function": "BuildCommand._build",
+      "param": "executable",
+      "gt_type": "Union[None, pathlib.Path, str]",
+      "pred_type": "Union[None, pathlib.Path]"
+    },
+    {
+      "file": "src/poetry/console/commands/init.py",
+      "function": "InitCommand._determine_requirements",
+      "param": "source",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/poetry/console/commands/init.py",
+      "function": "InitCommand._find_best_version_for_package",
+      "param": "source",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/poetry/console/commands/init.py",
+      "function": "InitCommand._format_requirements",
+      "param": "requirements",
+      "gt_type": "list[dict[str, str]]",
+      "pred_type": "list[dict[str, Any]]"
+    },
+    {
+      "file": "src/poetry/console/commands/init.py",
+      "function": "InitCommand._format_requirements",
+      "param": "return",
+      "gt_type": "Requirements",
+      "pred_type": "dict[str, Union[str, tomlkit.items.InlineTable]]"
+    },
+    {
+      "file": "src/poetry/console/commands/init.py",
+      "function": "InitCommand._validate_author",
+      "param": "author",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/console/commands/show.py",
+      "function": "ShowCommand._display_tree",
+      "param": "packages_in_tree",
+      "gt_type": "list[packaging.utils.NormalizedName]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/poetry/console/commands/show.py",
+      "function": "ShowCommand.find_latest_package",
+      "param": "return",
+      "gt_type": "Union[None, poetry.core.packages.package.Package]",
+      "pred_type": "poetry.core.packages.package.Package"
+    },
+    {
+      "file": "src/poetry/console/commands/config.py",
+      "function": "ConfigCommand._handle_single_value",
+      "param": "values",
+      "gt_type": "list",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/poetry/console/commands/add.py",
+      "function": "AddCommand.get_existing_packages_from_input",
+      "param": "project_dependencies",
+      "gt_type": "collections.abc.Collection[packaging.utils.NormalizedName]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/poetry/console/commands/command.py",
+      "function": "Command.option",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/poetry/console/commands/self/self_command.py",
+      "function": "SelfCommand.env",
+      "param": "return",
+      "gt_type": "poetry.utils.env.Env",
+      "pred_type": "poetry.utils.env.SystemEnv"
+    },
+    {
+      "file": "src/poetry/console/io/inputs/run_argv_input.py",
+      "function": "RunArgvInput.first_argument",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/poetry/installation/operations/operation.py",
+      "function": "Operation.skip",
+      "param": "reason",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/poetry/installation/operations/install.py",
+      "function": "Install.__init__",
+      "param": "priority",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "src/poetry/installation/operations/update.py",
+      "function": "Update.__init__",
+      "param": "priority",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "function": "Git.as_repo",
+      "param": "repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": "Union[dulwich.repo.Repo, pathlib.Path]"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "function": "Git.get_remote_url",
+      "param": "repo",
+      "gt_type": "dulwich.repo.Repo",
+      "pred_type": "Union[dulwich.repo.Repo, pathlib.Path]"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "function": "Git.get_revision",
+      "param": "repo",
+      "gt_type": "dulwich.repo.Repo",
+      "pred_type": "Union[dulwich.repo.Repo, pathlib.Path]"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "function": "Git.clone",
+      "param": "source_root",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": "Union[None, pathlib.Path, str]"
+    }
+  ],
+  "covered_slots": 1825
+}

@@ -1,0 +1,648 @@
+{
+  "project": "pre-commit",
+  "n_funcs": 328,
+  "total": 909,
+  "total_possible": 909,
+  "exact_correct": 819,
+  "base_correct": 830,
+  "exact_acc": 0.900990099009901,
+  "base_acc": 0.9130913091309131,
+  "exact_precision": 0.901,
+  "base_precision": 0.9131,
+  "exact_recall": 0.901,
+  "base_recall": 0.9131,
+  "coverage": 0.9977997799779978,
+  "wrong": [
+    {
+      "file": "pre_commit/error_handler.py",
+      "function": "error_handler",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "clean_path_on_failure",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "CalledProcessError.__init__",
+      "param": "cmd",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "cmd_output",
+      "param": "return",
+      "gt_type": "tuple[int, str, Union[None, str]]",
+      "pred_type": "tuple[int, Union[None, str], Union[None, str]]"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "cmd_output_p",
+      "param": "check",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "cmd_output_p",
+      "param": "return",
+      "gt_type": "tuple[int, bytes, Union[None, bytes]]",
+      "pred_type": null
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "_handle_readonly",
+      "param": "func",
+      "gt_type": "Callable[[str], Any]",
+      "pred_type": "Callable[[Union[os.PathLike[str], str]], Any]"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "_handle_readonly",
+      "param": "path",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "_handle_readonly",
+      "param": "exc",
+      "gt_type": "BaseException",
+      "pred_type": "OSError"
+    },
+    {
+      "file": "pre_commit/util.py",
+      "function": "rmtree",
+      "param": "path",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    },
+    {
+      "file": "pre_commit/parse_shebang.py",
+      "function": "parse_filename",
+      "param": "filename",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    },
+    {
+      "file": "pre_commit/logging_handler.py",
+      "function": "logging_handler",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/xargs.py",
+      "function": "_environ_size",
+      "param": "_env",
+      "gt_type": "Union[None, collections.abc.MutableMapping[str, str]]",
+      "pred_type": "Union[None, Mapping[bytes, bytes], Mapping[str, str]]"
+    },
+    {
+      "file": "pre_commit/xargs.py",
+      "function": "_thread_mapper",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[Callable[[Callable[[TArg], TRet], collections.abc.Iterable[TArg]], collections.abc.Iterable[TRet]]]",
+      "pred_type": "contextlib.AbstractContextManager[Callable[[Callable[[], Any], collections.abc.Iterable], collections.abc.Iterator]]"
+    },
+    {
+      "file": "pre_commit/xargs.py",
+      "function": "xargs",
+      "param": "cmd",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "collections.abc.Sequence[str]"
+    },
+    {
+      "file": "pre_commit/staged_files_only.py",
+      "function": "_intent_to_add_cleared",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/staged_files_only.py",
+      "function": "_unstaged_changes_cleared",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/staged_files_only.py",
+      "function": "staged_files_only",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/file_lock.py",
+      "function": "_locked",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/file_lock.py",
+      "function": "lock",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store.exclusive_lock",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store.connect",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[sqlite3.Connection]",
+      "pred_type": "collections.abc.Generator[sqlite3.Connection, None, None]"
+    },
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store.clone",
+      "param": "deps",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "tuple[str, ...]"
+    },
+    {
+      "file": "pre_commit/store.py",
+      "function": "Store.delete_configs",
+      "param": "configs",
+      "gt_type": "list[str]",
+      "pred_type": "collections.abc.Sequence[str]"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "Language.run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "tuple[int, str]"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "setup_cmd",
+      "param": "cmd",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "tuple[str, str]"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "basic_health_check",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "None"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "no_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "ContextManager[None]"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "_shuffled",
+      "param": "seq",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "collections.abc.Sequence"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "_shuffled",
+      "param": "return",
+      "gt_type": "list[str]",
+      "pred_type": "list"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "run_xargs",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/lang_base.py",
+      "function": "basic_run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/repository.py",
+      "function": "_state",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "dict[str, collections.abc.Sequence[str]]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "_Matcher.match",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[yaml.nodes.Node]",
+      "pred_type": "collections.abc.Generator[yaml.nodes.ScalarNode, None, None]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "MappingKey.match",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[yaml.nodes.Node]",
+      "pred_type": "collections.abc.Generator[yaml.nodes.ScalarNode, None, None]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "MappingValue.match",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[yaml.nodes.Node]",
+      "pred_type": "collections.abc.Generator[yaml.nodes.ScalarNode, None, None]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "SequenceItem.match",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[yaml.nodes.Node]",
+      "pred_type": "collections.abc.Generator[yaml.nodes.ScalarNode, None, None]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "_match",
+      "param": "return",
+      "gt_type": "collections.abc.Iterable[yaml.nodes.Node]",
+      "pred_type": "collections.abc.Generator[yaml.nodes.Node, None, None]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "match",
+      "param": "matcher",
+      "gt_type": "tuple[_Matcher, ...]",
+      "pred_type": "collections.abc.Iterable[_Matcher]"
+    },
+    {
+      "file": "pre_commit/yaml_rewrite.py",
+      "function": "match",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[yaml.nodes.ScalarNode]",
+      "pred_type": "collections.abc.Generator[yaml.nodes.ScalarNode, None, None]"
+    },
+    {
+      "file": "pre_commit/envcontext.py",
+      "function": "envcontext",
+      "param": "patch",
+      "gt_type": "PatchesT",
+      "pred_type": "collections.abc.Iterable[tuple[str, ValueT]]"
+    },
+    {
+      "file": "pre_commit/envcontext.py",
+      "function": "envcontext",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/clientlib.py",
+      "function": "DeprecatedDefaultStagesWarning.remove_default",
+      "param": "dct",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict"
+    },
+    {
+      "file": "pre_commit/clientlib.py",
+      "function": "warn_unknown_keys_root",
+      "param": "extra",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "pre_commit/clientlib.py",
+      "function": "warn_unknown_keys_root",
+      "param": "orig_keys",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "pre_commit/clientlib.py",
+      "function": "warn_unknown_keys_root",
+      "param": "dct",
+      "gt_type": "dict[str, str]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "pre_commit/clientlib.py",
+      "function": "warn_unknown_keys_repo",
+      "param": "dct",
+      "gt_type": "dict[str, str]",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "_full_msg",
+      "param": "end_color",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "filter_by_include_exclude",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[str]",
+      "pred_type": "collections.abc.Generator[str, None, None]"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "Classifier.by_types",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[str]",
+      "pred_type": "collections.abc.Generator[str, None, None]"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "Classifier.filenames_for_hook",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[str]",
+      "pred_type": "collections.abc.Generator[str, None, None]"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "_all_filenames",
+      "param": "args",
+      "gt_type": "argparse.Namespace",
+      "pred_type": "Any"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "_all_filenames",
+      "param": "return",
+      "gt_type": "collections.abc.Iterable[str]",
+      "pred_type": "collections.abc.Sequence[str]"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "_run_hooks",
+      "param": "hooks",
+      "gt_type": "collections.abc.Sequence[pre_commit.hook.Hook]",
+      "pred_type": "list[pre_commit.hook.Hook]"
+    },
+    {
+      "file": "pre_commit/commands/run.py",
+      "function": "run",
+      "param": "args",
+      "gt_type": "argparse.Namespace",
+      "pred_type": "Any"
+    },
+    {
+      "file": "pre_commit/commands/autoupdate.py",
+      "function": "RevInfo.from_config",
+      "param": "config",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "pre_commit/commands/migrate_config.py",
+      "function": "_preserve_style",
+      "param": "n",
+      "gt_type": "yaml.nodes.ScalarNode",
+      "pred_type": "yaml.nodes.Node"
+    },
+    {
+      "file": "pre_commit/commands/migrate_config.py",
+      "function": "_fix_stage",
+      "param": "n",
+      "gt_type": "yaml.nodes.ScalarNode",
+      "pred_type": "yaml.nodes.Node"
+    },
+    {
+      "file": "pre_commit/languages/script.py",
+      "function": "run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/languages/docker.py",
+      "function": "install_environment",
+      "param": "additional_dependencies",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "Union[None, collections.abc.Sequence[str]]"
+    },
+    {
+      "file": "pre_commit/languages/docker.py",
+      "function": "run_hook",
+      "param": "args",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "Union[None, collections.abc.Sequence[str]]"
+    },
+    {
+      "file": "pre_commit/languages/docker.py",
+      "function": "run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/languages/rust.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/rust.py",
+      "function": "_add_dependencies",
+      "param": "additional_dependencies",
+      "gt_type": "set[str]",
+      "pred_type": "collections.abc.Iterable[str]"
+    },
+    {
+      "file": "pre_commit/languages/haskell.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/python.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/docker_image.py",
+      "function": "run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/languages/coursier.py",
+      "function": "install_environment",
+      "param": "additional_dependencies",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "Union[None, collections.abc.Sequence[str]]"
+    },
+    {
+      "file": "pre_commit/languages/coursier.py",
+      "function": "get_env_patch",
+      "param": "return",
+      "gt_type": "pre_commit.envcontext.PatchesT",
+      "pred_type": "tuple[tuple[str, tuple[str, str, pre_commit.envcontext.Var]], tuple[str, str]]"
+    },
+    {
+      "file": "pre_commit/languages/coursier.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/swift.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/pygrep.py",
+      "function": "run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/languages/lua.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "contextlib.AbstractContextManager[None]"
+    },
+    {
+      "file": "pre_commit/languages/conda.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/conda.py",
+      "function": "install_environment",
+      "param": "additional_dependencies",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "Union[None, collections.abc.Sequence[str]]"
+    },
+    {
+      "file": "pre_commit/languages/r.py",
+      "function": "_r_code_in_tempfile",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[str]",
+      "pred_type": "collections.abc.Generator[str, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/r.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/r.py",
+      "function": "_prefix_if_file_entry",
+      "param": "return",
+      "gt_type": "collections.abc.Sequence[str]",
+      "pred_type": "Union[list[str], tuple[str, ...]]"
+    },
+    {
+      "file": "pre_commit/languages/r.py",
+      "function": "run_hook",
+      "param": "return",
+      "gt_type": "tuple[int, bytes]",
+      "pred_type": "int"
+    },
+    {
+      "file": "pre_commit/languages/dart.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/dotnet.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/dotnet.py",
+      "function": "_nuget_config_no_sources",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[str]",
+      "pred_type": "collections.abc.Generator[str, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/golang.py",
+      "function": "_open_archive",
+      "param": "return",
+      "gt_type": "ContextManager[ExtractAll]",
+      "pred_type": "tarfile.TarFile"
+    },
+    {
+      "file": "pre_commit/languages/golang.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "ContextManager[None]"
+    },
+    {
+      "file": "pre_commit/languages/ruby.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/node.py",
+      "function": "get_env_patch",
+      "param": "return",
+      "gt_type": "pre_commit.envcontext.PatchesT",
+      "pred_type": "tuple[tuple[str, str], tuple[str, str], tuple[str, str], tuple[str, Any], tuple[str, Any], tuple[str, str], tuple[str, tuple[str, str, pre_commit.envcontext.Var]]]"
+    },
+    {
+      "file": "pre_commit/languages/node.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/perl.py",
+      "function": "get_env_patch",
+      "param": "return",
+      "gt_type": "pre_commit.envcontext.PatchesT",
+      "pred_type": "tuple[tuple[str, tuple[str, str, pre_commit.envcontext.Var]], tuple[str, str], tuple[str, str], tuple[str, tuple[str]]]"
+    },
+    {
+      "file": "pre_commit/languages/perl.py",
+      "function": "in_env",
+      "param": "return",
+      "gt_type": "collections.abc.Generator[None]",
+      "pred_type": "collections.abc.Generator[None, None, None]"
+    },
+    {
+      "file": "pre_commit/languages/perl.py",
+      "function": "install_environment",
+      "param": "version",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    }
+  ],
+  "covered_slots": 907
+}

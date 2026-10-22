@@ -1,0 +1,410 @@
+{
+  "project": "flake8",
+  "n_funcs": 203,
+  "total": 462,
+  "total_possible": 462,
+  "exact_correct": 406,
+  "base_correct": 415,
+  "exact_acc": 0.8787878787878788,
+  "base_acc": 0.8982683982683982,
+  "exact_precision": 0.8788,
+  "base_precision": 0.8983,
+  "exact_recall": 0.8788,
+  "base_recall": 0.8983,
+  "coverage": 1.0,
+  "wrong": [
+    {
+      "file": "src/flake8/utils.py",
+      "function": "is_using_stdin",
+      "param": "paths",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/utils.py",
+      "function": "fnmatch",
+      "param": "patterns",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/utils.py",
+      "function": "matches_filename",
+      "param": "patterns",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/discover_files.py",
+      "function": "expand_paths",
+      "param": "paths",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/discover_files.py",
+      "function": "expand_paths",
+      "param": "filename_patterns",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/discover_files.py",
+      "function": "expand_paths",
+      "param": "exclude",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/processor.py",
+      "function": "FileProcessor.build_ast",
+      "param": "return",
+      "gt_type": "ast.AST",
+      "pred_type": "ast.Module"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_explicitly_chosen",
+      "param": "option",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_explicitly_chosen",
+      "param": "extend",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "option",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[None, Sequence[str]]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "default",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "extended_default",
+      "gt_type": "list[str]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/style_guide.py",
+      "function": "_select_ignore",
+      "param": "extend",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/flake8/exceptions.py",
+      "function": "PluginRequestedUnknownParameters.__init__",
+      "param": "exception",
+      "gt_type": "Exception",
+      "pred_type": "AttributeError"
+    },
+    {
+      "file": "src/flake8/checker.py",
+      "function": "find_offset",
+      "param": "offset",
+      "gt_type": "int",
+      "pred_type": "Union[tuple[int, int], int]"
+    },
+    {
+      "file": "src/flake8/checker.py",
+      "function": "find_offset",
+      "param": "mapping",
+      "gt_type": "flake8.processor._LogicalMapping",
+      "pred_type": "Sequence[tuple[int, tuple[int, int]]]"
+    },
+    {
+      "file": "src/flake8/options/manager.py",
+      "function": "Option.__init__",
+      "param": "action",
+      "gt_type": "Union[_ARG, str, type[argparse.Action]]",
+      "pred_type": "Union[_ARG, str]"
+    },
+    {
+      "file": "src/flake8/options/manager.py",
+      "function": "Option.__init__",
+      "param": "default",
+      "gt_type": "Union[Any, _ARG]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flake8/options/manager.py",
+      "function": "Option.__init__",
+      "param": "type",
+      "gt_type": "Union[_ARG, Callable[..., Any]]",
+      "pred_type": "Union[_ARG, Callable[[str], Any]]"
+    },
+    {
+      "file": "src/flake8/options/manager.py",
+      "function": "Option.__init__",
+      "param": "const",
+      "gt_type": "Union[Any, _ARG]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flake8/options/manager.py",
+      "function": "OptionManager.__init__",
+      "param": "parents",
+      "gt_type": "list[argparse.ArgumentParser]",
+      "pred_type": "Sequence[argparse.ArgumentParser]"
+    },
+    {
+      "file": "src/flake8/api/legacy.py",
+      "function": "StyleGuide.paths",
+      "param": "return",
+      "gt_type": "list[str]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "src/flake8/api/legacy.py",
+      "function": "StyleGuide.input_file",
+      "param": "line_offset",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.format",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.show_source",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.write",
+      "param": "line",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/base.py",
+      "function": "BaseFormatter.write",
+      "param": "source",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/default.py",
+      "function": "SimpleFormatter.format",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/formatting/default.py",
+      "function": "FilenameOnly.show_source",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "None"
+    },
+    {
+      "file": "src/flake8/formatting/default.py",
+      "function": "Nothing.format",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "None"
+    },
+    {
+      "file": "src/flake8/formatting/default.py",
+      "function": "Nothing.show_source",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "None"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "blank_before",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "blank_lines",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "hang_closing",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "indent_char",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "indent_level",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "indent_size",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "line_number",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "lines",
+      "gt_type": "Any",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "logical_line",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "max_doc_length",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "noqa",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "previous_indent_level",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "previous_logical",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "previous_unindented_logical_line",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "verbose",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_logical",
+      "param": "return",
+      "gt_type": "Generator[tuple[int, str], None, None]",
+      "pred_type": "Generator[Any, None, None]"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "indent_char",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "line_number",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "lines",
+      "gt_type": "Any",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "max_line_length",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "multiline",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "noqa",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "physical_line",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "total_lines",
+      "gt_type": "Any",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flake8/plugins/pycodestyle.py",
+      "function": "pycodestyle_physical",
+      "param": "return",
+      "gt_type": "Generator[tuple[int, str], None, None]",
+      "pred_type": "Generator[Any, None, None]"
+    }
+  ],
+  "covered_slots": 462
+}

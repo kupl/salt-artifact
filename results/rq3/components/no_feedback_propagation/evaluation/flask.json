@@ -1,0 +1,1369 @@
+{
+  "project": "flask",
+  "n_funcs": 326,
+  "total": 786,
+  "total_possible": 786,
+  "exact_correct": 593,
+  "base_correct": 655,
+  "exact_acc": 0.7544529262086515,
+  "base_acc": 0.8333333333333334,
+  "exact_precision": 0.7545,
+  "base_precision": 0.8333,
+  "exact_recall": 0.7545,
+  "base_recall": 0.8333,
+  "coverage": 0.9872773536895675,
+  "wrong": [
+    {
+      "file": "src/flask/debughelpers.py",
+      "function": "explain_template_loading_attempts",
+      "param": "attempts",
+      "gt_type": "list[tuple[jinja2.loaders.BaseLoader, src.flask.sansio.scaffold.Scaffold, Union[None, tuple[str, Union[None, str], Union[None, Callable[[], bool]]]]]]",
+      "pred_type": "Iterable[tuple[jinja2.loaders.BaseLoader, Union[src.flask.blueprints.Blueprint, src.flask.sansio.app.App], Union[None, tuple]]]"
+    },
+    {
+      "file": "src/flask/ctx.py",
+      "function": "_AppCtxGlobals.setdefault",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/flask/ctx.py",
+      "function": "after_this_request",
+      "param": "f",
+      "gt_type": "src.flask.AfterRequestCallable",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/ctx.py",
+      "function": "after_this_request",
+      "param": "return",
+      "gt_type": "src.flask.AfterRequestCallable",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/ctx.py",
+      "function": "AppContext.__exit__",
+      "param": "exc_type",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Union[None, type[BaseException]]"
+    },
+    {
+      "file": "src/flask/ctx.py",
+      "function": "RequestContext.__exit__",
+      "param": "exc_type",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Union[None, type[BaseException]]"
+    },
+    {
+      "file": "src/flask/__init__.py",
+      "function": "__getattr__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SessionMixin.permanent",
+      "param": "value",
+      "gt_type": "bool",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SecureCookieSession.__init__",
+      "param": "initial",
+      "gt_type": "Any",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SecureCookieSession.get",
+      "param": "key",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SecureCookieSession.get",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SecureCookieSession.setdefault",
+      "param": "key",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SecureCookieSession.setdefault",
+      "param": "default",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "SessionInterface.get_cookie_path",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/sessions.py",
+      "function": "_lazy_sha1",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "_hashlib.HASH"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "Environment.__init__",
+      "param": "app",
+      "gt_type": "src.flask.sansio.app.App",
+      "pred_type": "src.flask.app.Flask"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "DispatchingJinjaLoader.get_source",
+      "param": "return",
+      "gt_type": "tuple[str, Union[None, str], Union[None, Callable[[], bool]]]",
+      "pred_type": "tuple[str, str, Callable[[], bool]]"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "DispatchingJinjaLoader._get_source_explained",
+      "param": "environment",
+      "gt_type": "jinja2.Environment",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "DispatchingJinjaLoader._get_source_explained",
+      "param": "return",
+      "gt_type": "tuple[str, Union[None, str], Union[None, Callable[[], bool]]]",
+      "pred_type": "tuple[str, Union[None, str], Callable[[], bool]]"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "DispatchingJinjaLoader._get_source_fast",
+      "param": "return",
+      "gt_type": "tuple[str, Union[None, str], Union[None, Callable[[], bool]]]",
+      "pred_type": "tuple[str, str, Callable[[], bool]]"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "DispatchingJinjaLoader._iter_loaders",
+      "param": "return",
+      "gt_type": "Iterator[tuple[src.flask.sansio.scaffold.Scaffold, jinja2.BaseLoader]]",
+      "pred_type": "Iterator[tuple[Any, jinja2.BaseLoader]]"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "render_template",
+      "param": "template_name_or_list",
+      "gt_type": "Union[list[Union[jinja2.Template, str]], jinja2.Template, str]",
+      "pred_type": "Union[list[str], str]"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "_stream",
+      "param": "return",
+      "gt_type": "Iterator[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "function": "stream_template",
+      "param": "template_name_or_list",
+      "gt_type": "Union[list[Union[jinja2.Template, str]], jinja2.Template, str]",
+      "pred_type": "Union[list[str], str]"
+    },
+    {
+      "file": "src/flask/views.py",
+      "function": "View.dispatch_request",
+      "param": "return",
+      "gt_type": "src.flask.ResponseReturnValue",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/views.py",
+      "function": "View.as_view",
+      "param": "return",
+      "gt_type": "src.flask.RouteCallable",
+      "pred_type": "F"
+    },
+    {
+      "file": "src/flask/views.py",
+      "function": "MethodView.dispatch_request",
+      "param": "return",
+      "gt_type": "src.flask.ResponseReturnValue",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "static_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "template_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "url_defaults",
+      "gt_type": "Union[dict[str, Any], None]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "cli_group",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, src.flask.cli.AppGroup]"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.get_send_file_max_age",
+      "param": "filename",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "function": "Blueprint.open_resource",
+      "param": "encoding",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "stream_with_context",
+      "param": "generator_or_function",
+      "gt_type": "Union[Callable[..., Iterator[AnyStr]], Iterator[AnyStr]]",
+      "pred_type": "Union[Callable[..., Iterator], Iterator]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "stream_with_context",
+      "param": "return",
+      "gt_type": "Union[Callable[[Iterator[AnyStr]], Iterator[AnyStr]], Iterator[AnyStr]]",
+      "pred_type": "Union[Callable[..., Iterator], Iterator]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "abort",
+      "param": "code",
+      "gt_type": "Union[int, werkzeug.wrappers.Response]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "flash",
+      "param": "message",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "get_flashed_messages",
+      "param": "category_filter",
+      "gt_type": "Iterable[str]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "get_flashed_messages",
+      "param": "return",
+      "gt_type": "Union[list[tuple[str, str]], list[str]]",
+      "pred_type": "Union[list[tuple[Any, str]], list[str]]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "send_file",
+      "param": "path_or_file",
+      "gt_type": "Union[os.PathLike[AnyStr], str, BinaryIO]",
+      "pred_type": "Union[os.PathLike[str], str, BinaryIO]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "send_file",
+      "param": "last_modified",
+      "gt_type": "Union[None, datetime.datetime, float, int]",
+      "pred_type": "Union[None, datetime.datetime, float]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "send_file",
+      "param": "max_age",
+      "gt_type": "Union[None, int, Callable[[Union[None, str]], Union[None, int]]]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/flask/helpers.py",
+      "function": "send_from_directory",
+      "param": "directory",
+      "gt_type": "Union[os.PathLike[str], str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "_make_timedelta",
+      "param": "value",
+      "gt_type": "Union[None, datetime.timedelta, int]",
+      "pred_type": "Union[None, datetime.timedelta, float]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.__init__",
+      "param": "static_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.__init__",
+      "param": "template_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.get_send_file_max_age",
+      "param": "filename",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.open_instance_resource",
+      "param": "encoding",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.run",
+      "param": "port",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, int, str]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.handle_http_exception",
+      "param": "e",
+      "gt_type": "werkzeug.exceptions.HTTPException",
+      "pred_type": "Union[werkzeug.exceptions.HTTPException, werkzeug.routing.RoutingException]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.handle_http_exception",
+      "param": "return",
+      "gt_type": "Union[src.flask.ResponseReturnValue, werkzeug.exceptions.HTTPException]",
+      "pred_type": "Union[src.flask.wrappers.Response, werkzeug.exceptions.HTTPException]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.handle_user_exception",
+      "param": "return",
+      "gt_type": "Union[src.flask.ResponseReturnValue, werkzeug.exceptions.HTTPException]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.log_exception",
+      "param": "exc_info",
+      "gt_type": "Union[tuple[None, None, None], tuple[type, BaseException, types.TracebackType]]",
+      "pred_type": "tuple[Union[None, type[BaseException]], Union[BaseException, None], Union[None, types.TracebackType]]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.dispatch_request",
+      "param": "return",
+      "gt_type": "src.flask.ResponseReturnValue",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.finalize_request",
+      "param": "rv",
+      "gt_type": "Union[src.flask.ResponseReturnValue, werkzeug.exceptions.HTTPException]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.async_to_sync",
+      "param": "func",
+      "gt_type": "Callable[..., Coroutine]",
+      "pred_type": "Callable[..., Awaitable]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.make_response",
+      "param": "rv",
+      "gt_type": "src.flask.ResponseReturnValue",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.preprocess_request",
+      "param": "return",
+      "gt_type": "Union[None, src.flask.ResponseReturnValue]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.do_teardown_request",
+      "param": "exc",
+      "gt_type": "Union[BaseException, None]",
+      "pred_type": "Union[Any, BaseException, None]"
+    },
+    {
+      "file": "src/flask/app.py",
+      "function": "Flask.wsgi_app",
+      "param": "return",
+      "gt_type": "collections.abc.Iterable[bytes]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "ConfigAttribute.__init__",
+      "param": "get_converter",
+      "gt_type": "Union[None, Callable[[], T]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "ConfigAttribute.__get__",
+      "param": "obj",
+      "gt_type": "Union[None, src.flask.sansio.app.App]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "ConfigAttribute.__get__",
+      "param": "owner",
+      "gt_type": "Union[None, type[src.flask.sansio.app.App]]",
+      "pred_type": "Union[None, type]"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "ConfigAttribute.__get__",
+      "param": "return",
+      "gt_type": "Union[T, Self]",
+      "pred_type": "Union[ConfigAttribute[T], T]"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "ConfigAttribute.__set__",
+      "param": "obj",
+      "gt_type": "src.flask.sansio.app.App",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.__init__",
+      "param": "root_path",
+      "gt_type": "Union[os.PathLike[str], str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.__init__",
+      "param": "defaults",
+      "gt_type": "Union[dict[str, Any], None]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.from_pyfile",
+      "param": "filename",
+      "gt_type": "Union[os.PathLike[str], str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.from_object",
+      "param": "obj",
+      "gt_type": "Union[Any, str]",
+      "pred_type": "types.ModuleType"
+    },
+    {
+      "file": "src/flask/config.py",
+      "function": "Config.from_file",
+      "param": "load",
+      "gt_type": "Callable[[IO], Mapping[str, Any]]",
+      "pred_type": "Callable[[IO], Mapping]"
+    },
+    {
+      "file": "src/flask/wrappers.py",
+      "function": "Request.on_json_loading_failed",
+      "param": "e",
+      "gt_type": "Union[None, ValueError]",
+      "pred_type": "Exception"
+    },
+    {
+      "file": "src/flask/wrappers.py",
+      "function": "Request.on_json_loading_failed",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "werkzeug.wrappers.Response"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_called_with_wrong_args",
+      "param": "f",
+      "gt_type": "Callable[..., src.flask.Flask]",
+      "pred_type": "F"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "prepare_import",
+      "param": "path",
+      "gt_type": "str",
+      "pred_type": "Union[os.PathLike[str], str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "get_version",
+      "param": "param",
+      "gt_type": "click.Parameter",
+      "pred_type": "click.Option"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "get_version",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "ScriptInfo.__init__",
+      "param": "create_app",
+      "gt_type": "Union[None, Callable[..., src.flask.Flask]]",
+      "pred_type": "Union[None, Callable[[], src.flask.Flask]]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "AppGroup.group",
+      "param": "return",
+      "gt_type": "Callable[[Callable[..., Any]], click.Group]",
+      "pred_type": "click.Command"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_env_file_callback",
+      "param": "value",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, os.PathLike[str], str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_env_file_callback",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, os.PathLike[str], str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "FlaskGroup.__init__",
+      "param": "create_app",
+      "gt_type": "Union[None, Callable[..., src.flask.Flask]]",
+      "pred_type": "Union[None, Callable[[], Any]]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "FlaskGroup.make_context",
+      "param": "info_name",
+      "gt_type": "Union[None, str]",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "show_server_banner",
+      "param": "debug",
+      "gt_type": "bool",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "CertParamType.convert",
+      "param": "param",
+      "gt_type": "Union[None, click.Parameter]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "CertParamType.convert",
+      "param": "ctx",
+      "gt_type": "Union[None, click.Context]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "CertParamType.convert",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[ssl.SSLContext, str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_validate_key",
+      "param": "param",
+      "gt_type": "click.Parameter",
+      "pred_type": "click.Option"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_validate_key",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "_validate_key",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "param",
+      "gt_type": "Union[None, click.Parameter]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "ctx",
+      "gt_type": "Union[None, click.Context]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "SeparatedPathType.convert",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list[Union[bytes, os.PathLike[str], str]]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "reload",
+      "gt_type": "bool",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "debugger",
+      "gt_type": "bool",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "cert",
+      "gt_type": "Union[None, tuple[str, Union[None, str]], ssl.SSLContext, Literal['adhoc']]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "extra_files",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[list[Union[bytes, os.PathLike[str], str]], None]"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "function": "run_command",
+      "param": "exclude_patterns",
+      "gt_type": "Union[list[str], None]",
+      "pred_type": "Union[list[Union[bytes, os.PathLike[str], str]], None]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskClient._copy_environ",
+      "param": "other",
+      "gt_type": "_typeshed.wsgi.WSGIEnvironment",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskClient._copy_environ",
+      "param": "return",
+      "gt_type": "_typeshed.wsgi.WSGIEnvironment",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskClient.__exit__",
+      "param": "exc_type",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Union[None, type[BaseException]]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskCliRunner.invoke",
+      "param": "cli",
+      "gt_type": "Any",
+      "pred_type": "Union[None, click.Command]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskCliRunner.invoke",
+      "param": "args",
+      "gt_type": "Any",
+      "pred_type": "Union[None, str, Sequence[str]]"
+    },
+    {
+      "file": "src/flask/testing.py",
+      "function": "FlaskCliRunner.invoke",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "click.testing.Result"
+    },
+    {
+      "file": "src/flask/json/__init__.py",
+      "function": "dump",
+      "param": "fp",
+      "gt_type": "IO[str]",
+      "pred_type": "TextIO"
+    },
+    {
+      "file": "src/flask/json/__init__.py",
+      "function": "load",
+      "param": "fp",
+      "gt_type": "IO[AnyStr]",
+      "pred_type": "Union[BinaryIO, TextIO]"
+    },
+    {
+      "file": "src/flask/json/provider.py",
+      "function": "JSONProvider.dump",
+      "param": "fp",
+      "gt_type": "IO[str]",
+      "pred_type": "TextIO"
+    },
+    {
+      "file": "src/flask/json/provider.py",
+      "function": "JSONProvider.load",
+      "param": "fp",
+      "gt_type": "IO[AnyStr]",
+      "pred_type": "Union[IO[bytes], IO[str]]"
+    },
+    {
+      "file": "src/flask/json/provider.py",
+      "function": "JSONProvider._prepare_response_obj",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/flask/json/provider.py",
+      "function": "_default",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[dict[str, Any], str]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDict.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDict.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDict.to_python",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDict.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "PassDict.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "PassDict.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagTuple.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagTuple.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagTuple.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "PassList.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "list"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "PassList.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "list"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagBytes.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagBytes.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagBytes.to_python",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagBytes.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "bytes"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagMarkup.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "markupsafe.Markup"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagMarkup.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagMarkup.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "markupsafe.Markup"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagUUID.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "uuid.UUID"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagUUID.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagUUID.to_python",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagUUID.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "uuid.UUID"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDateTime.to_json",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "datetime.datetime"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDateTime.to_json",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDateTime.to_python",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "Union[float, str]"
+    },
+    {
+      "file": "src/flask/json/tag.py",
+      "function": "TagDateTime.to_python",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.__init__",
+      "param": "static_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.__init__",
+      "param": "template_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.jinja_loader",
+      "param": "return",
+      "gt_type": "Union[None, jinja2.BaseLoader]",
+      "pred_type": "Union[None, jinja2.FileSystemLoader]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold._method_route",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.get",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.post",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.put",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.delete",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.patch",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.route",
+      "param": "return",
+      "gt_type": "Callable[[T_route], T_route]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.add_url_rule",
+      "param": "view_func",
+      "gt_type": "Union[None, src.flask.RouteCallable]",
+      "pred_type": "Union[F, None]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.before_request",
+      "param": "f",
+      "gt_type": "T_before_request",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.before_request",
+      "param": "return",
+      "gt_type": "T_before_request",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.after_request",
+      "param": "f",
+      "gt_type": "T_after_request",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.after_request",
+      "param": "return",
+      "gt_type": "T_after_request",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.teardown_request",
+      "param": "f",
+      "gt_type": "T_teardown",
+      "pred_type": "Callable[[Union[BaseException, None]], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.teardown_request",
+      "param": "return",
+      "gt_type": "T_teardown",
+      "pred_type": "Callable[[Union[BaseException, None]], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.context_processor",
+      "param": "f",
+      "gt_type": "T_template_context_processor",
+      "pred_type": "Callable[[], dict[str, Any]]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.context_processor",
+      "param": "return",
+      "gt_type": "T_template_context_processor",
+      "pred_type": "Callable[[], dict[str, Any]]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.url_defaults",
+      "param": "f",
+      "gt_type": "T_url_defaults",
+      "pred_type": "Callable[[str, dict[str, Any]], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.url_defaults",
+      "param": "return",
+      "gt_type": "T_url_defaults",
+      "pred_type": "Callable[[str, dict[str, Any]], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.errorhandler",
+      "param": "return",
+      "gt_type": "Callable[[T_error_handler], T_error_handler]",
+      "pred_type": "Callable[[F], F]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "Scaffold.register_error_handler",
+      "param": "f",
+      "gt_type": "src.flask.ErrorHandlerCallable",
+      "pred_type": "Callable[[Exception], Any]"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "_endpoint_from_view_func",
+      "param": "view_func",
+      "gt_type": "src.flask.RouteCallable",
+      "pred_type": "F"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "function": "_path_is_relative_to",
+      "param": "base",
+      "gt_type": "str",
+      "pred_type": "Union[PathLike[str], str]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "BlueprintSetupState.__init__",
+      "param": "options",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "BlueprintSetupState.add_url_rule",
+      "param": "view_func",
+      "gt_type": "Union[None, src.flask.RouteCallable]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "name",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "import_name",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "static_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "static_url_path",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "template_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "url_prefix",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "subdomain",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "url_defaults",
+      "gt_type": "Union[dict[str, Any], None]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.__init__",
+      "param": "cli_group",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.record_once",
+      "param": "func",
+      "gt_type": "DeferredSetupFunction",
+      "pred_type": "Callable[[BlueprintSetupState], Any]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.add_url_rule",
+      "param": "view_func",
+      "gt_type": "Union[None, src.flask.RouteCallable]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.add_app_template_filter",
+      "param": "f",
+      "gt_type": "src.flask.TemplateFilterCallable",
+      "pred_type": "Callable[[], Any]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.app_template_test",
+      "param": "return",
+      "gt_type": "Callable[[T_template_test], T_template_test]",
+      "pred_type": "Callable[[Callable[..., Any]], Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.before_app_request",
+      "param": "f",
+      "gt_type": "T_before_request",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.before_app_request",
+      "param": "return",
+      "gt_type": "T_before_request",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.app_context_processor",
+      "param": "f",
+      "gt_type": "T_template_context_processor",
+      "pred_type": "Callable[[], dict[str, Any]]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.app_context_processor",
+      "param": "return",
+      "gt_type": "T_template_context_processor",
+      "pred_type": "Callable[[], dict[str, Any]]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.app_errorhandler",
+      "param": "code",
+      "gt_type": "Union[int, type[Exception]]",
+      "pred_type": "Union[int, type[BaseException]]"
+    },
+    {
+      "file": "src/flask/sansio/blueprints.py",
+      "function": "Blueprint.app_errorhandler",
+      "param": "return",
+      "gt_type": "Callable[[T_error_handler], T_error_handler]",
+      "pred_type": "Callable[[Callable[..., Any]], Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "_make_timedelta",
+      "param": "value",
+      "gt_type": "Union[None, datetime.timedelta, int]",
+      "pred_type": "Union[None, datetime.timedelta, float]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.__init__",
+      "param": "static_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.__init__",
+      "param": "template_folder",
+      "gt_type": "Union[None, os.PathLike[str], str]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.select_jinja_autoescape",
+      "param": "filename",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.add_url_rule",
+      "param": "view_func",
+      "gt_type": "Union[None, src.flask.RouteCallable]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.template_test",
+      "param": "return",
+      "gt_type": "Callable[[T_template_test], T_template_test]",
+      "pred_type": "Callable[[Callable[..., Any]], Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App._find_error_handler",
+      "param": "e",
+      "gt_type": "Exception",
+      "pred_type": "BaseException"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App._find_error_handler",
+      "param": "blueprints",
+      "gt_type": "list[str]",
+      "pred_type": "Iterable[str]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App._find_error_handler",
+      "param": "return",
+      "gt_type": "Union[None, src.flask.ErrorHandlerCallable]",
+      "pred_type": "Union[None, Callable[..., Any]]"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.should_ignore_error",
+      "param": "error",
+      "gt_type": "Union[BaseException, None]",
+      "pred_type": "BaseException"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "function": "App.handle_url_build_error",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": "Any"
+    }
+  ],
+  "covered_slots": 776
+}

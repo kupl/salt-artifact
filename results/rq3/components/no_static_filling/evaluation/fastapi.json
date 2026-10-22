@@ -1,0 +1,3987 @@
+{
+  "project": "fastapi",
+  "n_funcs": 274,
+  "total": 1717,
+  "total_possible": 1717,
+  "exact_correct": 1150,
+  "base_correct": 1494,
+  "exact_acc": 0.6697728596389051,
+  "base_acc": 0.8701223063482819,
+  "exact_precision": 0.6698,
+  "base_precision": 0.8701,
+  "exact_recall": 0.6698,
+  "base_recall": 0.8701,
+  "coverage": 0.9714618520675598,
+  "wrong": [
+    {
+      "file": "fastapi/concurrency.py",
+      "function": "contextmanager_in_threadpool",
+      "param": "cm",
+      "gt_type": "ContextManager[_T]",
+      "pred_type": "ContextManager"
+    },
+    {
+      "file": "fastapi/concurrency.py",
+      "function": "contextmanager_in_threadpool",
+      "param": "return",
+      "gt_type": "AsyncGenerator[_T, None]",
+      "pred_type": "AsyncGenerator[Any, None]"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_response_field",
+      "param": "type_",
+      "gt_type": "type",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_response_field",
+      "param": "class_validators",
+      "gt_type": "Union[None, dict[str, fastapi._compat.Validator]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_response_field",
+      "param": "default",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_response_field",
+      "param": "required",
+      "gt_type": "Union[bool, fastapi._compat.UndefinedType]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_response_field",
+      "param": "mode",
+      "gt_type": "Literal['serialization', 'validation']",
+      "pred_type": "str"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "create_cloned_field",
+      "param": "cloned_types",
+      "gt_type": "Union[None, MutableMapping[type[pydantic.BaseModel], type[pydantic.BaseModel]]]",
+      "pred_type": "Union[None, MutableMapping[type[pydantic.BaseModel], Any]]"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "deep_dict_update",
+      "param": "main_dict",
+      "gt_type": "dict",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "deep_dict_update",
+      "param": "update_dict",
+      "gt_type": "dict",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "get_value_or_default",
+      "param": "first_item",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, fastapi.datastructures.DefaultType]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/utils.py",
+      "function": "get_value_or_default",
+      "param": "return",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, fastapi.datastructures.DefaultType]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.__get_validators__",
+      "param": "return",
+      "gt_type": "Iterable[Callable[..., Any]]",
+      "pred_type": "Iterable[Callable[[], Any]]"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.validate",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "starlette.datastructures.UploadFile"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile._validate",
+      "param": "__input_value",
+      "gt_type": "Any",
+      "pred_type": "starlette.datastructures.UploadFile"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.__modify_schema__",
+      "param": "field_schema",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.__get_pydantic_core_schema__",
+      "param": "source",
+      "gt_type": "type",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "UploadFile.__get_pydantic_core_schema__",
+      "param": "handler",
+      "gt_type": "Callable[[], fastapi._compat.CoreSchema]",
+      "pred_type": "fastapi._compat.GetJsonSchemaHandler"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "Default",
+      "param": "value",
+      "gt_type": "DefaultType",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/datastructures.py",
+      "function": "Default",
+      "param": "return",
+      "gt_type": "DefaultType",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "routes",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_, _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "openapi_tags",
+      "gt_type": "Annotated[Union[None, list[dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[list[dict], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "servers",
+      "gt_type": "Annotated[Union[None, list[dict[str, Union[Any, str]]]], _FuncCall_]",
+      "pred_type": "Union[list[dict], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "default_response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "swagger_ui_init_oauth",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "exception_handlers",
+      "gt_type": "Annotated[Union[None, dict[Union[int, type[Exception]], Callable[[starlette.requests.Request, Any], Coroutine[Any, Any, starlette.responses.Response]]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "on_startup",
+      "gt_type": "Annotated[Union[None, Sequence[Callable[[], Any]]], _FuncCall_]",
+      "pred_type": "Union[list[Callable], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "on_shutdown",
+      "gt_type": "Annotated[Union[None, Sequence[Callable[[], Any]]], _FuncCall_]",
+      "pred_type": "Union[list[Callable], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "lifespan",
+      "gt_type": "Annotated[Union[None, starlette.types.Lifespan[AppType]], _FuncCall_]",
+      "pred_type": "Union[None, Callable]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "contact",
+      "gt_type": "Annotated[Union[None, dict[str, Union[Any, str]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "license_info",
+      "gt_type": "Annotated[Union[None, dict[str, Union[Any, str]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.__init__",
+      "param": "swagger_ui_parameters",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.add_api_route",
+      "param": "response_model",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.add_api_route",
+      "param": "tags",
+      "gt_type": "Union[None, list[Union[enum.Enum, str]]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.add_api_route",
+      "param": "responses",
+      "gt_type": "Union[None, dict[Union[int, str], dict[str, Any]]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.add_api_route",
+      "param": "response_class",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, type[starlette.responses.Response]]",
+      "pred_type": "type[starlette.responses.Response]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.add_api_route",
+      "param": "openapi_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.api_route",
+      "param": "response_model",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.api_route",
+      "param": "tags",
+      "gt_type": "Union[None, list[Union[enum.Enum, str]]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.api_route",
+      "param": "responses",
+      "gt_type": "Union[None, dict[Union[int, str], dict[str, Any]]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.api_route",
+      "param": "openapi_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.include_router",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.include_router",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.include_router",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.get",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.get",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.get",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.get",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.get",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.put",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.put",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.put",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.put",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.put",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.post",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.post",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.post",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.post",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.post",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.delete",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.delete",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.delete",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.delete",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.delete",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.options",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.options",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.options",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.options",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.options",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.head",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.head",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.head",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.head",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.head",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.patch",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.patch",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.patch",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.patch",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.patch",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.trace",
+      "param": "response_model",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.trace",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.trace",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.trace",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.trace",
+      "param": "openapi_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/applications.py",
+      "function": "FastAPI.middleware",
+      "param": "return",
+      "gt_type": "Callable[[fastapi.types.DecoratedCallable], fastapi.types.DecoratedCallable]",
+      "pred_type": "Callable[[Callable[..., Awaitable[starlette.responses.Response]]], Callable[..., Awaitable[starlette.responses.Response]]]"
+    },
+    {
+      "file": "fastapi/exception_handlers.py",
+      "function": "request_validation_exception_handler",
+      "param": "exc",
+      "gt_type": "fastapi.exceptions.RequestValidationError",
+      "pred_type": "Union[fastapi.exceptions.RequestValidationError, fastapi.exceptions.WebSocketRequestValidationError]"
+    },
+    {
+      "file": "fastapi/exception_handlers.py",
+      "function": "websocket_request_validation_exception_handler",
+      "param": "exc",
+      "gt_type": "fastapi.exceptions.WebSocketRequestValidationError",
+      "pred_type": "Union[fastapi.exceptions.RequestValidationError, fastapi.exceptions.WebSocketRequestValidationError]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Param.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Path.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Query.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Header.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Cookie.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[dict[str, fastapi.openapi.models.Example], None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Body.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "Form.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "default_factory",
+      "gt_type": "Union[None, Callable[[], Any]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "alias_priority",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "validation_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "serialization_alias",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "gt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "ge",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "lt",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "le",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "discriminator",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "strict",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "multiple_of",
+      "gt_type": "Union[None, float]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "allow_inf_nan",
+      "gt_type": "Union[None, bool]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "max_digits",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "decimal_places",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "examples",
+      "gt_type": "Union[None, list]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "openapi_examples",
+      "gt_type": "Union[None, dict[str, fastapi.openapi.models.Example]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "deprecated",
+      "gt_type": "Union[None, bool, str, typing_extensions.deprecated]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/params.py",
+      "function": "File.__init__",
+      "param": "json_schema_extra",
+      "gt_type": "Union[None, dict[str, Any]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "ModelField.validate",
+      "param": "loc",
+      "gt_type": "tuple[Union[int, str], ...]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_annotation_from_field_info",
+      "param": "field_info",
+      "gt_type": "pydantic.fields.FieldInfo",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "_model_dump",
+      "param": "mode",
+      "gt_type": "Literal['json', 'python']",
+      "pred_type": "str"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_schema_from_model_field",
+      "param": "field_mapping",
+      "gt_type": "dict[tuple[pydantic.fields.ModelField, Literal['serialization', 'validation']], pydantic.json_schema.JsonSchemaValue]",
+      "pred_type": "Mapping[tuple[pydantic.fields.ModelField, Union[None, str]], pydantic.json_schema.JsonSchemaValue]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_definitions",
+      "param": "fields",
+      "gt_type": "list[pydantic.fields.ModelField]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_definitions",
+      "param": "schema_generator",
+      "gt_type": "pydantic.json_schema.GenerateJsonSchema",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_definitions",
+      "param": "model_name_map",
+      "gt_type": "fastapi.types.ModelNameMap",
+      "pred_type": "Mapping[Any, str]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_definitions",
+      "param": "return",
+      "gt_type": "tuple[dict[tuple[pydantic.fields.ModelField, Literal['serialization', 'validation']], pydantic.json_schema.JsonSchemaValue], dict[str, dict[str, Any]]]",
+      "pred_type": "tuple[dict[str, Any], dict[str, dict[str, Any]]]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "serialize_sequence_value",
+      "param": "field",
+      "gt_type": "pydantic.fields.ModelField",
+      "pred_type": null
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "serialize_sequence_value",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": null
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "serialize_sequence_value",
+      "param": "return",
+      "gt_type": "Sequence",
+      "pred_type": null
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_missing_field_error",
+      "param": "loc",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "with_info_plain_validator_function",
+      "param": "ref",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "with_info_plain_validator_function",
+      "param": "metadata",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "with_info_plain_validator_function",
+      "param": "serialization",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "with_info_plain_validator_function",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_model_definitions",
+      "param": "flat_models",
+      "gt_type": "set[Union[type[enum.Enum], type[pydantic.BaseModel]]]",
+      "pred_type": "Sequence[pydantic.BaseModel]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_model_definitions",
+      "param": "model_name_map",
+      "gt_type": "dict[Union[type[enum.Enum], type[pydantic.BaseModel]], str]",
+      "pred_type": "Mapping[Any, str]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "get_model_definitions",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, dict[str, Any]]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "_regenerate_error_with_loc",
+      "param": "errors",
+      "gt_type": "Sequence",
+      "pred_type": "list[dict[str, Any]]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "_regenerate_error_with_loc",
+      "param": "loc_prefix",
+      "gt_type": "tuple[Union[int, str], ...]",
+      "pred_type": "tuple[Any, ...]"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "_annotation_is_sequence",
+      "param": "annotation",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "field_annotation_is_sequence",
+      "param": "annotation",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "_annotation_is_complex",
+      "param": "annotation",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "field_annotation_is_complex",
+      "param": "annotation",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/_compat.py",
+      "function": "field_annotation_is_scalar_sequence",
+      "param": "annotation",
+      "gt_type": "Union[None, type]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "serialize_response",
+      "param": "field",
+      "gt_type": "Union[None, fastapi._compat.ModelField]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "get_request_handler",
+      "param": "body_field",
+      "gt_type": "Union[None, fastapi._compat.ModelField]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "get_request_handler",
+      "param": "status_code",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, enum.IntEnum, int]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "get_request_handler",
+      "param": "response_class",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, type[starlette.responses.Response]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "get_request_handler",
+      "param": "response_field",
+      "gt_type": "Union[None, fastapi._compat.ModelField]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "get_websocket_app",
+      "param": "dependency_overrides_provider",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Union[None, Callable[[], dict[Callable, Any]]]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "get_websocket_app",
+      "param": "return",
+      "gt_type": "Callable[[starlette.websockets.WebSocket], Coroutine]",
+      "pred_type": "Callable[[starlette.websockets.WebSocket], Coroutine[Any, Any, None]]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIWebSocketRoute.__init__",
+      "param": "dependencies",
+      "gt_type": "Union[None, Sequence[fastapi.params.Depends]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "status_code",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Union[None, enum.IntEnum, int]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "tags",
+      "gt_type": "Union[None, list[Union[enum.Enum, str]]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "dependencies",
+      "gt_type": "Union[None, Sequence[fastapi.params.Depends]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "responses",
+      "gt_type": "Union[None, dict[Union[int, str], dict[str, Any]]]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "methods",
+      "gt_type": "Union[None, list[str], set[str]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "response_class",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, type[starlette.responses.Response]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "callbacks",
+      "gt_type": "Union[None, list[starlette.routing.BaseRoute]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRoute.__init__",
+      "param": "generate_unique_id_function",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, Callable[[APIRoute], str]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "default_response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.__init__",
+      "param": "routes",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_, _FuncCall_]",
+      "pred_type": "Union[None, Sequence[starlette.routing.BaseRoute]]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "tags",
+      "gt_type": "Union[None, list[Union[enum.Enum, str]]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "dependencies",
+      "gt_type": "Union[None, Sequence[fastapi.params.Depends]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "responses",
+      "gt_type": "Union[None, dict[Union[int, str], dict[str, Any]]]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "methods",
+      "gt_type": "Union[None, list[str], set[str]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "response_class",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, type[starlette.responses.Response]]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "route_class_override",
+      "gt_type": "Union[None, type[APIRoute]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "callbacks",
+      "gt_type": "Union[None, list[starlette.routing.BaseRoute]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_route",
+      "param": "generate_unique_id_function",
+      "gt_type": "Union[fastapi.datastructures.DefaultPlaceholder, Callable[[APIRoute], str]]",
+      "pred_type": "Callable[[APIRoute], str]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.api_route",
+      "param": "tags",
+      "gt_type": "Union[None, list[Union[enum.Enum, str]]]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.api_route",
+      "param": "dependencies",
+      "gt_type": "Union[None, Sequence[fastapi.params.Depends]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.api_route",
+      "param": "responses",
+      "gt_type": "Union[None, dict[Union[int, str], dict[str, Any]]]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.api_route",
+      "param": "response_class",
+      "gt_type": "type[starlette.responses.Response]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.api_route",
+      "param": "callbacks",
+      "gt_type": "Union[None, list[starlette.routing.BaseRoute]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.add_api_websocket_route",
+      "param": "dependencies",
+      "gt_type": "Union[None, Sequence[fastapi.params.Depends]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.websocket",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.include_router",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.include_router",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.include_router",
+      "param": "default_response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.include_router",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.include_router",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.get",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.get",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.get",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.get",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.get",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.put",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.put",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.put",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.put",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.put",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.post",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.post",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.post",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.post",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.post",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.delete",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.delete",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.delete",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.delete",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.delete",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.options",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.options",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.options",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.options",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.options",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.head",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.head",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.head",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.head",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.head",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.patch",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.patch",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.patch",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.patch",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.patch",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.trace",
+      "param": "tags",
+      "gt_type": "Annotated[Union[None, list[Union[enum.Enum, str]]], _FuncCall_]",
+      "pred_type": "Union[list[str], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.trace",
+      "param": "dependencies",
+      "gt_type": "Annotated[Union[None, Sequence[fastapi.params.Depends]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.trace",
+      "param": "responses",
+      "gt_type": "Annotated[Union[None, dict[Union[int, str], dict[str, Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[int, Any], None]"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.trace",
+      "param": "response_class",
+      "gt_type": "Annotated[type[starlette.responses.Response], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "function": "APIRouter.trace",
+      "param": "callbacks",
+      "gt_type": "Annotated[Union[None, list[starlette.routing.BaseRoute]], _FuncCall_]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "gt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "ge",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "lt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "le",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "max_digits",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "decimal_places",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "openapi_examples",
+      "gt_type": "Annotated[Union[None, dict[str, fastapi.openapi.models.Example]], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Path",
+      "param": "json_schema_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "max_digits",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "decimal_places",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "openapi_examples",
+      "gt_type": "Annotated[Union[None, dict[str, fastapi.openapi.models.Example]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "json_schema_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Query",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Query"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "gt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "ge",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "lt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "le",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "max_digits",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "decimal_places",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[dict[str, fastapi.openapi.models.Example], None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "openapi_examples",
+      "gt_type": "Annotated[Union[None, dict[str, fastapi.openapi.models.Example]], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Header",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Header"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "gt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "ge",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "lt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "le",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "max_digits",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "decimal_places",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "openapi_examples",
+      "gt_type": "Annotated[Union[None, dict[str, fastapi.openapi.models.Example]], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "json_schema_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Cookie",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Cookie"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "gt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "ge",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "lt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "le",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "max_digits",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "decimal_places",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[dict[str, fastapi.openapi.models.Example], None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Body",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Body"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "gt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "ge",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "lt",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "le",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "openapi_examples",
+      "gt_type": "Annotated[Union[None, dict[str, fastapi.openapi.models.Example]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "json_schema_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Form",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Form"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "default_factory",
+      "gt_type": "Annotated[Union[None, Callable[[], Any]], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "alias_priority",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "validation_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "serialization_alias",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "discriminator",
+      "gt_type": "Annotated[Union[None, str], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "strict",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "multiple_of",
+      "gt_type": "Annotated[Union[None, float], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "allow_inf_nan",
+      "gt_type": "Annotated[Union[None, bool], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "max_digits",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "decimal_places",
+      "gt_type": "Annotated[Union[None, int], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "examples",
+      "gt_type": "Annotated[Union[None, list], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "example",
+      "gt_type": "Annotated[Union[Any, None], _FuncCall_]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "openapi_examples",
+      "gt_type": "Annotated[Union[None, dict[str, fastapi.openapi.models.Example]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "deprecated",
+      "gt_type": "Annotated[Union[None, bool, str, typing_extensions.deprecated], _FuncCall_]",
+      "pred_type": "Union[None, bool]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "json_schema_extra",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "File",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.File"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Depends",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Depends"
+    },
+    {
+      "file": "fastapi/param_functions.py",
+      "function": "Security",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "fastapi.params.Security"
+    },
+    {
+      "file": "fastapi/encoders.py",
+      "function": "isoformat",
+      "param": "o",
+      "gt_type": "Union[datetime.date, datetime.time]",
+      "pred_type": "Union[datetime.date, datetime.datetime, datetime.time]"
+    },
+    {
+      "file": "fastapi/encoders.py",
+      "function": "decimal_encoder",
+      "param": "return",
+      "gt_type": "Union[float, int]",
+      "pred_type": "float"
+    },
+    {
+      "file": "fastapi/encoders.py",
+      "function": "generate_encoders_by_class_tuples",
+      "param": "type_encoder_map",
+      "gt_type": "dict[Any, Callable[[], Any]]",
+      "pred_type": "dict[type, Callable[[], Any]]"
+    },
+    {
+      "file": "fastapi/encoders.py",
+      "function": "generate_encoders_by_class_tuples",
+      "param": "return",
+      "gt_type": "dict[Callable[[], Any], tuple[Any, ...]]",
+      "pred_type": "dict[Callable[[], Any], tuple[type, ...]]"
+    },
+    {
+      "file": "fastapi/encoders.py",
+      "function": "jsonable_encoder",
+      "param": "custom_encoder",
+      "gt_type": "Annotated[Union[None, dict[Any, Callable[[], Any]]], _FuncCall_]",
+      "pred_type": "Union[dict[type, Callable[[], Any]], None]"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "HTTPException.__init__",
+      "param": "detail",
+      "gt_type": "Annotated[Any, _FuncCall_]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "HTTPException.__init__",
+      "param": "headers",
+      "gt_type": "Annotated[Union[None, dict[str, str]], _FuncCall_]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "ValidationException.__init__",
+      "param": "errors",
+      "gt_type": "Sequence",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "ValidationException.errors",
+      "param": "return",
+      "gt_type": "Sequence",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "RequestValidationError.__init__",
+      "param": "errors",
+      "gt_type": "Sequence",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "RequestValidationError.__init__",
+      "param": "body",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "ResponseValidationError.__init__",
+      "param": "errors",
+      "gt_type": "Sequence",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/exceptions.py",
+      "function": "ResponseValidationError.__init__",
+      "param": "body",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/background.py",
+      "function": "BackgroundTasks.add_task",
+      "param": "func",
+      "gt_type": "Annotated[Callable[P, Any], _FuncCall_]",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "scripts/mkdocs_hooks.py",
+      "function": "get_missing_translation_content",
+      "param": "docs_dir",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "scripts/mkdocs_hooks.py",
+      "function": "resolve_file",
+      "param": "files",
+      "gt_type": "mkdocs.structure.files.Files",
+      "pred_type": "list[mkdocs.structure.files.File]"
+    },
+    {
+      "file": "scripts/mkdocs_hooks.py",
+      "function": "resolve_files",
+      "param": "files",
+      "gt_type": "mkdocs.structure.files.Files",
+      "pred_type": "list[mkdocs.structure.files.File]"
+    },
+    {
+      "file": "scripts/mkdocs_hooks.py",
+      "function": "on_files",
+      "param": "files",
+      "gt_type": "mkdocs.structure.files.Files",
+      "pred_type": "list[mkdocs.structure.files.File]"
+    },
+    {
+      "file": "scripts/mkdocs_hooks.py",
+      "function": "on_files",
+      "param": "return",
+      "gt_type": "mkdocs.structure.files.Files",
+      "pred_type": "list[mkdocs.structure.files.File]"
+    },
+    {
+      "file": "scripts/docs.py",
+      "function": "live",
+      "param": "lang",
+      "gt_type": "str",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_response",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_response",
+      "param": "query",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_response",
+      "param": "after",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_response",
+      "param": "category_id",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_response",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_question_discussion_edges",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_question_discussion_edges",
+      "param": "after",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_pr_edges",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_pr_edges",
+      "param": "after",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_sponsor_edges",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_graphql_sponsor_edges",
+      "param": "after",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_discussion_nodes",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_discussion_nodes",
+      "param": "return",
+      "gt_type": "list[DiscussionsNode]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_discussions_experts",
+      "param": "discussion_nodes",
+      "gt_type": "list[DiscussionsNode]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_discussions_experts",
+      "param": "return",
+      "gt_type": "DiscussionExpertsResults",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_pr_nodes",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_pr_nodes",
+      "param": "return",
+      "gt_type": "list[PullRequestNode]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_contributors",
+      "param": "pr_nodes",
+      "gt_type": "list[PullRequestNode]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_contributors",
+      "param": "return",
+      "gt_type": "ContributorsResults",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_individual_sponsors",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_top_users",
+      "param": "counter",
+      "gt_type": "collections.Counter",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_top_users",
+      "param": "authors",
+      "gt_type": "dict[str, Author]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_top_users",
+      "param": "skip_users",
+      "gt_type": "Container[str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/people/app/main.py",
+      "function": "get_top_users",
+      "param": "min_count",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "query",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "after",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "category_id",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "discussion_number",
+      "gt_type": "Union[None, int]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "discussion_id",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "comment_id",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "body",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_response",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_translation_discussions",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_translation_discussion_comments_edges",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_translation_discussion_comments_edges",
+      "param": "discussion_number",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_translation_discussion_comments_edges",
+      "param": "after",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_translation_discussion_comments",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "get_graphql_translation_discussion_comments",
+      "param": "discussion_number",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "create_comment",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "create_comment",
+      "param": "discussion_id",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "create_comment",
+      "param": "body",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "update_comment",
+      "param": "settings",
+      "gt_type": "Settings",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "update_comment",
+      "param": "comment_id",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": ".github/actions/notify-translations/app/main.py",
+      "function": "update_comment",
+      "param": "body",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_parameterless_sub_dependant",
+      "param": "depends",
+      "gt_type": "fastapi.params.Depends",
+      "pred_type": "fastapi.params.Security"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_sub_dependant",
+      "param": "depends",
+      "gt_type": "fastapi.params.Depends",
+      "pred_type": "fastapi.params.Security"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_sub_dependant",
+      "param": "dependency",
+      "gt_type": "Callable[..., Any]",
+      "pred_type": "Union[fastapi.security.base.SecurityBase, Callable[..., Any]]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_flat_params",
+      "param": "return",
+      "gt_type": "list[fastapi._compat.ModelField]",
+      "pred_type": "list"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_typed_signature",
+      "param": "call",
+      "gt_type": "Callable[..., Any]",
+      "pred_type": "Union[fastapi.security.base.SecurityBase, Callable[..., Any]]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_typed_return_annotation",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "get_dependant",
+      "param": "call",
+      "gt_type": "Callable[..., Any]",
+      "pred_type": "Union[fastapi.security.base.SecurityBase, Callable[..., Any]]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "is_coroutine_callable",
+      "param": "call",
+      "gt_type": "Callable[..., Any]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "is_async_gen_callable",
+      "param": "call",
+      "gt_type": "Callable[..., Any]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "is_gen_callable",
+      "param": "call",
+      "gt_type": "Callable[..., Any]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "solve_dependencies",
+      "param": "body",
+      "gt_type": "Union[None, starlette.datastructures.FormData, dict[str, Any]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "solve_dependencies",
+      "param": "dependency_cache",
+      "gt_type": "Union[None, dict[tuple[Callable[..., Any], tuple[str]], Any]]",
+      "pred_type": "Union[dict[CacheKey, Any], None]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "solve_dependencies",
+      "param": "return",
+      "gt_type": "tuple[dict[str, Any], list, Union[None, starlette.background.BackgroundTasks], starlette.responses.Response, dict[tuple[Callable[..., Any], tuple[str]], Any]]",
+      "pred_type": "tuple[dict[str, Any], list[fastapi._compat.ErrorWrapper], Union[None, fastapi.background.BackgroundTasks], starlette.responses.Response, dict[CacheKey, Any]]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "request_params_to_args",
+      "param": "return",
+      "gt_type": "tuple[dict[str, Any], list]",
+      "pred_type": "tuple[dict[str, Any], list[fastapi._compat.ErrorWrapper]]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "request_body_to_args",
+      "param": "received_body",
+      "gt_type": "Union[None, starlette.datastructures.FormData, dict[str, Any]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/dependencies/utils.py",
+      "function": "request_body_to_args",
+      "param": "return",
+      "gt_type": "tuple[dict[str, Any], list[dict[str, Any]]]",
+      "pred_type": "tuple[dict[str, Any], list[fastapi._compat.ErrorWrapper]]"
+    },
+    {
+      "file": "fastapi/dependencies/models.py",
+      "function": "Dependant.__init__",
+      "param": "dependencies",
+      "gt_type": "Union[None, list[Dependant]]",
+      "pred_type": "Union[list, None]"
+    },
+    {
+      "file": "fastapi/security/oauth2.py",
+      "function": "OAuth2.__init__",
+      "param": "flows",
+      "gt_type": "Annotated[Union[fastapi.openapi.models.OAuthFlows, dict[str, dict[str, Any]]], _FuncCall_]",
+      "pred_type": "fastapi.openapi.models.OAuthFlows"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi_operation_parameters",
+      "param": "field_mapping",
+      "gt_type": "dict[tuple[fastapi._compat.ModelField, Literal['serialization', 'validation']], fastapi._compat.JsonSchemaValue]",
+      "pred_type": "fastapi._compat.JsonSchemaValue"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi_operation_request_body",
+      "param": "field_mapping",
+      "gt_type": "dict[tuple[fastapi._compat.ModelField, Literal['serialization', 'validation']], fastapi._compat.JsonSchemaValue]",
+      "pred_type": "fastapi._compat.JsonSchemaValue"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi_path",
+      "param": "field_mapping",
+      "gt_type": "dict[tuple[fastapi._compat.ModelField, Literal['serialization', 'validation']], fastapi._compat.JsonSchemaValue]",
+      "pred_type": "fastapi._compat.JsonSchemaValue"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi_path",
+      "param": "return",
+      "gt_type": "tuple[dict[str, Any], dict[str, Any], dict[str, Any]]",
+      "pred_type": null
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "tags",
+      "gt_type": "Union[None, list[dict[str, Any]]]",
+      "pred_type": "Union[list[dict], None]"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "servers",
+      "gt_type": "Union[None, list[dict[str, Union[Any, str]]]]",
+      "pred_type": "Union[list[dict], None]"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "contact",
+      "gt_type": "Union[None, dict[str, Union[Any, str]]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "function": "get_openapi",
+      "param": "license_info",
+      "gt_type": "Union[None, dict[str, Union[Any, str]]]",
+      "pred_type": "Union[dict, None]"
+    },
+    {
+      "file": "fastapi/openapi/docs.py",
+      "function": "get_swagger_ui_html",
+      "param": "init_oauth",
+      "gt_type": "Annotated[Union[None, dict[str, Any]], _FuncCall_]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_validators__",
+      "param": "return",
+      "gt_type": "Iterable[Callable[..., Any]]",
+      "pred_type": "Iterable[Callable[[], Any]]"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_pydantic_json_schema__",
+      "param": "core_schema",
+      "gt_type": "fastapi._compat.CoreSchema",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_pydantic_json_schema__",
+      "param": "handler",
+      "gt_type": "fastapi._compat.GetJsonSchemaHandler",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_pydantic_json_schema__",
+      "param": "return",
+      "gt_type": "fastapi._compat.JsonSchemaValue",
+      "pred_type": "dict[str, str]"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_pydantic_core_schema__",
+      "param": "source",
+      "gt_type": "type",
+      "pred_type": "Any"
+    },
+    {
+      "file": "fastapi/openapi/models.py",
+      "function": "EmailStr.__get_pydantic_core_schema__",
+      "param": "handler",
+      "gt_type": "Callable[[], fastapi._compat.CoreSchema]",
+      "pred_type": "fastapi._compat.GetJsonSchemaHandler"
+    }
+  ],
+  "covered_slots": 1668
+}

@@ -1,0 +1,3 @@
+litellm==1.81.10
+cerebras-cloud-sdk==1.67.0
+hityper==1.0.3

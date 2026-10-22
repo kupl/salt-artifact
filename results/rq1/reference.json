@@ -1,0 +1,150 @@
+{
+  "runs": [
+    {
+      "run": "gemma_aider",
+      "paper_table": "III/IV",
+      "model": "Gemma4",
+      "system": "Aider",
+      "mode": "full",
+      "candidate_slots": 12984,
+      "paper_scored_slots": 12984,
+      "paper_exact_correct": 9353,
+      "paper_accuracy_or_precision_pct": 72.03,
+      "correct_pct_of_candidate_slots": 72.04,
+      "llm_calls": 5507,
+      "input_tokens": 126826286,
+      "output_tokens": 1088934,
+      "paper_reported_price_usd": null,
+      "source_snapshot_aligned": true
+    },
+    {
+      "run": "gemma_salt",
+      "paper_table": "III/IV",
+      "model": "Gemma4",
+      "system": "SALT",
+      "mode": "full",
+      "candidate_slots": 12984,
+      "paper_scored_slots": 12984,
+      "paper_exact_correct": 9966,
+      "paper_accuracy_or_precision_pct": 76.76,
+      "correct_pct_of_candidate_slots": 76.76,
+      "llm_calls": 3300,
+      "input_tokens": 26626980,
+      "output_tokens": 327547,
+      "paper_reported_price_usd": null,
+      "source_snapshot_aligned": true
+    },
+    {
+      "run": "gptoss_aider",
+      "paper_table": "III/IV",
+      "model": "gpt-oss",
+      "system": "Aider",
+      "mode": "full",
+      "candidate_slots": 12984,
+      "paper_scored_slots": 12984,
+      "paper_exact_correct": 10700,
+      "paper_accuracy_or_precision_pct": 82.41,
+      "correct_pct_of_candidate_slots": 82.41,
+      "llm_calls": 4733,
+      "input_tokens": 95331747,
+      "output_tokens": 2517699,
+      "paper_reported_price_usd": 35.25,
+      "source_snapshot_aligned": true
+    },
+    {
+      "run": "gptoss_salt",
+      "paper_table": "III/IV",
+      "model": "gpt-oss",
+      "system": "SALT",
+      "mode": "full",
+      "candidate_slots": 12984,
+      "paper_scored_slots": 12984,
+      "paper_exact_correct": 10914,
+      "paper_accuracy_or_precision_pct": 84.06,
+      "correct_pct_of_candidate_slots": 84.06,
+      "llm_calls": 3167,
+      "input_tokens": 22782690,
+      "output_tokens": 2161243,
+      "paper_reported_price_usd": 9.6,
+      "source_snapshot_aligned": true
+    },
+    {
+      "run": "glm_aider",
+      "paper_table": "III/IV",
+      "model": "GLM-4.7",
+      "system": "Aider",
+      "mode": "full",
+      "candidate_slots": 12984,
+      "paper_scored_slots": 12984,
+      "paper_exact_correct": 10924,
+      "paper_accuracy_or_precision_pct": 84.13,
+      "correct_pct_of_candidate_slots": 84.13,
+      "llm_calls": 4752,
+      "input_tokens": 119160218,
+      "output_tokens": 3770035,
+      "paper_reported_price_usd": 285.08,
+      "source_snapshot_aligned": true
+    },
+    {
+      "run": "glm_salt",
+      "paper_table": "III/IV",
+      "model": "GLM-4.7",
+      "system": "SALT",
+      "mode": "full",
+      "candidate_slots": 12984,
+      "paper_scored_slots": 12984,
+      "paper_exact_correct": 11143,
+      "paper_accuracy_or_precision_pct": 85.82,
+      "correct_pct_of_candidate_slots": 85.82,
+      "llm_calls": 3146,
+      "input_tokens": 22765302,
+      "output_tokens": 2215119,
+      "paper_reported_price_usd": 61.19,
+      "source_snapshot_aligned": true
+    }
+  ],
+  "raw_sources": [
+    {
+      "run": "gemma_aider",
+      "kind": "progress",
+      "source_path": "/home/wonseokoh/StaticTyper/logs/typybench_aider_gemma_run1/progress.json",
+      "bundle_path": "original/progress/gemma_aider.json",
+      "sha256": "f86f636a74693eb7e90d831a458ede364f5434405a149a2713288f043fe336bc"
+    },
+    {
+      "run": "gemma_salt",
+      "kind": "progress",
+      "source_path": "/home/wonseokoh/StaticTyper/logs/typybench_pipeline_gemma_run1/progress.json",
+      "bundle_path": "original/progress/gemma_salt.json",
+      "sha256": "f400bd930eb10fb703100d281fd6a944b05b0b043bea180e79dc48e3035d22ae"
+    },
+    {
+      "run": "gptoss_aider",
+      "kind": "progress",
+      "source_path": "/home/wonseokoh/StaticTyper/cerebras/logs/typybench_aider_cerebras-gpt_run1/progress.json",
+      "bundle_path": "original/progress/gptoss_aider.json",
+      "sha256": "2f1bb899ddd5850a4f6e6e44c5839a37f1efc0f3c85163472f48cce682bef3d7"
+    },
+    {
+      "run": "gptoss_salt",
+      "kind": "progress",
+      "source_path": "/home/wonseokoh/StaticTyper/cerebras/logs/typybench_pipeline_cerebras-gpt_run1/progress.json",
+      "bundle_path": "original/progress/gptoss_salt.json",
+      "sha256": "65ef0d3d875977d7361c2d76eb411ca9d8c7c3eced88b50145ed004a795d6b5a"
+    },
+    {
+      "run": "glm_aider",
+      "kind": "progress",
+      "source_path": "/home/wonseokoh/StaticTyper/cerebras/logs/typybench_aider_cerebras-glm47_run1/progress.json",
+      "bundle_path": "original/progress/glm_aider.json",
+      "sha256": "b57d9329a6b681bb50bc85b7084d20d3c68518a4c19b78bf9f09f5daf87abb86"
+    },
+    {
+      "run": "glm_salt",
+      "kind": "progress",
+      "source_path": "/home/wonseokoh/StaticTyper/cerebras/logs/typybench_pipeline_cerebras-glm47_run1/progress.json",
+      "bundle_path": "original/progress/glm_salt.json",
+      "sha256": "8c3f41be52dfa1cf3dee01844a37aa37ad8ccbbd95a7736b01640c3afbbf8d5c"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "eligible_files_total": 35,
+  "parse_failures": {},
+  "project": "fastapi",
+  "python_files_total": 55,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "fastapi/cli.py",
+    "fastapi/openapi/utils.py",
+    "fastapi/security/utils.py",
+    "scripts/playwright/separate_openapi_schemas/image03.py"
+  ],
+  "selected_files_total": 4,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 4
+}

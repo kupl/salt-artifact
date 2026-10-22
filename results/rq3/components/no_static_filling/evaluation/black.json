@@ -1,0 +1,1964 @@
+{
+  "project": "black",
+  "n_funcs": 607,
+  "total": 1453,
+  "total_possible": 1453,
+  "exact_correct": 1175,
+  "base_correct": 1224,
+  "exact_acc": 0.8086717136958018,
+  "base_acc": 0.842395044735031,
+  "exact_precision": 0.8087,
+  "base_precision": 0.8424,
+  "exact_recall": 0.8087,
+  "base_recall": 0.8424,
+  "coverage": 0.9201651754989677,
+  "wrong": [
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_pypi_download_url",
+      "param": "package",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_pypi_download_url",
+      "param": "version",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_pypi_download_url",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_top_packages",
+      "param": "return",
+      "gt_type": "list[str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package_source",
+      "param": "package",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package_source",
+      "param": "version",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package_source",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_archive_manager",
+      "param": "local_file",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_archive_manager",
+      "param": "return",
+      "gt_type": "ArchiveKind",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_first_archive_member",
+      "param": "archive",
+      "gt_type": "ArchiveKind",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_first_archive_member",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract",
+      "param": "package",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract",
+      "param": "version",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract",
+      "param": "directory",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract",
+      "param": "return",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package",
+      "param": "package",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package",
+      "param": "version",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package",
+      "param": "directory",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "get_package",
+      "param": "return",
+      "gt_type": "Union[None, pathlib.Path]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract_top_packages",
+      "param": "directory",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract_top_packages",
+      "param": "workers",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract_top_packages",
+      "param": "limit",
+      "gt_type": "slice",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "download_and_extract_top_packages",
+      "param": "return",
+      "gt_type": "Generator[pathlib.Path, None, None]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_create_repository",
+      "param": "repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_create_repository",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_add_and_commit",
+      "param": "msg",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_add_and_commit",
+      "param": "repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_add_and_commit",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_switch_branch",
+      "param": "branch",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_switch_branch",
+      "param": "repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_switch_branch",
+      "param": "new",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_switch_branch",
+      "param": "from_branch",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "git_switch_branch",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "init_repos",
+      "param": "options",
+      "gt_type": "argparse.Namespace",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "init_repos",
+      "param": "return",
+      "gt_type": "tuple[pathlib.Path, ...]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "black_runner",
+      "param": "version",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "black_runner",
+      "param": "black_repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "black_runner",
+      "param": "return",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repo_with_version",
+      "param": "repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repo_with_version",
+      "param": "from_branch",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repo_with_version",
+      "param": "black_repo",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repo_with_version",
+      "param": "black_version",
+      "gt_type": "BlackVersion",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repo_with_version",
+      "param": "input_directory",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repo_with_version",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repos",
+      "param": "repos",
+      "gt_type": "tuple[pathlib.Path, ...]",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repos",
+      "param": "options",
+      "gt_type": "argparse.Namespace",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "format_repos",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "gallery/gallery.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/migrate-black.py",
+      "function": "git",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/migrate-black.py",
+      "function": "blackify",
+      "param": "base_branch",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/migrate-black.py",
+      "function": "blackify",
+      "param": "black_command",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/migrate-black.py",
+      "function": "blackify",
+      "param": "logger",
+      "gt_type": "logging.Logger",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/migrate-black.py",
+      "function": "blackify",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/check_version_in_basics_example.py",
+      "function": "main",
+      "param": "changes",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/check_version_in_basics_example.py",
+      "function": "main",
+      "param": "the_basics",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/check_version_in_basics_example.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "FakeDateTime.today",
+      "param": "return",
+      "gt_type": "FakeDateTime",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "FakeDateTime.strftime",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.setUp",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.tearDown",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.test_get_current_version",
+      "param": "mocked_git_tags",
+      "gt_type": "unittest.mock.Mock",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.test_get_current_version",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.test_get_next_version",
+      "param": "mocked_git_tags",
+      "gt_type": "unittest.mock.Mock",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.test_get_next_version",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release_tests.py",
+      "function": "TestRelease.test_tuple_calver",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/make_width_table.py",
+      "function": "make_width_table",
+      "param": "return",
+      "gt_type": "Iterable[tuple[int, int, int]]",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/make_width_table.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/fuzz.py",
+      "function": "test_idempotent_any_syntatically_valid_python",
+      "param": "src_contents",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/fuzz.py",
+      "function": "test_idempotent_any_syntatically_valid_python",
+      "param": "mode",
+      "gt_type": "black.FileMode",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/fuzz.py",
+      "function": "test_idempotent_any_syntatically_valid_python",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "set_output",
+      "param": "name",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "set_output",
+      "param": "value",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "set_output",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "http_get",
+      "param": "url",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "http_get",
+      "param": "is_json",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "http_get",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "get_main_revision",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "get_pr_revision",
+      "param": "pr",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "get_pr_revision",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "get_pypi_version",
+      "param": "return",
+      "gt_type": "packaging.version.Version",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "config",
+      "param": "event",
+      "gt_type": "Literal['pull_request', 'push']",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "config",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_body",
+      "param": "baseline",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_body",
+      "param": "target",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_body",
+      "param": "baseline_sha",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_body",
+      "param": "target_sha",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_body",
+      "param": "pr_num",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_body",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_details",
+      "param": "run_id",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/diff_shades_gha_helper.py",
+      "function": "comment_details",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/check_pre_commit_rev_in_example.py",
+      "function": "main",
+      "param": "changes",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/check_pre_commit_rev_in_example.py",
+      "function": "main",
+      "param": "source_version_control",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/check_pre_commit_rev_in_example.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "get_git_tags",
+      "param": "versions_only",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "get_git_tags",
+      "param": "return",
+      "gt_type": "list[str]",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "tuple_calver",
+      "param": "calver",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "tuple_calver",
+      "param": "return",
+      "gt_type": "tuple[int, ...]",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.__init__",
+      "param": "black_repo_dir",
+      "gt_type": "pathlib.Path",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.__str__",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.add_template_to_changes",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.cleanup_changes_template_for_release",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.get_current_version",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.get_next_version",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.update_repo_for_release",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "SourceFiles.update_version_in_docs",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "_handle_debug",
+      "param": "debug",
+      "gt_type": "bool",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "_handle_debug",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "parse_args",
+      "param": "return",
+      "gt_type": "argparse.Namespace",
+      "pred_type": null
+    },
+    {
+      "file": "scripts/release.py",
+      "function": "main",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": null
+    },
+    {
+      "file": "action/main.py",
+      "function": "determine_version_specifier",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "action/main.py",
+      "function": "read_version_specifier_from_pyproject",
+      "param": "return",
+      "gt_type": "str",
+      "pred_type": null
+    },
+    {
+      "file": "action/main.py",
+      "function": "find_black_version_in_array",
+      "param": "array",
+      "gt_type": "Any",
+      "pred_type": null
+    },
+    {
+      "file": "action/main.py",
+      "function": "find_black_version_in_array",
+      "param": "return",
+      "gt_type": "Union[None, str]",
+      "pred_type": null
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "LineGenerator.visit_INDENT",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "LineGenerator.visit_DEDENT",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "LineGenerator.visit_simple_stmt",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Node",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "LineGenerator.visit_ENDMARKER",
+      "param": "leaf",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "right_hand_split",
+      "param": "omit",
+      "gt_type": "Collection[LeafID]",
+      "pred_type": "Collection[int]"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "_first_right_hand_split",
+      "param": "omit",
+      "gt_type": "Collection[LeafID]",
+      "pred_type": "Collection[int]"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "_maybe_split_omitting_optional_parens",
+      "param": "omit",
+      "gt_type": "Collection[LeafID]",
+      "pred_type": "Collection[int]"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "_normalize_import_from",
+      "param": "child",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Leaf"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "remove_with_parens",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Node",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "maybe_make_parens_invisible_in_atom",
+      "param": "parent",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "should_split_line",
+      "param": "opening_bracket",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/linegen.py",
+      "function": "generate_trailers_to_omit",
+      "param": "return",
+      "gt_type": "Iterator[set[LeafID]]",
+      "pred_type": "Iterator[set[int]]"
+    },
+    {
+      "file": "src/black/concurrency.py",
+      "function": "cancel",
+      "param": "tasks",
+      "gt_type": "Iterable[asyncio.Future]",
+      "pred_type": "Iterable[asyncio.Task]"
+    },
+    {
+      "file": "src/black/concurrency.py",
+      "function": "reformat_many",
+      "param": "sources",
+      "gt_type": "set[pathlib.Path]",
+      "pred_type": "Iterable[pathlib.Path]"
+    },
+    {
+      "file": "src/black/concurrency.py",
+      "function": "schedule_formatting",
+      "param": "sources",
+      "gt_type": "set[pathlib.Path]",
+      "pred_type": "Iterable[pathlib.Path]"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "parse_line_ranges",
+      "param": "line_ranges",
+      "gt_type": "Sequence[str]",
+      "pred_type": "tuple[str, ...]"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "is_valid_line_range",
+      "param": "lines",
+      "gt_type": "tuple[int, int]",
+      "pred_type": "Union[None, tuple[int, int]]"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "sanitized_lines",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "sanitized_lines",
+      "param": "return",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "list[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "convert_unchanged_lines",
+      "param": "src_node",
+      "gt_type": "black.nodes.Node",
+      "pred_type": "black.nodes.LN"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "convert_unchanged_lines",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "list[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "_TopLevelStatementsVisitor.visit_simple_stmt",
+      "param": "node",
+      "gt_type": "black.nodes.Node",
+      "pred_type": "black.nodes.LN"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "_TopLevelStatementsVisitor.visit_suite",
+      "param": "node",
+      "gt_type": "black.nodes.Node",
+      "pred_type": "black.nodes.LN"
+    },
+    {
+      "file": "src/black/ranges.py",
+      "function": "_convert_unchanged_line_by_line",
+      "param": "node",
+      "gt_type": "black.nodes.Node",
+      "pred_type": "black.nodes.LN"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "original_is_simple_lookup_func",
+      "param": "step",
+      "gt_type": "Literal[-1, 1]",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "handle_is_simple_look_up_prev",
+      "param": "disallowed",
+      "gt_type": "set[int]",
+      "pred_type": "Collection[int]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "handle_is_simple_lookup_forward",
+      "param": "disallowed",
+      "gt_type": "set[int]",
+      "pred_type": "Collection[int]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "is_expression_chained",
+      "param": "chained_leaves",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "list[LN]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "CustomSplitMapMixin._get_key",
+      "param": "return",
+      "gt_type": "CustomSplitMapMixin._Key",
+      "pred_type": "tuple[int, str]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._iter_nameescape_slices",
+      "param": "return",
+      "gt_type": "Iterator[tuple[Index, Index]]",
+      "pred_type": "Iterator[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._iter_fexpr_slices",
+      "param": "return",
+      "gt_type": "Iterator[tuple[Index, Index]]",
+      "pred_type": "Iterator[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._get_illegal_split_indices",
+      "param": "return",
+      "gt_type": "set[Index]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringSplitter._get_string_operator_leaves",
+      "param": "leaves",
+      "gt_type": "Iterable[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._return_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._else_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._assert_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._assign_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParenWrapper._dict_or_lambda_match",
+      "param": "LL",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "StringParser.parse",
+      "param": "leaves",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "Sequence[blib2to3.pytree.Leaf]"
+    },
+    {
+      "file": "src/black/trans.py",
+      "function": "insert_str_child_factory",
+      "param": "return",
+      "gt_type": "Callable[[LN], None]",
+      "pred_type": "Callable[[blib2to3.pytree.Leaf], None]"
+    },
+    {
+      "file": "src/black/lines.py",
+      "function": "Line.enumerate_with_length",
+      "param": "return",
+      "gt_type": "Iterator[tuple[Index, blib2to3.pytree.Leaf, int]]",
+      "pred_type": "Iterator[tuple[int, blib2to3.pytree.Leaf, int]]"
+    },
+    {
+      "file": "src/black/lines.py",
+      "function": "enumerate_reversed",
+      "param": "return",
+      "gt_type": "Iterator[tuple[Index, T]]",
+      "pred_type": "Iterator[tuple[int, T]]"
+    },
+    {
+      "file": "src/black/lines.py",
+      "function": "_can_omit_opening_paren",
+      "param": "first",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/parsing.py",
+      "function": "lib2to3_parse",
+      "param": "target_versions",
+      "gt_type": "Collection[black.mode.TargetVersion]",
+      "pred_type": "tuple[black.mode.TargetVersion, ...]"
+    },
+    {
+      "file": "src/black/parsing.py",
+      "function": "lib2to3_unparse",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Node",
+      "pred_type": "Union[blib2to3.pytree.Leaf, blib2to3.pytree.Node]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "spellcheck_pyproject_toml_keys",
+      "param": "config_file_path",
+      "gt_type": "str",
+      "pred_type": "pathlib.Path"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "target_version_option_callback",
+      "param": "p",
+      "gt_type": "Union[click.Option, click.Parameter]",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "enable_unstable_feature_callback",
+      "param": "p",
+      "gt_type": "Union[click.Option, click.Parameter]",
+      "pred_type": "click.Parameter"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "target_version",
+      "gt_type": "list[black.mode.TargetVersion]",
+      "pred_type": "Union[list[black.mode.TargetVersion], None]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "line_ranges",
+      "gt_type": "Sequence[str]",
+      "pred_type": "tuple[str, ...]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "python_cell_magics",
+      "gt_type": "Sequence[str]",
+      "pred_type": "tuple[str, ...]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "enable_unstable_feature",
+      "gt_type": "list[black.mode.Preview]",
+      "pred_type": "tuple[black.mode.Preview, ...]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "include",
+      "gt_type": "Pattern[str]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "extend_exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "main",
+      "param": "force_exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "get_sources",
+      "param": "include",
+      "gt_type": "Pattern[str]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "get_sources",
+      "param": "exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "get_sources",
+      "param": "extend_exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "get_sources",
+      "param": "force_exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "path_empty",
+      "param": "src",
+      "gt_type": "Sized",
+      "pred_type": "set[pathlib.Path]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "reformat_code",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "reformat_one",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_file_in_place",
+      "param": "lock",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_file_in_place",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_stdin_to_stdout",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "check_stability_and_equivalence",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_file_contents",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_file_contents",
+      "param": "return",
+      "gt_type": "FileContent",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_ipynb_string",
+      "param": "return",
+      "gt_type": "FileContent",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "format_str",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "_format_str_once",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "Sequence[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "decode_bytes",
+      "param": "return",
+      "gt_type": "tuple[FileContent, Encoding, NewLine]",
+      "pred_type": "tuple[str, str, str]"
+    },
+    {
+      "file": "src/black/__init__.py",
+      "function": "assert_stable",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "list[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "prev_siblings_are",
+      "param": "tokens",
+      "gt_type": "list[Union[NodeType, None]]",
+      "pred_type": "list[Union[None, int]]"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "parent_type",
+      "param": "return",
+      "gt_type": "Union[NodeType, None]",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "child_towards",
+      "param": "ancestor",
+      "gt_type": "blib2to3.pytree.Node",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "container_of",
+      "param": "leaf",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_one_sequence_between",
+      "param": "opening",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_one_sequence_between",
+      "param": "closing",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_one_sequence_between",
+      "param": "leaves",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "list[LN]"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_vararg",
+      "param": "within",
+      "gt_type": "set[NodeType]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_fstring",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Node",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_function_or_class",
+      "param": "node",
+      "gt_type": "blib2to3.pytree.Node",
+      "pred_type": "blib2to3.pytree.NL"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_empty_par",
+      "param": "leaf",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_empty_lpar",
+      "param": "leaf",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "blib2to3.pytree.NL"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_async_stmt_or_funcdef",
+      "param": "leaf",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_name_token",
+      "param": "return",
+      "gt_type": "TypeGuard[blib2to3.pytree.Leaf]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_lpar_token",
+      "param": "return",
+      "gt_type": "TypeGuard[blib2to3.pytree.Leaf]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_rpar_token",
+      "param": "return",
+      "gt_type": "TypeGuard[blib2to3.pytree.Leaf]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "is_number_token",
+      "param": "return",
+      "gt_type": "TypeGuard[blib2to3.pytree.Leaf]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "get_annotation_type",
+      "param": "return",
+      "gt_type": "Literal['param', 'return', None]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/black/nodes.py",
+      "function": "furthest_ancestor_with_last_leaf",
+      "param": "leaf",
+      "gt_type": "blib2to3.pytree.Leaf",
+      "pred_type": "LN"
+    },
+    {
+      "file": "src/black/handle_ipynb_magics.py",
+      "function": "unmask_cell",
+      "param": "replacements",
+      "gt_type": "list[Replacement]",
+      "pred_type": "collections.abc.Iterable[Replacement]"
+    },
+    {
+      "file": "src/black/handle_ipynb_magics.py",
+      "function": "_is_ipython_magic",
+      "param": "node",
+      "gt_type": "ast.expr",
+      "pred_type": "ast.AST"
+    },
+    {
+      "file": "src/black/handle_ipynb_magics.py",
+      "function": "_is_ipython_magic",
+      "param": "return",
+      "gt_type": "TypeGuard[ast.Attribute]",
+      "pred_type": "bool"
+    },
+    {
+      "file": "src/black/handle_ipynb_magics.py",
+      "function": "_get_str_args",
+      "param": "args",
+      "gt_type": "list[ast.expr]",
+      "pred_type": "list[ast.AST]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "find_project_root",
+      "param": "srcs",
+      "gt_type": "Sequence[str]",
+      "pred_type": "Union[tuple[str, ...], Sequence[str]]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "find_pyproject_toml",
+      "param": "path_search_start",
+      "gt_type": "tuple[str, ...]",
+      "pred_type": "Sequence[str]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "parse_pyproject_toml",
+      "param": "path_config",
+      "gt_type": "str",
+      "pred_type": "pathlib.Path"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "path_is_excluded",
+      "param": "pattern",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "gen_python_files",
+      "param": "include",
+      "gt_type": "Pattern[str]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "gen_python_files",
+      "param": "exclude",
+      "gt_type": "Pattern[str]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "gen_python_files",
+      "param": "extend_exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "gen_python_files",
+      "param": "force_exclude",
+      "gt_type": "Union[None, Pattern[str]]",
+      "pred_type": "Union[None, Pattern]"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "wrap_stream_for_windows",
+      "param": "f",
+      "gt_type": "io.TextIOWrapper",
+      "pred_type": "io.TextIOBase"
+    },
+    {
+      "file": "src/black/files.py",
+      "function": "wrap_stream_for_windows",
+      "param": "return",
+      "gt_type": "Union[colorama.AnsiToWin32, io.TextIOWrapper]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "generate_comments",
+      "param": "leaf",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Leaf"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "normalize_trailing_prefix",
+      "param": "leaf",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Leaf"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "normalize_fmt_off",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "list[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "convert_one_fmt_off_pair",
+      "param": "lines",
+      "gt_type": "Collection[tuple[int, int]]",
+      "pred_type": "list[tuple[int, int]]"
+    },
+    {
+      "file": "src/black/comments.py",
+      "function": "contains_pragma_comment",
+      "param": "comment_list",
+      "gt_type": "list[blib2to3.pytree.Leaf]",
+      "pred_type": "list[Union[ProtoComment, blib2to3.pytree.Leaf]]"
+    },
+    {
+      "file": "src/black/brackets.py",
+      "function": "BracketTracker.max_delimiter_priority",
+      "param": "exclude",
+      "gt_type": "Iterable[LeafID]",
+      "pred_type": "Union[set[int], tuple[int, ...]]"
+    },
+    {
+      "file": "src/black/brackets.py",
+      "function": "BracketTracker.delimiter_count_with_priority",
+      "param": "priority",
+      "gt_type": "Priority",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/black/brackets.py",
+      "function": "is_split_before_delimiter",
+      "param": "return",
+      "gt_type": "Priority",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/black/brackets.py",
+      "function": "max_delimiter_priority_in_atom",
+      "param": "node",
+      "gt_type": "LN",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/black/brackets.py",
+      "function": "max_delimiter_priority_in_atom",
+      "param": "return",
+      "gt_type": "Priority",
+      "pred_type": "int"
+    },
+    {
+      "file": "src/black/brackets.py",
+      "function": "get_leaves_inside_matching_brackets",
+      "param": "return",
+      "gt_type": "set[LeafID]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Base.__eq__",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "Union[NotImplemented, bool]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Base.__deepcopy__",
+      "param": "memo",
+      "gt_type": "Any",
+      "pred_type": "dict[int, Any]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Node.__init__",
+      "param": "children",
+      "gt_type": "list[NL]",
+      "pred_type": "Iterable[NL]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Node.__init__",
+      "param": "context",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Union[Context, None]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Node._eq",
+      "param": "other",
+      "gt_type": "Base",
+      "pred_type": "Node"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Node.prefix",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "Leaf.prefix",
+      "param": "return",
+      "gt_type": "None",
+      "pred_type": null
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "BasePattern.match",
+      "param": "results",
+      "gt_type": "Union[None, _Results]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "BasePattern.match_seq",
+      "param": "results",
+      "gt_type": "Union[None, _Results]",
+      "pred_type": "Union[dict[str, Any], None]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "NodePattern.__init__",
+      "param": "content",
+      "gt_type": "Union[None, Iterable[str]]",
+      "pred_type": "Union[None, Iterable[BasePattern]]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "WildcardPattern.__init__",
+      "param": "content",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[None, Iterable[Iterable[BasePattern]]]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "WildcardPattern.optimize",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "BasePattern"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "WildcardPattern._iterative_matches",
+      "param": "return",
+      "gt_type": "Iterator[tuple[int, _Results]]",
+      "pred_type": "Iterator[tuple[int, dict[str, Any]]]"
+    },
+    {
+      "file": "src/blib2to3/pytree.py",
+      "function": "WildcardPattern._recursive_matches",
+      "param": "return",
+      "gt_type": "Iterator[tuple[int, _Results]]",
+      "pred_type": "Iterator[tuple[int, dict[str, Any]]]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/pgen.py",
+      "function": "ParserGenerator.expect",
+      "param": "value",
+      "gt_type": "Union[Any, None]",
+      "pred_type": "Union[None, str]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/pgen.py",
+      "function": "generate_grammar",
+      "param": "filename",
+      "gt_type": "Path",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "lam_sub",
+      "param": "return",
+      "gt_type": "blib2to3.pytree.NL",
+      "pred_type": "blib2to3.pytree.Node"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "stack_copy",
+      "param": "stack",
+      "gt_type": "list[tuple[DFAS, int, blib2to3.pytree.RawNode]]",
+      "pred_type": "list[tuple]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "stack_copy",
+      "param": "return",
+      "gt_type": "list[tuple[DFAS, int, blib2to3.pytree.RawNode]]",
+      "pred_type": "list[tuple[Any, Any, tuple[int, None, None, None]]]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Recorder.__init__",
+      "param": "ilabels",
+      "gt_type": "list[int]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Recorder.__init__",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Recorder.add_token",
+      "param": "tok_val",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Recorder.determine_route",
+      "param": "value",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "ParseError.__init__",
+      "param": "type",
+      "gt_type": "Union[None, int]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "ParseError.__init__",
+      "param": "value",
+      "gt_type": "Union[None, str]",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "ParseError.__init__",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.addtoken",
+      "param": "value",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.addtoken",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser._addtoken",
+      "param": "value",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser._addtoken",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.classify",
+      "param": "value",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.classify",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.classify",
+      "param": "return",
+      "gt_type": "list[int]",
+      "pred_type": "set[int]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.shift",
+      "param": "value",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.shift",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.push",
+      "param": "newdfa",
+      "gt_type": "DFAS",
+      "pred_type": "DFA"
+    },
+    {
+      "file": "src/blib2to3/pgen2/parse.py",
+      "function": "Parser.push",
+      "param": "context",
+      "gt_type": "blib2to3.pytree.Context",
+      "pred_type": "Any"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "TokenProxy.__init__",
+      "param": "generator",
+      "gt_type": "Any",
+      "pred_type": "Iterator[blib2to3.pgen2.tokenize.GoodTokenInfo]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "TokenProxy.__next__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "blib2to3.pgen2.tokenize.GoodTokenInfo"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "Driver.parse_tokens",
+      "param": "tokens",
+      "gt_type": "Iterable[blib2to3.pgen2.tokenize.GoodTokenInfo]",
+      "pred_type": "Iterator[blib2to3.pgen2.tokenize.GoodTokenInfo]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "_generate_pickle_name",
+      "param": "gt",
+      "gt_type": "Path",
+      "pred_type": "str"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "_newer",
+      "param": "a",
+      "gt_type": "str",
+      "pred_type": "Path"
+    },
+    {
+      "file": "src/blib2to3/pgen2/driver.py",
+      "function": "_newer",
+      "param": "b",
+      "gt_type": "str",
+      "pred_type": "Path"
+    },
+    {
+      "file": "src/blib2to3/pgen2/literals.py",
+      "function": "escape",
+      "param": "m",
+      "gt_type": "Match[str]",
+      "pred_type": "Match"
+    },
+    {
+      "file": "src/blib2to3/pgen2/tokenize.py",
+      "function": "tokenize_loop",
+      "param": "tokeneater",
+      "gt_type": "TokenEater",
+      "pred_type": "Callable[..., None]"
+    },
+    {
+      "file": "src/blib2to3/pgen2/tokenize.py",
+      "function": "generate_tokens",
+      "param": "return",
+      "gt_type": "Iterator[GoodTokenInfo]",
+      "pred_type": "Iterator[TokenInfo]"
+    }
+  ],
+  "covered_slots": 1337
+}

@@ -1,0 +1,19 @@
+{
+  "eligible_files_total": 34,
+  "parse_failures": {},
+  "project": "pre-commit-hooks",
+  "python_files_total": 36,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "pre_commit_hooks/check_ast.py",
+    "pre_commit_hooks/check_case_conflict.py",
+    "pre_commit_hooks/check_shebang_scripts_are_executable.py",
+    "pre_commit_hooks/trailing_whitespace_fixer.py"
+  ],
+  "selected_files_total": 4,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 4
+}

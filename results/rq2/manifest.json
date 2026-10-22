@@ -1,0 +1,31 @@
+{
+  "scope": "rq2",
+  "files_sha256": {
+    "errors/gpt55_aider.json": "197b27a593dd8ca0c99898612c48ad46a3029da8dd0fec2d19a608cb520615d8",
+    "errors/gpt55_salt.json": "402a527624fbf26b2391b3c0fd252b7a387d8565d2d39b1c4591305fb1713490",
+    "evaluation/gpt55_aider.csv": "9343d8f5f2b1eef04566ac9e9a5bd8770f977eddf38c201bb8f851157fb0f4cc",
+    "evaluation/gpt55_salt.csv": "f749af184b97c8aca9d81dc1e3a97dc324212558576746543f572ea980af5928",
+    "excluded_slots.csv": "d8d3269f6060b159af4e7bf22374530e61e7ca1ab9bc4976bec6c8684395fac9",
+    "predictions/gpt55_aider.manifest.json": "1317fc3ca04d99a76b9daf9b9386b6a7f6eb22ac5731d99ab2354c59cd26eda0",
+    "predictions/gpt55_aider.tar.gz": "f4500dab52e6d82ee2a3a547e0de5d2077703b55075215acfa0636303bbbdc9a",
+    "predictions/gpt55_salt.manifest.json": "c589e135e881d346b4e4d0da447572070df88c56489a601aebdb9851f34d152f",
+    "predictions/gpt55_salt.tar.gz": "127964af1892e0b4c98c9394aef153342f391e03ce1b975951feddc0545622d1",
+    "progress/gpt55_aider.json": "e7593c94a02df7ff246dc42a85770d4f74c6ce90921f949b6c77cd1b3be439cc",
+    "progress/gpt55_salt.json": "8783caa6bd5c8fec303c4b37a1c441d6428537a18c6aa74a8fb579520eaf6f5c",
+    "reference.json": "76449bc225641fd312865c6b450fa44f81254305aaa5aecbbcb1df9bb1c75509",
+    "sample_manifests/black.json": "fe9adc9bb8fc2e1af767c1226f41d35debc5d0167638c2f0b8bfb5be9d7b6e0d",
+    "sample_manifests/fastapi.json": "1a47a1c547c54fbc488cf948ad60a2f48d0547f0bc7ecebf83ee3c4c7a9fdb58",
+    "sample_manifests/flake8.json": "d106476260f015a96ffb0eb1039a40ab93aae4387aa5a7dae8a985f417b6763d",
+    "sample_manifests/flask.json": "79a4f35a6235fac5e5837d0a94d0100a501a7ae65662260f5b426d6c11c426f6",
+    "sample_manifests/poetry.json": "ca05127533c092e74eb2dc0be3f7dc104c58c55cff5575111e8cb85998d5e60d",
+    "sample_manifests/pre-commit-hooks.json": "21e9594a80961a6e1fd73b4e17fcdb2597aa0c6a2727638b781ad2253ba3d88d",
+    "sample_manifests/pre-commit.json": "97563d6a744cbed3ab9bd6cdc78a06ae56080b61688278d9c4ab9af2c982c2f1",
+    "sample_manifests/private-gpt.json": "c018c7778e6d0ab66a52c5849a82b47efa9a3b755a2699360c1bf6a14eb80a1d",
+    "sample_manifests/rich.json": "294269cbc6dcffeb2425fe126aa8592a68b71045b70e0d0790a9feac081f30c0",
+    "sample_manifests/typer.json": "08ee7f0bd13be9e8602d3c6a9c6dac1335cce8498c3b9cf1f15b7ebd8c9ee734",
+    "sample_manifests/urllib3.json": "bfa6497f75944d029e2a41e75e29b0dd18c4f3081d5a0e99ea9f282b63666f14",
+    "sample_manifests/vnpy.json": "d13dfbd04df0ccfda627740307b3560208a5bb5c6e7159a6acb7406159ce2a4a",
+    "summary.csv": "700259cd5351882496b88bd5f5b27fc4bf785e623f9025a195b380ee564ed28c",
+    "table_v.csv": "7f03cf9837545d3ebc0996e5fd26a17583e73a08b7c5427a478ce0aab32888ea"
+  }
+}

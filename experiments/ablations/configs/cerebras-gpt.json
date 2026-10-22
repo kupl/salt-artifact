@@ -1,0 +1,14 @@
+{
+  "model": "cerebras/gpt-oss-120b",
+  "api_base": "",
+  "temperature": 0.0,
+  "max_output_tokens": null,
+  "map_tokens": 16384,
+  "context_mode": "filtered",
+  "llm_top_k": null,
+  "backward_workers": 8,
+  "projects": [
+    "black", "fastapi", "flake8", "flask", "poetry", "pre-commit",
+    "pre-commit-hooks", "private-gpt", "rich", "typer", "urllib3", "vnpy"
+  ]
+}

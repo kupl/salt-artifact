@@ -1,0 +1,32 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+*.log
+.DS_Store
+processed_typybench_*/
+logs/
+*.csv
+*.json
+.aider.*
+!results/
+!results/**
+!experiments/ablations/configs/*.json
+!reproduce/*.json
+!vendor/aider/resources/model-metadata.json
+
+# Local execution output and credentials; compact published evidence is in results/.
+/ablation_runs/
+/reproduction_runs/
+/data/
+.env
+.env.*
+!.env.example
+
+# Local preservation of excluded experiments; never part of the public artifact.
+/backup/

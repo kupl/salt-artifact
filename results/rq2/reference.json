@@ -1,0 +1,38 @@
+{
+  "runs": [
+    {
+      "run": "gpt55_aider",
+      "paper_table": "V",
+      "model": "GPT-5.5",
+      "system": "Aider",
+      "mode": "sample10",
+      "candidate_slots": 1627,
+      "paper_scored_slots": 1606,
+      "paper_exact_correct": 1489,
+      "paper_accuracy_or_precision_pct": 92.71,
+      "correct_pct_of_candidate_slots": 91.52,
+      "llm_calls": 640,
+      "input_tokens": 13916786,
+      "output_tokens": 127982,
+      "paper_reported_price_usd": 73.42,
+      "source_snapshot_aligned": true
+    },
+    {
+      "run": "gpt55_salt",
+      "paper_table": "V",
+      "model": "GPT-5.5",
+      "system": "SALT",
+      "mode": "sample10",
+      "candidate_slots": 1627,
+      "paper_scored_slots": 1606,
+      "paper_exact_correct": 1495,
+      "paper_accuracy_or_precision_pct": 93.09,
+      "correct_pct_of_candidate_slots": 91.89,
+      "llm_calls": 448,
+      "input_tokens": 3170074,
+      "output_tokens": 87833,
+      "paper_reported_price_usd": 18.49,
+      "source_snapshot_aligned": true
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Frozen evidence is verified by SHA-256; preserve its original line endings.
+results/** -text whitespace=-blank-at-eol
+
+# Local archive is excluded even if explicitly added later.
+backup/** export-ignore

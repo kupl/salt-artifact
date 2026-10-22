@@ -1,0 +1,21 @@
+{
+  "eligible_files_total": 55,
+  "parse_failures": {},
+  "project": "pre-commit",
+  "python_files_total": 66,
+  "ratio": 0.1,
+  "repo_suffix": "sample10_seed42",
+  "seed": 42,
+  "selected_files": [
+    "pre_commit/commands/autoupdate.py",
+    "pre_commit/commands/try_repo.py",
+    "pre_commit/git.py",
+    "pre_commit/languages/docker_image.py",
+    "pre_commit/languages/node.py",
+    "pre_commit/store.py"
+  ],
+  "selected_files_total": 6,
+  "source": "original_repo",
+  "strip_failures": {},
+  "stripped_files_total": 6
+}

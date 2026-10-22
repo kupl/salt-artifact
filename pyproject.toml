@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "statictyper"
+version = "0.1.0"
+description = "Static type inference pipeline for Python projects using backward inference and LLMs"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "libcst>=1.1.0",
+    "jedi>=0.19.0",
+]
+
+[project.optional-dependencies]
+reproduce = [
+    "libcst==1.8.6",
+    "jedi==0.20.0",
+    "pyrefly==1.0.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools]
+py-modules = ["type_inference_pipeline", "usage_analysis", "run_type_inference", "ablation_support"]
+
+[tool.setuptools.packages.find]
+include = ["experiments", "experiments.ablations"]
+
+[tool.setuptools.package-data]
+"experiments.ablations" = ["configs/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

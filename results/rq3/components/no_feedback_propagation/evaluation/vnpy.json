@@ -1,0 +1,746 @@
+{
+  "project": "vnpy",
+  "n_funcs": 410,
+  "total": 851,
+  "total_possible": 851,
+  "exact_correct": 747,
+  "base_correct": 772,
+  "exact_acc": 0.8777908343125734,
+  "base_acc": 0.9071680376028202,
+  "exact_precision": 0.8778,
+  "base_precision": 0.9072,
+  "exact_recall": 0.8778,
+  "base_recall": 0.9072,
+  "coverage": 1.0,
+  "wrong": [
+    {
+      "file": "vnpy/rpc/client.py",
+      "function": "RemoteException.__init__",
+      "param": "value",
+      "gt_type": "Any",
+      "pred_type": "str"
+    },
+    {
+      "file": "vnpy/rpc/client.py",
+      "function": "RpcClient.__getattr__",
+      "param": "return",
+      "gt_type": "Any",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "vnpy/rpc/client.py",
+      "function": "RpcClient.callback",
+      "param": "topic",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "vnpy/rpc/server.py",
+      "function": "RpcServer.publish",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "float"
+    },
+    {
+      "file": "vnpy/rpc/server.py",
+      "function": "RpcServer.register",
+      "param": "func",
+      "gt_type": "Callable",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "vnpy/chart/item.py",
+      "function": "ChartItem.get_y_range",
+      "param": "min_ix",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/item.py",
+      "function": "ChartItem.get_y_range",
+      "param": "max_ix",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/item.py",
+      "function": "CandleItem.get_y_range",
+      "param": "min_ix",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/item.py",
+      "function": "CandleItem.get_y_range",
+      "param": "max_ix",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/item.py",
+      "function": "VolumeItem.get_y_range",
+      "param": "min_ix",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/item.py",
+      "function": "VolumeItem.get_y_range",
+      "param": "max_ix",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_index",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_datetime",
+      "param": "ix",
+      "gt_type": "float",
+      "pred_type": "Union[float, str]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_datetime",
+      "param": "return",
+      "gt_type": "datetime.datetime",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_bar",
+      "param": "ix",
+      "gt_type": "float",
+      "pred_type": "Union[float, str]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_bar",
+      "param": "return",
+      "gt_type": "vnpy.trader.object.BarData",
+      "pred_type": "Union[None, vnpy.trader.object.BarData]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_price_range",
+      "param": "min_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_price_range",
+      "param": "max_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_volume_range",
+      "param": "min_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/manager.py",
+      "function": "BarManager.get_volume_range",
+      "param": "max_ix",
+      "gt_type": "float",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/axis.py",
+      "function": "DatetimeAxis.tickStrings",
+      "param": "values",
+      "gt_type": "list[int]",
+      "pred_type": "list[float]"
+    },
+    {
+      "file": "vnpy/chart/axis.py",
+      "function": "DatetimeAxis.tickStrings",
+      "param": "spacing",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "vnpy/chart/axis.py",
+      "function": "DatetimeAxis.tickStrings",
+      "param": "return",
+      "gt_type": "list",
+      "pred_type": "list[str]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartWidget.__init__",
+      "param": "parent",
+      "gt_type": "vnpy.trader.ui.QtWidgets.QWidget",
+      "pred_type": "Union[None, vnpy.trader.ui.QtWidgets.QWidget]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartWidget.add_plot",
+      "param": "maximum_height",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartWidget.get_plot",
+      "param": "return",
+      "gt_type": "pyqtgraph.PlotItem",
+      "pred_type": "Union[None, pyqtgraph.PlotItem]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartWidget.get_all_plots",
+      "param": "return",
+      "gt_type": "list[pyqtgraph.PlotItem]",
+      "pred_type": "collections.abc.ValuesView[pyqtgraph.PlotItem]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartCursor.__init__",
+      "param": "plots",
+      "gt_type": "dict[str, pyqtgraph.GraphicsObject]",
+      "pred_type": "dict[str, pyqtgraph.PlotItem]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartCursor.__init__",
+      "param": "item_plot_map",
+      "gt_type": "dict[vnpy.chart.item.ChartItem, pyqtgraph.GraphicsObject]",
+      "pred_type": "dict[vnpy.chart.item.ChartItem, pyqtgraph.PlotItem]"
+    },
+    {
+      "file": "vnpy/chart/widget.py",
+      "function": "ChartCursor._mouse_moved",
+      "param": "evt",
+      "gt_type": "tuple",
+      "pred_type": "vnpy.trader.ui.QtCore.QPointF"
+    },
+    {
+      "file": "vnpy/trader/gateway.py",
+      "function": "BaseGateway.on_event",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "vnpy/trader/gateway.py",
+      "function": "BaseGateway.connect",
+      "param": "setting",
+      "gt_type": "dict",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "vnpy/trader/gateway.py",
+      "function": "BaseGateway.cancel_quote",
+      "param": "req",
+      "gt_type": "vnpy.trader.object.CancelRequest",
+      "pred_type": "vnpy.trader.object.QuoteRequest"
+    },
+    {
+      "file": "vnpy/trader/gateway.py",
+      "function": "BaseGateway.query_history",
+      "param": "return",
+      "gt_type": "list[vnpy.trader.object.BarData]",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/gateway.py",
+      "function": "LocalOrderManager.add_push_data",
+      "param": "data",
+      "gt_type": "dict",
+      "pred_type": "vnpy.trader.object.OrderData"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "get_file_path",
+      "param": "filename",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "get_icon_path",
+      "param": "filepath",
+      "gt_type": "str",
+      "pred_type": "Union[pathlib.Path, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "save_json",
+      "param": "data",
+      "gt_type": "dict",
+      "pred_type": "Union[dict, list, None, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "round_to",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "round_to",
+      "param": "target",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "floor_to",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "floor_to",
+      "param": "target",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "ceil_to",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "ceil_to",
+      "param": "target",
+      "gt_type": "float",
+      "pred_type": "Union[decimal.Decimal, float, str]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "get_digits",
+      "param": "value",
+      "gt_type": "float",
+      "pred_type": "Any"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "BarGenerator.__init__",
+      "param": "on_bar",
+      "gt_type": "Callable",
+      "pred_type": "Callable[[vnpy.trader.object.BarData], None]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "BarGenerator.__init__",
+      "param": "on_window_bar",
+      "gt_type": "Callable",
+      "pred_type": "Union[None, Callable[[vnpy.trader.object.BarData], None]]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "BarGenerator.__init__",
+      "param": "daily_end",
+      "gt_type": "datetime.time",
+      "pred_type": "Union[None, datetime.time]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "virtual",
+      "param": "func",
+      "gt_type": "Callable",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "vnpy/trader/utility.py",
+      "function": "virtual",
+      "param": "return",
+      "gt_type": "Callable",
+      "pred_type": "Callable[..., Any]"
+    },
+    {
+      "file": "vnpy/trader/setting.py",
+      "function": "get_settings",
+      "param": "return",
+      "gt_type": "dict[str, Any]",
+      "pred_type": "dict[str, Union[bool, int, str]]"
+    },
+    {
+      "file": "vnpy/trader/database.py",
+      "function": "BaseDatabase.save_bar_data",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/database.py",
+      "function": "BaseDatabase.save_tick_data",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/database.py",
+      "function": "BaseDatabase.delete_bar_data",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/database.py",
+      "function": "BaseDatabase.delete_tick_data",
+      "param": "return",
+      "gt_type": "int",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "MainEngine.__init__",
+      "param": "event_engine",
+      "gt_type": "vnpy.event.EventEngine",
+      "pred_type": "Union[None, vnpy.event.EventEngine]"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "MainEngine.add_engine",
+      "param": "engine_class",
+      "gt_type": "Any",
+      "pred_type": "type[BaseEngine]"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "MainEngine.get_gateway",
+      "param": "return",
+      "gt_type": "vnpy.trader.gateway.BaseGateway",
+      "pred_type": "Union[None, vnpy.trader.gateway.BaseGateway]"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "MainEngine.get_engine",
+      "param": "return",
+      "gt_type": "BaseEngine",
+      "pred_type": "Union[BaseEngine, None]"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "MainEngine.connect",
+      "param": "setting",
+      "gt_type": "dict",
+      "pred_type": "dict[str, Any]"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "MainEngine.query_history",
+      "param": "return",
+      "gt_type": "Union[None, list[vnpy.trader.object.BarData]]",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "OmsEngine.convert_order_request",
+      "param": "lock",
+      "gt_type": "bool",
+      "pred_type": "Any"
+    },
+    {
+      "file": "vnpy/trader/engine.py",
+      "function": "OmsEngine.get_converter",
+      "param": "return",
+      "gt_type": "vnpy.trader.converter.OffsetConverter",
+      "pred_type": "Union[None, vnpy.trader.converter.OffsetConverter]"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.init",
+      "param": "output",
+      "gt_type": "Callable",
+      "pred_type": "Callable[[str], None]"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.init",
+      "param": "return",
+      "gt_type": "bool",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.query_bar_history",
+      "param": "output",
+      "gt_type": "Callable",
+      "pred_type": "Callable[[str], None]"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.query_bar_history",
+      "param": "return",
+      "gt_type": "Union[None, list[vnpy.trader.object.BarData]]",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.query_tick_history",
+      "param": "output",
+      "gt_type": "Callable",
+      "pred_type": "Callable[[str], None]"
+    },
+    {
+      "file": "vnpy/trader/datafeed.py",
+      "function": "BaseDatafeed.query_tick_history",
+      "param": "return",
+      "gt_type": "Union[None, list[vnpy.trader.object.TickData]]",
+      "pred_type": "None"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "OptimizationSetting.add_parameter",
+      "param": "end",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "OptimizationSetting.add_parameter",
+      "param": "step",
+      "gt_type": "float",
+      "pred_type": "Union[None, float]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "OptimizationSetting.generate_settings",
+      "param": "return",
+      "gt_type": "list[dict]",
+      "pred_type": "list[dict[str, float]]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_bf_optimization",
+      "param": "key_func",
+      "gt_type": "KEY_FUNC",
+      "pred_type": "Callable[[dict], float]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_bf_optimization",
+      "param": "max_workers",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_bf_optimization",
+      "param": "return",
+      "gt_type": "list[tuple]",
+      "pred_type": "list[dict]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_ga_optimization",
+      "param": "key_func",
+      "gt_type": "KEY_FUNC",
+      "pred_type": "Callable[[dict], float]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_ga_optimization",
+      "param": "max_workers",
+      "gt_type": "int",
+      "pred_type": "Union[None, int]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "run_ga_optimization",
+      "param": "return",
+      "gt_type": "list[tuple]",
+      "pred_type": "list[dict]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "ga_evaluate",
+      "param": "cache",
+      "gt_type": "dict",
+      "pred_type": "dict[tuple, dict]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "ga_evaluate",
+      "param": "evaluate_func",
+      "gt_type": "callable",
+      "pred_type": "EVALUATE_FUNC"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "ga_evaluate",
+      "param": "key_func",
+      "gt_type": "callable",
+      "pred_type": "Callable[[dict], float]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "ga_evaluate",
+      "param": "parameters",
+      "gt_type": "list",
+      "pred_type": "list[tuple]"
+    },
+    {
+      "file": "vnpy/trader/optimize.py",
+      "function": "ga_evaluate",
+      "param": "return",
+      "gt_type": "float",
+      "pred_type": "tuple[float]"
+    },
+    {
+      "file": "vnpy/event/engine.py",
+      "function": "Event.__init__",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "Union[Any, None]"
+    },
+    {
+      "file": "vnpy/event/engine.py",
+      "function": "EventEngine.__init__",
+      "param": "interval",
+      "gt_type": "int",
+      "pred_type": "float"
+    },
+    {
+      "file": "vnpy/trader/ui/mainwindow.py",
+      "function": "MainWindow.add_action",
+      "param": "func",
+      "gt_type": "Callable",
+      "pred_type": "Callable[..., None]"
+    },
+    {
+      "file": "vnpy/trader/ui/mainwindow.py",
+      "function": "MainWindow.create_dock",
+      "param": "widget_class",
+      "gt_type": "vnpy.trader.ui.qt.QtWidgets.QWidget",
+      "pred_type": "type[vnpy.trader.ui.qt.QtWidgets.QWidget]"
+    },
+    {
+      "file": "vnpy/trader/ui/mainwindow.py",
+      "function": "MainWindow.create_dock",
+      "param": "area",
+      "gt_type": "int",
+      "pred_type": "vnpy.trader.ui.qt.QtCore.Qt.DockWidgetArea"
+    },
+    {
+      "file": "vnpy/trader/ui/mainwindow.py",
+      "function": "MainWindow.open_widget",
+      "param": "widget_class",
+      "gt_type": "vnpy.trader.ui.qt.QtWidgets.QWidget",
+      "pred_type": "type[vnpy.trader.ui.qt.QtWidgets.QWidget]"
+    },
+    {
+      "file": "vnpy/trader/ui/qt.py",
+      "function": "ExceptionWidget.__init__",
+      "param": "parent",
+      "gt_type": "PySide6.QtWidgets.QWidget",
+      "pred_type": "Union[None, PySide6.QtWidgets.QWidget]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "EnumCell.__init__",
+      "param": "content",
+      "gt_type": "str",
+      "pred_type": "enum.Enum"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "EnumCell.set_content",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "Union[None, enum.Enum]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "DirectionCell.__init__",
+      "param": "content",
+      "gt_type": "str",
+      "pred_type": "vnpy.trader.constant.Direction"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "DirectionCell.set_content",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "vnpy.trader.constant.Direction"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "AskCell.__init__",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "float"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "PnlCell.__init__",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "Union[float, str]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "PnlCell.set_content",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "float"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "PnlCell.set_content",
+      "param": "data",
+      "gt_type": "Any",
+      "pred_type": "vnpy.trader.object.PositionData"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "TimeCell.__init__",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "TimeCell.set_content",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "DateCell.__init__",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "DateCell.set_content",
+      "param": "content",
+      "gt_type": "Any",
+      "pred_type": "Union[None, datetime.datetime]"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "MsgCell.__init__",
+      "param": "content",
+      "gt_type": "str",
+      "pred_type": "Any"
+    },
+    {
+      "file": "vnpy/trader/ui/widget.py",
+      "function": "TradingWidget.create_label",
+      "param": "alignment",
+      "gt_type": "int",
+      "pred_type": "vnpy.trader.ui.qt.QtCore.Qt.AlignmentFlag"
+    }
+  ],
+  "covered_slots": 851
+}
