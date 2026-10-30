@@ -1,3 +1,5 @@
+[![DOI](https://zenodo.org/badge/1429953101.svg)](https://doi.org/10.5281/zenodo.23788803)
+
 # SALT
 
 Implementation for **Prompt Less, Infer More: Static Analysis-Guided LLM Type Annotation for Python**.
