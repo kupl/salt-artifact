@@ -21,7 +21,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "results/rq1"
 DEFAULT_OUTPUT = ROOT / "results/rq1/llm_logs"
-TYPEGEN = Path("/home/wonseokoh/processed_typybench_typegen_argret_cot_cerebras/typegen_results/20260618_052556")
+TYPEGEN: Path | None = None
 TYPEGEN_SUMMARY_SHA = "994bd47519587ef579fe05a2469641cf509d2e123d66491aeec8fddc070e9b42"
 TYPEGEN_EVALUATION = "results/rq1/baselines/typegen/evaluation.csv"
 RQ1_PROVENANCE = "results/rq1/provenance.json"
@@ -324,6 +324,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.build:
+            require(args.typegen_source is not None, "--typegen-source is required for --build")
             build(args.output, args.repo_source, args.typegen_source)
         else:
             verify(args.output)

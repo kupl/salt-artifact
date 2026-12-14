@@ -230,12 +230,7 @@ def main() -> None:
         "--output-root",
         type=Path,
         default=None,
-        help="Directory for kick-the-tires outputs (default: temporary directory, or reproduction_runs/kick_the_tires with --keep-output)",
-    )
-    parser.add_argument(
-        "--keep-output",
-        action="store_true",
-        help="Keep generated files under --output-root (default: reproduction_runs/kick_the_tires)",
+        help="Optional directory to save kick-the-tires outputs (default: temporary directory)",
     )
     parser.add_argument(
         "--skip-artifacts",
@@ -248,15 +243,6 @@ def main() -> None:
 
     if args.output_root is not None:
         output_root = args.output_root.expanduser().resolve()
-        if output_root.exists():
-            shutil.rmtree(output_root)
-        output_root.mkdir(parents=True, exist_ok=True)
-        work_dir = run_static_and_inspect(output_root)
-        run_dry_run_check(output_root)
-        run_evaluation_check(work_dir, output_root)
-        print(f"\nOutputs saved in: {output_root}")
-    elif args.keep_output:
-        output_root = (ROOT / "reproduction_runs/kick_the_tires").resolve()
         if output_root.exists():
             shutil.rmtree(output_root)
         output_root.mkdir(parents=True, exist_ok=True)

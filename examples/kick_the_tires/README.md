@@ -16,8 +16,6 @@ From the repository root, after activating the virtual environment:
 python scripts/kick_the_tires.py
 ```
 
-Add `--skip-artifacts` to skip re-verifying the 235 archived RQ1–RQ3 evidence files (completes in ~5 seconds). Add `--keep-output` to inspect the generated files under `reproduction_runs/kick_the_tires/`.
-
 ## Expected behavior
 
 1. **Environment check**: confirms `vendor/aider` (`TypeAnnotationCoder`, `TypeRepoMap`), `libcst`, `jedi`, and `pyrefly` are installed in the active environment.

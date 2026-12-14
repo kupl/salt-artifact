@@ -16,7 +16,7 @@ Before downloading TypyBench or configuring API keys, verify the installation en
 python scripts/kick_the_tires.py
 ```
 
-This checks the Python/Aider/Pyrefly environment, executes SALT's forward+backward static inference, query prioritization, type-guided context pruning, `--dry-run` loop, and exact-match evaluator on the paper's Figure 1 motivating example (`examples/kick_the_tires/`), and runs `scripts/verify_artifacts.py`. Use `--skip-artifacts` to skip checksum verification (~5 seconds), or `--keep-output` to retain the generated files under `reproduction_runs/kick_the_tires/`.
+This checks the Python/Aider/Pyrefly environment, executes SALT's forward+backward static inference, query prioritization, type-guided context pruning, `--dry-run` loop, and exact-match evaluator on the paper's Figure 1 motivating example (`examples/kick_the_tires/`), and runs `scripts/verify_artifacts.py`.
 
 ## 2. Dataset
 
