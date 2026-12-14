@@ -4490,45 +4490,6 @@ def _get_func_line_range(
     return None
 
 
-def _get_import_lines(tree: _ast_mod.Module, source_lines: list[str]) -> list[str]:
-    """최상위 import/from-import 블록의 소스 라인들 반환."""
-    result: list[str] = []
-    for node in tree.body:
-        if isinstance(node, (_ast_mod.Import, _ast_mod.ImportFrom)):
-            # end_lineno may be None for old Pythons, but Python 3.8+ always has it
-            start = node.lineno - 1
-            end = (node.end_lineno or node.lineno)
-            result.extend(source_lines[start:end])
-        elif isinstance(node, _ast_mod.Expr) and isinstance(node.value, _ast_mod.Constant):
-            # module-level docstring — skip
-            continue
-        else:
-            # stop at first non-import top-level statement
-            break
-    # Also collect any later top-level imports scattered after other code
-    # (common in Python files). Use a separate pass.
-    extra: list[str] = []
-    seen_non_import = False
-    for node in tree.body:
-        if isinstance(node, (_ast_mod.Import, _ast_mod.ImportFrom)):
-            if seen_non_import:
-                start = node.lineno - 1
-                end = (node.end_lineno or node.lineno)
-                extra.extend(source_lines[start:end])
-        elif isinstance(node, _ast_mod.Expr) and isinstance(node.value, _ast_mod.Constant):
-            continue
-        else:
-            seen_non_import = True
-    # Deduplicate while preserving order
-    seen: set[str] = set()
-    combined: list[str] = []
-    for line in result + extra:
-        if line not in seen:
-            seen.add(line)
-            combined.append(line)
-    return combined
-
-
 def _func_sig_from_annotated(pp: "ProjectPath", annotated_sigs: dict) -> str | None:
     """annotated_sigs에서 FunctionSignature를 찾아 'def func(...) -> ...: ...' 형태로 반환.
     returns annotation이 없으면 None."""
