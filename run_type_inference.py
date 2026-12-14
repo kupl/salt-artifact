@@ -1126,15 +1126,6 @@ def strip_stub_none_returns(
     return changed
 
 
-# TODO: pyrefly가 수정되면 아래 목록에서 해당 항목 삭제
-# pyrefly가 내부 `ret = None` 초기화를 return type에 포함시켜 잘못 추론하는 케이스 하드코딩
-_PYREFLY_BUG_STRIP: dict[str, set[str]] = {
-    # urllib3: _ssl_io_loop 내 `ret = None` 초기화로 인해 return에 None이 오염됨
-    # pyrefly fixed → remove entry
-    "urllib3/src/urllib3/util/ssltransport.py": {"_wrap_ssl_read"},
-}
-
-
 def strip_overload_none_pollution(
     proj_root: Path,
     protected_funcs: dict[Path, set[tuple[str, str]]] | None = None,
@@ -1278,52 +1269,6 @@ def strip_overload_none_pollution(
             continue
 
     return changed_files
-
-
-def strip_known_pyrefly_bugs(proj_root: Path) -> int:
-    """pyrefly 버그로 인해 잘못 달린 return annotation을 하드코딩으로 제거."""
-    import libcst as cst
-
-    src_root = guess_src_root(proj_root)
-    changed = 0
-
-    for rel_path, func_names in _PYREFLY_BUG_STRIP.items():
-        py_file = proj_root / rel_path
-        if not py_file.exists():
-            py_file = src_root / rel_path.split("/", 1)[-1] if "/" in rel_path else src_root / rel_path
-        if not py_file.exists():
-            # proj_root 기준으로 재시도
-            candidates = list(proj_root.rglob(rel_path.split("/")[-1]))
-            py_file = next((f for f in candidates if str(f).endswith(rel_path.replace("/", str(py_file.parent.parent)[-1]))), None) or py_file
-        if not py_file.exists():
-            continue
-
-        try:
-            src = py_file.read_text(encoding="utf-8")
-            tree = cst.parse_module(src)
-        except Exception:
-            continue
-
-        class _StripReturns(cst.CSTTransformer):
-            def __init__(self) -> None:
-                self.changed = 0
-
-            def leave_FunctionDef(self, original_node, updated_node):
-                if original_node.name.value in func_names and updated_node.returns is not None:
-                    self.changed += 1
-                    return updated_node.with_changes(returns=None)
-                return updated_node
-
-        transformer = _StripReturns()
-        try:
-            new_tree = tree.visit(transformer)
-            if transformer.changed:
-                py_file.write_text(new_tree.code, encoding="utf-8")
-                changed += transformer.changed
-        except Exception:
-            pass
-
-    return changed
 
 
 def strip_bad_sum_returns(
