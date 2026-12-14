@@ -151,9 +151,9 @@ def process_project(project: str, out_suffix: str = "stripped") -> None:
     for src_file in src_root.rglob("*"):
         if not src_file.is_file():
             continue
-        if any(part in src_file.parts for part in EXCLUDE_DIRS):
-            continue
         rel = src_file.relative_to(src_root)
+        if any(part in rel.parts for part in EXCLUDE_DIRS):
+            continue
         result = process_file(src_file, dst_root / rel)
         if result == "ok":
             n_ok += 1
