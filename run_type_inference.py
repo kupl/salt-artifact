@@ -20,13 +20,10 @@ from libcst._nodes.statement import BaseSmallStatement
 import argparse
 import ast as _ast_mod
 import hashlib
-import json
 import os
 import re
 import subprocess
 import tempfile
-import urllib.error
-import urllib.request
 
 #: pyrefly가 sum(iterable, non_int_start)에서 잘못 추론한 -> int 제거 기능
 STRIP_BAD_SUM_RETURNS: bool = True
@@ -92,32 +89,6 @@ AIDER_PROMPT_TEMPLATE = """\
 6. Do NOT add or change default values (e.g. `= None`). Only add/change type annotations.
 
 Please provide the type hints now.
-"""
-
-DIRECT_LLM_PROMPT_TEMPLATE = """\
-You are adding Python type annotations for exactly one target function.
-
-Target function: {func_name}
-
-Static analysis hints:
-{static_hints}
-
-Source context:
-```python
-{context}
-```
-
-Return only a JSON object with this shape:
-{{
-  "params": {{"param_name": "type_expression"}},
-  "return": "type_expression"
-}}
-
-Rules:
-- Modify only the target function signature.
-- Do not include self or cls in params.
-- Use valid Python annotation expressions.
-- Use null for "return" only if you genuinely cannot infer it.
 """
 
 NO_HINTS_MSG = "(No static hints available — infer from function body and usage.)"
@@ -4913,272 +4884,6 @@ def build_filtered_context(
     return pruned_code
 
 
-def _direct_api_model_name(model: str) -> str:
-    if model.startswith("openai/"):
-        return model[len("openai/"):]
-    if model.startswith("cerebras/"):
-        return model[len("cerebras/"):]
-    return model
-
-
-def _direct_api_base(model: str) -> str:
-    if API_BASE:
-        return API_BASE.rstrip("/")
-    env_base = os.environ.get("OPENAI_API_BASE") or os.environ.get("OPENAI_BASE_URL")
-    if env_base:
-        return env_base.rstrip("/")
-    if model.startswith("cerebras/"):
-        return "https://api.cerebras.ai/v1"
-    return ""
-
-
-def _direct_api_key(model: str) -> str:
-    if API_KEY:
-        return API_KEY
-    resolved = resolve_llm_config(model, api_base=API_BASE, require_api_key=False)
-    return resolved.api_key
-
-
-def _extract_json_object(text: str) -> dict | None:
-    decoder = json.JSONDecoder()
-    for idx, ch in enumerate(text):
-        if ch != "{":
-            continue
-        try:
-            obj, _ = decoder.raw_decode(text[idx:])
-        except json.JSONDecodeError:
-            continue
-        if isinstance(obj, dict):
-            return obj
-    return None
-
-
-def _clean_direct_annotation_value(type_str: str) -> str:
-    cleaned = str(type_str).strip()
-    if cleaned.startswith("```"):
-        lines = cleaned.splitlines()
-        if lines and lines[0].lstrip().startswith("```"):
-            lines = lines[1:]
-        if lines and lines[-1].strip() == "```":
-            lines = lines[:-1]
-        cleaned = "\n".join(lines).strip()
-    cleaned = cleaned.strip().strip("`").strip()
-    lines = [line.strip() for line in cleaned.splitlines() if line.strip()]
-    expr_lines = [
-        line for line in lines
-        if not line.startswith("from ") and not line.startswith("import ")
-    ]
-    if lines and not expr_lines:
-        return ""
-    if expr_lines:
-        cleaned = " ".join(expr_lines).strip()
-    return cleaned
-
-
-def _valid_annotation_expr(type_str: str) -> str | None:
-    cleaned = _clean_direct_annotation_value(type_str)
-    if not cleaned or cleaned.lower() in {"unknown", "null", "none?"}:
-        return None
-    if cleaned.startswith("from ") or cleaned.startswith("import "):
-        return None
-    try:
-        cst.parse_expression(cleaned)
-        _ast_mod.parse(cleaned, mode="eval")
-    except Exception:
-        return None
-    return cleaned
-
-
-def _parse_direct_signature_response(text: str) -> tuple[dict[str, str], str | None] | None:
-    obj = _extract_json_object(text)
-    if obj is None:
-        return None
-    raw_params = obj.get("params") or {}
-    params: dict[str, str] = {}
-    if isinstance(raw_params, dict):
-        for name, type_str in raw_params.items():
-            if not isinstance(name, str) or name in {"self", "cls"} or type_str is None:
-                continue
-            valid = _valid_annotation_expr(str(type_str))
-            if valid:
-                params[name] = valid
-    ret = None
-    if obj.get("return") is not None:
-        ret = _valid_annotation_expr(str(obj.get("return")))
-    if not params and ret is None:
-        return None
-    return params, ret
-
-
-def _apply_direct_signature_to_file(file_path: Path, func_name: str, params: dict[str, str], return_type: str | None) -> bool:
-    params = {
-        name: valid
-        for name, type_str in params.items()
-        if (valid := _valid_annotation_expr(type_str))
-    }
-    return_type = _valid_annotation_expr(return_type) if return_type is not None else None
-    if not params and return_type is None:
-        return False
-    try:
-        src = file_path.read_text(encoding="utf-8")
-        module = cst.parse_module(src)
-        changed = False
-        if params:
-            annotator = _ParamAnnotator(func_name, params, allow_overwrite=set(params))
-            module = module.visit(annotator)
-            changed = changed or bool(annotator.written_params)
-        if return_type is not None:
-            ret_annotator = _ReturnAnnotatorOverwrite(func_name, return_type)
-            module = module.visit(ret_annotator)
-            changed = changed or ret_annotator.written
-        if not changed:
-            return False
-        new_src = module.code
-        _ast_mod.parse(new_src)
-        file_path.write_text(new_src, encoding="utf-8")
-        _strip_speculative_none(file_path, func_name)
-        _ensure_none_for_none_defaults(file_path, func_name)
-        return True
-    except Exception as exc:
-        print(f"    [direct-llm] failed to apply signature: {exc}")
-        return False
-
-
-def run_direct_llm(
-    proj_root: Path,
-    rel_file: str,
-    func_name: str,
-    static_hints: str,
-    model: str = AIDER_MODEL,
-    log_file=None,
-    timeout: int = 300,
-    context_content: str | None = None,
-    temperature: float | None = 0.0,
-) -> AiderResult:
-    timings: dict[str, float] = {}
-    setup_t0 = time.perf_counter()
-    orig_file = proj_root / rel_file
-    if context_content is None:
-        try:
-            context_content = orig_file.read_text(encoding="utf-8")
-        except Exception:
-            context_content = ""
-    prompt = DIRECT_LLM_PROMPT_TEMPLATE.format(
-        func_name=func_name,
-        static_hints=static_hints,
-        context=context_content,
-    )
-    base = _direct_api_base(model)
-    if not base:
-        print("    [direct-llm] missing API base")
-        return AiderResult(False, timings={"setup": time.perf_counter() - setup_t0})
-    payload = {
-        "model": _direct_api_model_name(model),
-        "messages": [
-            {"role": "system", "content": "Return only valid JSON for Python type annotations."},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.0 if temperature is None else temperature,
-        "max_tokens": 4096,
-    }
-    timings["setup"] = time.perf_counter() - setup_t0
-    if model.startswith("cerebras/"):
-        try:
-            from cerebras.cloud.sdk import Cerebras
-        except Exception:
-            print("    [direct-llm] cerebras-cloud-sdk is not installed")
-            return AiderResult(False, timings=dict(timings))
-        api_key = _direct_api_key(model)
-        if not api_key:
-            print("    [direct-llm] CEREBRAS_API_KEY (or SALT_API_KEY) is not set")
-            return AiderResult(False, timings=dict(timings))
-        try:
-            api_t0 = time.perf_counter()
-            client = Cerebras(api_key=api_key)
-            response = client.chat.completions.create(
-                messages=payload["messages"],
-                model=payload["model"],
-                temperature=payload["temperature"],
-                max_tokens=payload["max_tokens"],
-            )
-            timings["api"] = time.perf_counter() - api_t0
-            choice0 = response.choices[0]
-            message = choice0.message
-            content = getattr(message, "content", "") or ""
-            usage = getattr(response, "usage", None)
-            sent = int(getattr(usage, "prompt_tokens", 0) or getattr(usage, "input_tokens", 0) or 0) if usage is not None else 0
-            received = int(getattr(usage, "completion_tokens", 0) or getattr(usage, "output_tokens", 0) or 0) if usage is not None else 0
-            if usage is not None:
-                details = (
-                    getattr(usage, "completion_tokens_details", None)
-                    or getattr(usage, "output_tokens_details", None)
-                )
-            else:
-                details = None
-            reasoning = int(getattr(details, "reasoning_tokens", 0) or 0) if details is not None else 0
-        except Exception as exc:
-            print(f"    [direct-llm] Cerebras query failed: {exc}")
-            return AiderResult(False, timings=dict(timings))
-    else:
-        data = json.dumps(payload).encode("utf-8")
-        req = urllib.request.Request(
-            base.rstrip("/") + "/chat/completions",
-            data=data,
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {_direct_api_key(model)}",
-            },
-            method="POST",
-        )
-        try:
-            api_t0 = time.perf_counter()
-            with urllib.request.urlopen(req, timeout=timeout) as resp:
-                raw = resp.read().decode("utf-8", errors="replace")
-            timings["api"] = time.perf_counter() - api_t0
-        except urllib.error.HTTPError as exc:
-            body = exc.read().decode("utf-8", errors="replace") if exc.fp else ""
-            print(f"    [direct-llm] HTTP {exc.code}: {body[:300]}")
-            if log_file:
-                log_file.write(f"\n[direct-llm HTTP {exc.code}] {body}\n")
-                log_file.flush()
-            return AiderResult(False, timings=dict(timings))
-        except Exception as exc:
-            print(f"    [direct-llm] query failed: {exc}")
-            return AiderResult(False, timings=dict(timings))
-
-        try:
-            obj = json.loads(raw)
-            content = obj.get("choices", [{}])[0].get("message", {}).get("content", "")
-            usage = obj.get("usage") or {}
-            sent = int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
-            received = int(usage.get("completion_tokens") or usage.get("output_tokens") or 0)
-            details = usage.get("completion_tokens_details") or usage.get("output_tokens_details") or {}
-            reasoning = int(details.get("reasoning_tokens") or 0) if isinstance(details, dict) else 0
-        except Exception as exc:
-            print(f"    [direct-llm] bad response JSON: {exc}")
-            return AiderResult(False, timings=dict(timings))
-
-    if log_file:
-        log_file.write(
-            f"\n{'='*60}\n[DIRECT PROMPT] {func_name}  (file={rel_file})\n{'='*60}\n"
-            f"{prompt}\n{'='*60}\n[DIRECT RESPONSE]\n{content}\n"
-        )
-        log_file.flush()
-
-    parse_t0 = time.perf_counter()
-    parsed = _parse_direct_signature_response(content)
-    timings["parse"] = time.perf_counter() - parse_t0
-    if parsed is None:
-        print("    [direct-llm] no valid annotation JSON")
-        return AiderResult(False, sent, received, reasoning, dict(timings))
-    params, return_type = parsed
-    apply_t0 = time.perf_counter()
-    applied = _apply_direct_signature_to_file(orig_file, func_name, params, return_type)
-    timings["apply"] = time.perf_counter() - apply_t0
-    print(f"    [direct-llm] {'✓ applied' if applied else '✗ nothing changed'} → {rel_file}::{func_name}")
-    return AiderResult(applied, sent, received, reasoning, dict(timings))
-
-
 def _normalize_aider_block(text: str) -> str:
     """aider 출력 블록에서 trailing 공백 제거 + leading space 1칸 제거.
 
@@ -6281,8 +5986,6 @@ class TypeInferenceRunner:
         use_return_inference: bool = True,
         context_mode: str = "full",
         llm_typecheck_revert: bool = True,
-        direct_llm: bool = False,
-        direct_temperature: float | None = 0.0,
         aider_prompt_prefix: str | None = None,
         target_rel_files: set[str] | None = None,
         use_static_filling: bool = True,
@@ -6331,17 +6034,12 @@ class TypeInferenceRunner:
         self.context_mode = context_mode if use_context_compression else "full"
         self.repo_map_mode = "type" if use_context_compression else "default"
         self.aider_source_root = aider_source_root
-        if direct_llm and (not use_context_compression or not use_feedback_propagation):
-            raise ValueError("Context/feedback ablations require the Aider backend")
         self.llm_typecheck_revert = llm_typecheck_revert
-        self.direct_llm = direct_llm
-        self.direct_temperature = direct_temperature
         self._llm_top_k_override = llm_top_k  # None = auto (5% of total funcs)
 
         if log_dir:
             log_dir.mkdir(parents=True, exist_ok=True)
-            log_name = "direct_llm.log" if direct_llm else "aider.log"
-            self.log_file = open(log_dir / log_name, "w", encoding="utf-8")
+            self.log_file = open(log_dir / "aider.log", "w", encoding="utf-8")
         else:
             self.log_file = None
 
@@ -8188,8 +7886,7 @@ class TypeInferenceRunner:
                 print("  [LLM] No candidates — all done (all exhausted).")
             else:
                 print("  [LLM] No candidates — all done.")
-            _llm_api_label = "direct LLM" if self.direct_llm else "aider"
-            print(f"  [time] {_llm_api_label} API: {aider_api_elapsed:.1f}s")
+            print(f"  [time] aider API: {aider_api_elapsed:.1f}s")
             print(
                 f"  [time] Round {round_i}: static={static_elapsed:.1f}s, "
                 f"candidate={candidate_elapsed:.1f}s, "
@@ -8246,7 +7943,7 @@ class TypeInferenceRunner:
             print(f"  [LLM] → {rel_file}::{func_name}")
             print(textwrap.indent(static_hints, "    [hint] "))
             if self.dry_run:
-                print(f"    [dry] would call {'direct LLM' if self.direct_llm else 'aider'}")
+                print("    [dry] would call aider")
                 continue
 
             # 같은 라운드 내 이전 LLM 호출이 이미 annotate했을 수 있음 — CST로 재확인
@@ -8287,45 +7984,31 @@ class TypeInferenceRunner:
             else:
                 filtered_content = None
             aider_context_elapsed = time.perf_counter() - context_t0
-            if self.direct_llm:
-                aider_result = run_direct_llm(
-                    self.proj_root,
-                    rel_file,
-                    func_name,
-                    static_hints,
-                    model=self.model,
-                    log_file=self.log_file,
-                    context_content=filtered_content,
-                    temperature=self.direct_temperature,
-                )
-                llm_label = "direct-llm"
-            else:
-                aider_result = self._query_aider(
-                    query_root,
-                    rel_file,
-                    func_name,
-                    static_hints,
-                    model=self.model,
-                    model_metadata_file=self.model_metadata_file,
-                    model_settings_file=self.model_settings_file,
-                    reasoning_effort=self.reasoning_effort,
-                    thinking_tokens=self.thinking_tokens,
-                    check_model_accepts_settings=self.check_model_accepts_settings,
-                    map_tokens=self.aider_map_tokens,
-                    aider_verbose=self.verbose,
-                    prompt_prefix=self.aider_prompt_prefix,
-                    log_file=self.log_file,
-                    edit_format=self.edit_format,
-                    context_mode=self.context_mode,
-                    filtered_content=filtered_content,
-                )
-                llm_label = "aider"
+            aider_result = self._query_aider(
+                query_root,
+                rel_file,
+                func_name,
+                static_hints,
+                model=self.model,
+                model_metadata_file=self.model_metadata_file,
+                model_settings_file=self.model_settings_file,
+                reasoning_effort=self.reasoning_effort,
+                thinking_tokens=self.thinking_tokens,
+                check_model_accepts_settings=self.check_model_accepts_settings,
+                map_tokens=self.aider_map_tokens,
+                aider_verbose=self.verbose,
+                prompt_prefix=self.aider_prompt_prefix,
+                log_file=self.log_file,
+                edit_format=self.edit_format,
+                context_mode=self.context_mode,
+                filtered_content=filtered_content,
+            )
             aider_call_elapsed = time.perf_counter() - aider_t0
             aider_api_elapsed += aider_call_elapsed
             _aider_timings = {"context": aider_context_elapsed, **aider_result.timings}
             _aider_timings["total"] = aider_call_elapsed
             print(
-                f"    [time] {llm_label} detail: "
+                "    [time] aider detail: "
                 + " ".join(f"{k}={v:.2f}s" for k, v in _aider_timings.items()),
                 flush=True,
             )
@@ -8387,8 +8070,7 @@ class TypeInferenceRunner:
                 )
 
         round_elapsed = time.perf_counter() - round_t0
-        _llm_api_label = "direct LLM" if self.direct_llm else "aider"
-        print(f"  [time] {_llm_api_label} API: {aider_api_elapsed:.1f}s")
+        print(f"  [time] aider API: {aider_api_elapsed:.1f}s")
         print(
             f"  [time] Round {round_i}: static={static_elapsed:.1f}s, "
             f"candidate={candidate_elapsed:.1f}s, "
@@ -8460,12 +8142,8 @@ def main() -> None:
                         help="Run raw pyrefly infer with parameter types, then continue with LLM; disables backward/static return inference")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
                         help="Select LLM candidates only in callee-to-caller order, without impact or richness")
-    parser.add_argument("--direct-llm", action="store_true",
-                        help="Call the chat completion API directly instead of using aider")
     parser.add_argument("--context-mode", choices=["full", "filtered"], default="full",
                         help="LLM context mode: full=entire file, filtered=same-file pruned")
-    parser.add_argument("--temperature", type=float, default=0.0,
-                        help="temperature for --direct-llm requests (default: 0.0)")
     parser.add_argument("--model", default=AIDER_MODEL,
                         help=f"Provider-qualified LLM model ID for Aider/LiteLLM (default: {AIDER_MODEL})")
     parser.add_argument("--api-base", default=None,
@@ -8555,8 +8233,6 @@ def main() -> None:
         use_return_inference=not args.no_return_inference,
         llm_typecheck_revert=not args.no_llm_typecheck_revert,
         context_mode=args.context_mode,
-        direct_llm=args.direct_llm,
-        direct_temperature=args.temperature,
         use_static_filling=not args.no_static_filling,
         use_context_compression=not args.no_context_compression,
         use_feedback_propagation=not args.no_feedback_propagation,

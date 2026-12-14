@@ -267,7 +267,6 @@ def process_project(
     llm_typecheck_revert: bool = True,
     pyrefly_params_llm: bool = False,
     pure_callee_first_llm: bool = False,
-    direct_llm: bool = False,
     temperature: float | None = None,
     aider_max_output_tokens: int | None = None,
     aider_map_tokens: int | None = None,
@@ -315,8 +314,6 @@ def process_project(
         llm_typecheck_revert=llm_typecheck_revert,
         pyrefly_params_llm=pyrefly_params_llm,
         pure_callee_first_llm=pure_callee_first_llm,
-        direct_llm=direct_llm,
-        direct_temperature=0.0 if temperature is None else temperature,
         target_rel_files=_sample_target_files(project_path.name, src_suffix),
     )
 
@@ -439,8 +436,6 @@ def main() -> None:
                         help="ForwardOnly ablation: raw Pyrefly parameter inference followed by LLM")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
                         help="CalleeFirst ablation: select LLM candidates purely in callee-to-caller order")
-    parser.add_argument("--direct-llm", action="store_true",
-                        help="Call the chat completion API directly without Aider")
     parser.add_argument("--no-pyrefly-validation", action="store_true",
                         help="Disable Pyrefly baseline error validation (keeps Pyrefly inference)")
     parser.add_argument("--verbose", action="store_true",
@@ -542,9 +537,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
     if args.aider_only:
         work_root = output_root / f"processed_typybench_aider_{args.model}{order_suffix}{src_suffix_label}_run{run_id}"
         log_root  = output_root / "logs" / f"typybench_aider_{args.model}{order_suffix}{src_suffix_label}_run{run_id}"
-    elif args.direct_llm:
-        work_root = output_root / f"processed_typybench_direct_llm_{args.model}{order_suffix}{src_suffix_label}_run{run_id}"
-        log_root  = output_root / "logs" / f"typybench_direct_llm_{args.model}{order_suffix}{src_suffix_label}_run{run_id}"
     elif args.static_only:
         static_suffix = "_no_backward_params" if args.no_backward_inference else ""
         work_root = output_root / f"processed_typybench_pipeline_static{static_suffix}{src_suffix_label}_run{run_id}"
@@ -602,7 +594,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             not args.no_llm_typecheck_revert,
             args.pyrefly_params_llm,
             args.pure_callee_first_llm,
-            args.direct_llm,
             args.temperature,
             args.aider_max_output_tokens,
             args.aider_map_tokens,
@@ -689,7 +680,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                 not args.no_llm_typecheck_revert,
                 args.pyrefly_params_llm,
                 args.pure_callee_first_llm,
-                args.direct_llm,
                 args.temperature,
                 args.aider_max_output_tokens,
                 args.aider_map_tokens,
@@ -708,7 +698,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             progress_file.write_text(json.dumps(progress, indent=2))
 
     failures = 0
-    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, llm_hints, static_only, edit_fmt, use_ret_inf, ctx_mode, llm_typecheck_revert, pyrefly_params_llm, pure_callee_first_llm, direct_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
+    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, llm_hints, static_only, edit_fmt, use_ret_inf, ctx_mode, llm_typecheck_revert, pyrefly_params_llm, pure_callee_first_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
         proj_name = project_path.name
         try:
             if args.pyrefly_only:
@@ -737,7 +727,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                     llm_typecheck_revert=llm_typecheck_revert,
                     pyrefly_params_llm=pyrefly_params_llm,
                     pure_callee_first_llm=pure_callee_first_llm,
-                    direct_llm=direct_llm,
                     temperature=temperature,
                     aider_max_output_tokens=aider_max_output_tokens,
                     aider_map_tokens=aider_map_tokens,
