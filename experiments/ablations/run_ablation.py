@@ -46,7 +46,7 @@ def source_hashes(root: Path):
     return {
         p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted(root.rglob("*.py"))
-        if not p.is_symlink() and not any(x in p.parts for x in (".git", ".venv", "venv", "__pycache__"))
+        if not p.is_symlink() and not any(x in p.relative_to(root).parts for x in (".git", ".venv", "venv", "__pycache__"))
     }
 
 
@@ -262,13 +262,20 @@ def main(argv=None):
         if not source.is_dir():
             parser.error(f"Pristine stripped input is missing: {source}")
         manifests[project] = {"input_sha256": source_hashes(source), "slots": fixed_slots(project, args.source_root)}
-    rti.API_BASE = config["api_base"]
-    rti.API_KEY = config.get("api_key", "anything")
-    if config.get("api_key_env") and not (args.prepare_only or args.dry_run):
-        key = os.environ.get(config["api_key_env"])
-        if not key:
-            parser.error(f"{config['api_key_env']} is not set")
-        rti.API_KEY = key
+    from llm_config import resolve_llm_config
+
+    try:
+        llm_cfg = resolve_llm_config(
+            config["model"],
+            api_base=config["api_base"],
+            api_key_env=config.get("api_key_env"),
+            require_api_key=not (args.prepare_only or args.dry_run),
+        )
+    except RuntimeError as exc:
+        parser.error(str(exc))
+    rti.API_BASE = llm_cfg.api_base
+    rti.API_KEY = llm_cfg.api_key
+    rti.API_KEY_TARGET_ENV = llm_cfg.target_env_var
     evaluation.DATA_ROOT = args.source_root
     postprocess.DATA_ROOT = args.source_root
     # Match the backend actually used by the experiment; vendored and installed
