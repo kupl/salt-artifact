@@ -457,8 +457,8 @@ def main() -> None:
                         help="Disable stripping erroneous -> int return annotations inferred by Pyrefly for sum()")
     parser.add_argument("--project-path", default=None, metavar="PATH",
                         help="Run the pipeline directly on an arbitrary project directory instead of typybenchdata")
-    parser.add_argument("--context-mode", choices=["full", "filtered", "project-filtered"], default="full",
-                        help="LLM context mode: full=entire file, filtered=same-file pruning, project-filtered=include cross-file snippets")
+    parser.add_argument("--context-mode", choices=["full", "filtered"], default="full",
+                        help="LLM context mode: full=entire file, filtered=same-file pruning")
     parser.add_argument("--temperature", type=float, default=None,
                         help="Temperature passed to Aider model settings")
     parser.add_argument("--aider-max-output-tokens", type=int, default=None, metavar="N",

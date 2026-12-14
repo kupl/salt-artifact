@@ -18,7 +18,6 @@ from __future__ import annotations
 from typing import Iterable, Sequence
 from libcst._nodes.statement import BaseSmallStatement
 import argparse
-import copy as _copy_mod
 import ast as _ast_mod
 import hashlib
 import json
@@ -50,14 +49,10 @@ from usage_analysis import (
     guess_src_root,
     parse_module_with_ast_fallback,
     remove_comments,
-    get_decorator_name,
-    split_import_path,
-    to_abs_import_path,
 )
 from type_inference_pipeline import (
     BackwardInferenceEngine,
     BackwardInferenceResult,
-    _CallFinder,
     FunctionScore,
     TypeInferencePipeline,
     _LocalVarTypeTracker,
@@ -4918,428 +4913,6 @@ def build_filtered_context(
     return pruned_code
 
 
-def _ast_stmt_to_stub(stmt: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef") -> "_ast_mod.stmt":
-    stub = _ast_mod.AsyncFunctionDef(**stmt.__dict__) if isinstance(stmt, _ast_mod.AsyncFunctionDef) else _ast_mod.FunctionDef(**stmt.__dict__)
-    stub.body = [_ast_mod.Expr(value=_ast_mod.Constant(value=Ellipsis))]
-    return _ast_mod.fix_missing_locations(stub)
-
-
-def _ast_node_mentions_self_attrs(node: "_ast_mod.AST", attrs: set[str]) -> bool:
-    if not attrs:
-        return False
-    for child in _ast_mod.walk(node):
-        if (
-            isinstance(child, _ast_mod.Attribute)
-            and child.attr in attrs
-            and isinstance(child.value, _ast_mod.Name)
-            and child.value.id == "self"
-        ):
-            return True
-    return False
-
-
-def _prune_stmt_to_self_attrs(stmt: "_ast_mod.stmt", attrs: set[str]) -> "_ast_mod.stmt | None":
-    if isinstance(stmt, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef, _ast_mod.ClassDef)):
-        return None
-    if not _ast_node_mentions_self_attrs(stmt, attrs):
-        return None
-    updated = _copy_mod.deepcopy(stmt)
-
-    def prune_list(items: list["_ast_mod.stmt"]) -> list["_ast_mod.stmt"]:
-        pruned = [_prune_stmt_to_self_attrs(item, attrs) for item in items]
-        kept = [item for item in pruned if item is not None]
-        return kept or [_ast_mod.Expr(value=_ast_mod.Constant(value=Ellipsis))]
-
-    for field in ("body", "orelse", "finalbody"):
-        value = getattr(updated, field, None)
-        if isinstance(value, list):
-            setattr(updated, field, prune_list(value))
-    handlers = getattr(updated, "handlers", None)
-    if isinstance(handlers, list):
-        for handler in handlers:
-            if hasattr(handler, "body"):
-                handler.body = prune_list(handler.body)
-    return _ast_mod.fix_missing_locations(updated)
-
-
-def _function_with_self_attr_body(
-    func: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef",
-    attrs: set[str],
-) -> "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef":
-    updated = _copy_mod.deepcopy(func)
-    body = [_prune_stmt_to_self_attrs(stmt, attrs) for stmt in func.body]
-    kept = [stmt for stmt in body if stmt is not None]
-    updated.body = kept or [_ast_mod.Expr(value=_ast_mod.Constant(value=Ellipsis))]
-    return _ast_mod.fix_missing_locations(updated)
-
-
-def _external_symbol_context(
-    file_path: Path,
-    func_path: str,
-    *,
-    signature_only: bool = False,
-    focus_self_attrs: bool = False,
-) -> str:
-    """Return a compact source snippet for an external related function.
-
-    For class methods, preserve class-level facts, __init__, the selected method,
-    and self-attr-sharing sibling methods. Other methods are kept as stubs so the
-    LLM can see the class surface without pulling the entire file. When
-    signature_only is requested, each included function is checked independently;
-    only fully annotated function bodies are stubbed. When focus_self_attrs is
-    requested, included method bodies are pruned to statements mentioning the
-    selected method's self attributes.
-    """
-    try:
-        source = file_path.read_text(encoding="utf-8", errors="replace")
-        tree = _ast_mod.parse(source)
-    except Exception:
-        return ""
-
-    parts = func_path.rsplit(".", 1)
-    if len(parts) == 1:
-        target = parts[0]
-        for stmt in tree.body:
-            if isinstance(stmt, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef)) and stmt.name == target:
-                try:
-                    node = _ast_stmt_to_stub(stmt) if signature_only and _is_func_fully_annotated(tree, func_path) else stmt
-                    return _ast_mod.unparse(node)
-                except Exception:
-                    return ""
-        return ""
-
-    cls_name, method_name = parts[-2], parts[-1]
-    for stmt in tree.body:
-        if not isinstance(stmt, _ast_mod.ClassDef) or stmt.name != cls_name:
-            continue
-        target_node = None
-        for item in stmt.body:
-            if isinstance(item, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef)) and item.name == method_name:
-                target_node = item
-                break
-        if target_node is None:
-            return ""
-        target_attrs = _get_func_self_attr_names(target_node)
-        new_body: list[_ast_mod.stmt] = []
-        for item in stmt.body:
-            if isinstance(item, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef)):
-                if focus_self_attrs:
-                    include_body = item.name in {method_name, "__init__"}
-                else:
-                    include_body = (
-                        item.name == method_name
-                        or item.name == "__init__"
-                        or bool(target_attrs and (_get_func_self_attr_names(item) & target_attrs))
-                    )
-                item_path = f"{cls_name}.{item.name}"
-                stub_body = (
-                    not include_body
-                    or (signature_only and _is_func_fully_annotated(tree, item_path))
-                )
-                if stub_body:
-                    new_body.append(_ast_stmt_to_stub(item))
-                elif focus_self_attrs and target_attrs:
-                    new_body.append(_function_with_self_attr_body(item, target_attrs))
-                else:
-                    new_body.append(item)
-            elif isinstance(item, (_ast_mod.Assign, _ast_mod.AnnAssign, _ast_mod.AugAssign, _ast_mod.Expr)):
-                new_body.append(item)
-        if not new_body:
-            new_body = [_ast_mod.Pass()]
-        cls = _ast_mod.ClassDef(
-            name=stmt.name,
-            bases=stmt.bases,
-            keywords=stmt.keywords,
-            body=new_body,
-            decorator_list=stmt.decorator_list,
-            type_params=getattr(stmt, "type_params", []),
-        ) if hasattr(_ast_mod.ClassDef, "_fields") and "type_params" in getattr(_ast_mod.ClassDef, "_fields", ()) else _ast_mod.ClassDef(
-            name=stmt.name,
-            bases=stmt.bases,
-            keywords=stmt.keywords,
-            body=new_body,
-            decorator_list=stmt.decorator_list,
-        )
-        try:
-            return _ast_mod.unparse(_ast_mod.fix_missing_locations(cls))
-        except Exception:
-            return ""
-    return ""
-
-
-@dataclass(frozen=True)
-class _ContextEdge:
-    relation: str
-    user: "ProjectPath"
-    used: "ProjectPath"
-    certainty: str
-
-
-def _usage_certainty_label(edge: "_ContextEdge") -> str:
-    return edge.certainty
-
-
-def _edge_related_path(edge: "_ContextEdge", target_proj_path: "ProjectPath") -> "ProjectPath":
-    if edge.relation in {"callee", "typed-callee", "potential-callee", "caller-callee", "typed-caller-callee"}:
-        return edge.used
-    return edge.user
-
-
-def _initial_local_var_types_for_func(func: "PythonFunction") -> dict[str, str]:
-    initial: dict[str, str] = {}
-    if (
-        func.parent_class is not None
-        and any(get_decorator_name(dec) == "classmethod" for dec in func.tree.decorators)
-        and func.tree.params.params
-        and func.tree.params.params[0].name.value == "cls"
-    ):
-        class_name = func.parent_class.path.split(".")[-1]
-        initial["cls"] = f"type[{class_name}]"
-    sig = func.get_signature()
-    for name, annot in sig.params.items():
-        if annot is not None:
-            try:
-                initial[name] = _CST_CODEGEN_MODULE.code_for_node(annot.annotation).strip()
-            except Exception:
-                pass
-    return initial
-
-
-def _resolve_local_var_method_call_for_context(
-    func_expr: cst.BaseExpression,
-    module_name: str,
-    local_vars: dict[str, str],
-    ua: "UsageAnalysis",
-) -> "ProjectPath | None":
-    if not (
-        isinstance(func_expr, cst.Attribute)
-        and isinstance(func_expr.value, cst.Name)
-        and isinstance(func_expr.attr, cst.Name)
-    ):
-        return None
-    var_name = func_expr.value.value
-    if var_name in {"self", "cls"}:
-        return None
-    var_type = local_vars.get(var_name)
-    if not var_type or var_type.startswith(_MODULE_DICT_SENTINEL):
-        return None
-    if var_type.endswith(".__init__"):
-        var_type = var_type[: -len(".__init__")]
-    method_name = func_expr.attr.value
-    virtual_qname = f"{var_type}.{method_name}"
-    local_path = ProjectPath(module_name, virtual_qname)
-    if local_path in ua.path2elem:
-        return local_path
-    for abs_p in to_abs_import_path(module_name, virtual_qname):
-        segs = split_import_path(abs_p)
-        callee = ua.ns_hier.resolve_path(segs)
-        if callee and callee in ua.path2elem:
-            return callee
-    return None
-
-
-def _typed_resolved_callees_for_func(
-    func_path: "ProjectPath",
-    ua: "UsageAnalysis",
-    typed_engine: "BackwardInferenceEngine | None",
-) -> list["ProjectPath"]:
-    if typed_engine is None:
-        return []
-    func = ua.path2elem.get(func_path)
-    if not isinstance(func, PythonFunction):
-        return []
-    ma = ua.mod2analysis.get(func_path.module)
-    if ma is None:
-        return []
-    vt = _LocalVarTypeTracker(ma.module_dict_map, initial_var_types=_initial_local_var_types_for_func(func))
-    try:
-        func.tree.body.visit(vt)
-    except Exception:
-        pass
-    finder = _CallFinder(include_nested=True)
-    try:
-        func.tree.body.visit(finder)
-    except Exception:
-        return []
-    class_path = func.path.path.rsplit(".", 1)[0] if "." in func.path.path else None
-    resolved: list[ProjectPath] = []
-    seen: set[ProjectPath] = set()
-    for call_node in finder.calls:
-        callee = _resolve_local_var_method_call_for_context(
-            call_node.func, func_path.module, vt.var_types, ua
-        )
-        if callee is None:
-            try:
-                callee = typed_engine._resolve_call_expr(
-                    call_node.func,
-                    ma,
-                    func_path.module,
-                    class_path=class_path,
-                    local_vars=vt.var_types,
-                )
-            except Exception:
-                callee = None
-        if callee is None or callee not in ua.path2elem or callee in seen:
-            continue
-        seen.add(callee)
-        resolved.append(callee)
-    return resolved
-
-
-def _collect_typed_context_edges(
-    target_proj_path: "ProjectPath",
-    ua: "UsageAnalysis",
-    typed_engine: "BackwardInferenceEngine | None",
-    max_items: int,
-) -> list["_ContextEdge"]:
-    if typed_engine is None:
-        return []
-    edges: list[_ContextEdge] = []
-    seen: set[tuple[str, ProjectPath, ProjectPath]] = set()
-
-    def add(relation: str, user: ProjectPath, used: ProjectPath) -> None:
-        if len(edges) >= max_items:
-            return
-        key = (relation, user, used)
-        if key in seen:
-            return
-        seen.add(key)
-        edges.append(_ContextEdge(relation, user, used, "typed_certain"))
-
-    # 1) Re-resolve target's outgoing calls with receiver/local variable types.
-    for callee in _typed_resolved_callees_for_func(target_proj_path, ua, typed_engine):
-        if callee != target_proj_path:
-            add("typed-callee", target_proj_path, callee)
-
-    # 2) Promote uncertain callers of this target when typed call resolution points
-    # exactly to the target. UsageAnalysis already gives us a bounded candidate
-    # set via same method-name potential edges.
-    typed_callers: list[ProjectPath] = []
-    candidate_callers = {u.user for u in ua.used2user.get(target_proj_path, []) if not getattr(u, "is_certain", False)}
-    for caller in sorted(candidate_callers, key=str):
-        callees = _typed_resolved_callees_for_func(caller, ua, typed_engine)
-        if target_proj_path in callees:
-            add("typed-caller", caller, target_proj_path)
-            typed_callers.append(caller)
-
-    # 3) For typed callers, include their other typed-resolved callees as
-    # caller-callee context. This captures the caller's local flow without
-    # globally mutating UsageAnalysis.
-    for caller in typed_callers:
-        for downstream in _typed_resolved_callees_for_func(caller, ua, typed_engine):
-            if downstream != target_proj_path:
-                add("typed-caller-callee", caller, downstream)
-    return edges
-
-
-def _collect_project_context_edges(
-    target_proj_path: "ProjectPath",
-    ua: "UsageAnalysis",
-    max_items: int = 12,
-    typed_engine: "BackwardInferenceEngine | None" = None,
-    enable_typed_edges: bool = False,
-) -> list["_ContextEdge"]:
-    """Collect caller/callee relations for project-filtered LLM context.
-
-    Certain UsageAnalysis edges come first. In the direct LLM mode, typed_certain
-    edges are added by re-resolving call expressions with local receiver types.
-    Potential attr edges remain a capped fallback.
-    """
-    selected: list[_ContextEdge] = []
-    seen: set[tuple[str, ProjectPath, ProjectPath]] = set()
-
-    def add(edge: _ContextEdge) -> None:
-        if len(selected) >= max_items:
-            return
-        key = (edge.relation, edge.user, edge.used)
-        if key in seen:
-            return
-        seen.add(key)
-        selected.append(edge)
-
-    certain_callees = [u for u in ua.user2used.get(target_proj_path, []) if getattr(u, "is_certain", False)]
-    certain_callers = [u for u in ua.used2user.get(target_proj_path, []) if getattr(u, "is_certain", False)]
-    for usage in certain_callees:
-        add(_ContextEdge("callee", usage.user, usage.used, "certain"))
-    for usage in certain_callers:
-        add(_ContextEdge("caller", usage.user, usage.used, "certain"))
-    for caller_usage in certain_callers:
-        caller = caller_usage.user
-        for downstream in ua.user2used.get(caller, []):
-            if downstream.used == target_proj_path or not getattr(downstream, "is_certain", False):
-                continue
-            add(_ContextEdge("caller-callee", downstream.user, downstream.used, "certain"))
-
-    if enable_typed_edges:
-        for edge in _collect_typed_context_edges(target_proj_path, ua, typed_engine, max_items=max_items):
-            add(edge)
-
-    for usage in ua.user2used.get(target_proj_path, []):
-        if not getattr(usage, "is_certain", False):
-            add(_ContextEdge("potential-callee", usage.user, usage.used, "potential"))
-    for usage in ua.used2user.get(target_proj_path, []):
-        if not getattr(usage, "is_certain", False):
-            add(_ContextEdge("potential-caller", usage.user, usage.used, "potential"))
-    return selected
-
-
-def build_project_filtered_context(
-    proj_root: Path,
-    file_path: Path,
-    target_proj_path: "ProjectPath",
-    ua: "UsageAnalysis",
-    annotated_sigs: dict,
-    max_external: int = 12,
-    typed_engine: "BackwardInferenceEngine | None" = None,
-    enable_typed_edges: bool = False,
-) -> str:
-    local_context = build_filtered_context(file_path, target_proj_path, ua, annotated_sigs)
-    chunks: list[str] = [local_context.rstrip()]
-    external_chunks: list[str] = []
-    edges = _collect_project_context_edges(
-        target_proj_path,
-        ua,
-        max_items=max_external,
-        typed_engine=typed_engine,
-        enable_typed_edges=enable_typed_edges,
-    )
-    for edge in edges:
-        related = _edge_related_path(edge, target_proj_path)
-        if related == target_proj_path or related.module == target_proj_path.module:
-            continue
-        related_file = path_to_file(proj_root, related)
-        if related_file is None:
-            continue
-        snippet = _external_symbol_context(
-            related_file,
-            related.path,
-            signature_only=edge.relation == "potential-callee",
-            focus_self_attrs=edge.relation == "potential-caller",
-        )
-        if not snippet:
-            continue
-        try:
-            rel_name = str(related_file.relative_to(proj_root))
-        except Exception:
-            rel_name = str(related_file)
-        label = _usage_certainty_label(edge)
-        external_chunks.append(
-            f"# ---- external {edge.relation} ({label}) ----\n"
-            f"# file: {rel_name}\n"
-            f"# symbol: {related.module}.{related.path}\n"
-            f"{snippet.rstrip()}"
-        )
-        if len(external_chunks) >= max_external:
-            break
-    if external_chunks:
-        chunks.append("\n\n".join(external_chunks))
-    context = "\n\n".join(c for c in chunks if c).rstrip() + "\n"
-    max_chars = 120_000
-    if len(context) > max_chars:
-        context = context[:max_chars] + "\n# ---- context truncated ----\n"
-    return context
-
-
 def _direct_api_model_name(model: str) -> str:
     if model.startswith("openai/"):
         return model[len("openai/"):]
@@ -8708,25 +8281,9 @@ class TypeInferenceRunner:
                 if query_root != self.proj_root else _ua
             )
             if self.context_mode != "full" and _ua is not None:
-                if self.context_mode == "project-filtered":
-                    typed_engine = None
-                    if self.direct_llm:
-                        typed_engine = self._cached_backward_engine
-                        if typed_engine is None:
-                            typed_engine = BackwardInferenceEngine(_ua, annotated_sigs)
-                    filtered_content = build_project_filtered_context(
-                        query_root,
-                        query_file,
-                        score.path,
-                        context_ua,
-                        annotated_sigs,
-                        typed_engine=typed_engine,
-                        enable_typed_edges=self.direct_llm,
-                    )
-                else:
-                    filtered_content = build_filtered_context(
-                        query_file, score.path, context_ua, annotated_sigs
-                    )
+                filtered_content = build_filtered_context(
+                    query_file, score.path, context_ua, annotated_sigs
+                )
             else:
                 filtered_content = None
             aider_context_elapsed = time.perf_counter() - context_t0
@@ -8759,7 +8316,7 @@ class TypeInferenceRunner:
                     prompt_prefix=self.aider_prompt_prefix,
                     log_file=self.log_file,
                     edit_format=self.edit_format,
-                    context_mode="filtered" if self.context_mode == "project-filtered" else self.context_mode,
+                    context_mode=self.context_mode,
                     filtered_content=filtered_content,
                 )
                 llm_label = "aider"
@@ -8905,8 +8462,8 @@ def main() -> None:
                         help="Select LLM candidates only in callee-to-caller order, without impact or richness")
     parser.add_argument("--direct-llm", action="store_true",
                         help="Call the chat completion API directly instead of using aider")
-    parser.add_argument("--context-mode", choices=["full", "filtered", "project-filtered"], default="full",
-                        help="LLM context mode: full, filtered=same-file pruned, project-filtered=filtered plus external caller/callee snippets")
+    parser.add_argument("--context-mode", choices=["full", "filtered"], default="full",
+                        help="LLM context mode: full=entire file, filtered=same-file pruned")
     parser.add_argument("--temperature", type=float, default=0.0,
                         help="temperature for --direct-llm requests (default: 0.0)")
     parser.add_argument("--model", default=AIDER_MODEL,
