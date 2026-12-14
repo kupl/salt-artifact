@@ -4490,37 +4490,6 @@ def _get_func_line_range(
     return None
 
 
-def _func_sig_from_annotated(pp: "ProjectPath", annotated_sigs: dict) -> str | None:
-    """annotated_sigs에서 FunctionSignature를 찾아 'def func(...) -> ...: ...' 형태로 반환.
-    returns annotation이 없으면 None."""
-    sig = annotated_sigs.get(pp)
-    if sig is None or sig.returns is None:
-        return None
-    # Build a synthetic signature string using libcst
-    try:
-        ret_str = cst.Module(body=[
-            cst.SimpleStatementLine(body=[cst.Expr(value=sig.returns.annotation)])
-        ]).code.strip()
-        func_name = pp.path.split(".")[-1]
-        # Collect param strings (FunctionSignature.params is dict[str, cst.Annotation | None])
-        param_parts: list[str] = []
-        for param_name, annot in (sig.params or {}).items():
-            if annot is None:
-                param_parts.append(param_name)
-            else:
-                try:
-                    ann_str = cst.Module(body=[
-                        cst.SimpleStatementLine(body=[cst.Expr(value=annot.annotation)])
-                    ]).code.strip()
-                    param_parts.append(f"{param_name}: {ann_str}")
-                except Exception:
-                    param_parts.append(param_name)
-        params_str = ", ".join(param_parts)
-        return f"def {func_name}({params_str}) -> {ret_str}: ..."
-    except Exception:
-        return None
-
-
 def _get_return_obj_attrs(
     func_node: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef",
 ) -> "dict[str, set[str]]":
