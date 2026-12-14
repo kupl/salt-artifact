@@ -66,14 +66,19 @@ from type_inference_pipeline import (
     _simplify_union,
     _strip_type_quotes,
 )
+from llm_config import (
+    build_llm_subprocess_env,
+    resolve_llm_config,
+)
 
 # ---------------------------------------------------------------------------
-# 설정
+# Configuration
 # ---------------------------------------------------------------------------
 
-AIDER_MODEL = "openai/google/gemma-4-E4B-it"
-API_BASE    = os.environ.get("SALT_API_BASE", "http://localhost:9000/v1")
-API_KEY     = "anything"
+AIDER_MODEL        = "openai/google/gemma-4-E4B-it"
+API_BASE           = os.environ.get("SALT_API_BASE", "")
+API_KEY            = ""
+API_KEY_TARGET_ENV = "OPENAI_API_KEY"
 
 AIDER_PROMPT_TEMPLATE = """\
 ### Task: Add Type Annotations to a Specific Function
@@ -291,9 +296,21 @@ _EXCLUDE_DIRS = {".venv", ".mypy_cache", ".git", ".github", ".tox", ".pytest_cac
                  "venv", "build", "dist", "__pycache__", "node_modules"}
 
 
-def _is_project_py(p: Path) -> bool:
-    """dot-directory나 제외 디렉토리 아래 파일이면 False."""
-    return not any(part.startswith(".") or part in _EXCLUDE_DIRS for part in p.parts)
+def _is_project_py(p: Path, root: Path | None = None) -> bool:
+    """dot-directory나 제외 디렉토리 아래 파일이면 False.
+
+    root가 주어지면 프로젝트 루트 기준 상대 경로만 검사하여,
+    상위 디렉토리(예: ~/.cache, ~/.gemini, /tmp/build 등) 이름 때문에
+    프로젝트 전체가 누락되는 문제를 방지한다.
+    """
+    if root is not None:
+        try:
+            parts = p.resolve().relative_to(root.resolve()).parts
+        except ValueError:
+            parts = p.parts
+    else:
+        parts = p.parts
+    return not any(part.startswith(".") or part in _EXCLUDE_DIRS for part in parts)
 
 
 def _iter_project_py_files(
@@ -317,13 +334,13 @@ def _iter_project_py_files(
             if py_file in seen or py_file.suffix != ".py" or not py_file.exists():
                 continue
             seen.add(py_file)
-            if _is_project_py(py_file):
+            if _is_project_py(py_file, root=proj_root):
                 yield py_file
         return
 
     src_root = guess_src_root(proj_root)
     for py_file in src_root.rglob("*.py"):
-        if _is_project_py(py_file):
+        if _is_project_py(py_file, root=proj_root):
             yield py_file
 
 
@@ -359,7 +376,7 @@ def parse_project(root: Path) -> PythonProject:
         src,
         discard_bad_files=True,
         ignore_dirs=_EXCLUDE_DIRS,
-        file_filter=_is_project_py,
+        file_filter=lambda p: _is_project_py(p, root=root),
     )
 
 
@@ -3030,7 +3047,7 @@ def collapse_io_anystr_unions(proj_root: Path) -> int:
     src_root = guess_src_root(proj_root)
     changed = 0
     for py_file in src_root.rglob("*.py"):
-        if not _is_project_py(py_file):
+        if not _is_project_py(py_file, root=proj_root):
             continue
         try:
             src = py_file.read_text(encoding="utf-8")
@@ -3380,7 +3397,7 @@ def strip_not_implemented_type_annotations(proj_root: Path) -> int:
     changed = 0
 
     for py_file in src_root.rglob("*.py"):
-        if not _is_project_py(py_file):
+        if not _is_project_py(py_file, root=proj_root):
             continue
         try:
             src = py_file.read_text(encoding="utf-8")
@@ -5689,9 +5706,10 @@ def _direct_api_base(model: str) -> str:
 
 
 def _direct_api_key(model: str) -> str:
-    if model.startswith("cerebras/"):
-        return os.environ.get("CEREBRAS_API_KEY") or os.environ.get("OPENAI_API_KEY") or API_KEY
-    return os.environ.get("OPENAI_API_KEY") or API_KEY
+    if API_KEY:
+        return API_KEY
+    resolved = resolve_llm_config(model, api_base=API_BASE, require_api_key=False)
+    return resolved.api_key
 
 
 def _extract_json_object(text: str) -> dict | None:
@@ -5843,9 +5861,9 @@ def run_direct_llm(
         except Exception:
             print("    [direct-llm] cerebras-cloud-sdk is not installed")
             return AiderResult(False, timings=dict(timings))
-        api_key = os.environ.get("CEREBRAS_API_KEY")
+        api_key = _direct_api_key(model)
         if not api_key:
-            print("    [direct-llm] CEREBRAS_API_KEY is not set")
+            print("    [direct-llm] CEREBRAS_API_KEY (or SALT_API_KEY) is not set")
             return AiderResult(False, timings=dict(timings))
         try:
             api_t0 = time.perf_counter()
@@ -6710,16 +6728,12 @@ def _apply_annotations_from_temp(
 
 
 def _aider_subprocess_env() -> dict[str, str]:
-    env = dict(os.environ)
-    if API_BASE:
-        env["OPENAI_API_BASE"] = API_BASE
-        env["OPENAI_BASE_URL"] = API_BASE
-    else:
-        env.pop("OPENAI_API_BASE", None)
-        env.pop("OPENAI_BASE_URL", None)
-    if API_KEY:
-        env["OPENAI_API_KEY"] = API_KEY
-    return env
+    return build_llm_subprocess_env(
+        os.environ,
+        api_base=API_BASE,
+        api_key=API_KEY,
+        target_env_var=API_KEY_TARGET_ENV,
+    )
 
 
 def run_aider(
@@ -7802,7 +7816,7 @@ class TypeInferenceRunner:
 
             stub_strip_t0 = time.perf_counter()
             # strip_stub_none_returns에 쓸 strip_only 계산 (pyrefly 이후 proj 재사용)
-            if self.use_pyrefly:
+            if self.use_pyrefly and not self.dry_run:
                 _strip_only = self._get_stub_strip_only(proj, annotated_sigs)
                 # apply_subclass_return_to_file이 before_stub 이후에 -> None을 쓰므로
                 # strip_stub_none_returns가 그것을 지우지 않도록 before_stub에 추가 보호
@@ -7840,7 +7854,7 @@ class TypeInferenceRunner:
 
             # Isolated stub lock 복원: pyrefly/stripping이 LLM annotation을 지웠으면 되살림
             n_locked_restored = 0
-            if self._isolated_stub_lock:
+            if self._isolated_stub_lock and not self.dry_run:
                 for (_lock_fp, _lock_fn), _locked in self._isolated_stub_lock.items():
                     if _apply_locked_annotation(_lock_fp, _lock_fn, _locked):
                         n_locked_restored += 1
@@ -7853,7 +7867,7 @@ class TypeInferenceRunner:
                     self.proj_root,
                     protected_funcs=self._llm_protected_func_keys(),
                     files=_strip_only.keys() if '_strip_only' in locals() else None,
-                ) if self.use_pyrefly else 0
+                ) if (self.use_pyrefly and not self.dry_run) else 0
             )
 
             # strip_stub_none_returns, overload pollution strip, and lock restoration
@@ -8161,9 +8175,9 @@ class TypeInferenceRunner:
             if _debug_gained:
                 print(f"    [debug] gained fully-annotated ({len(_debug_gained)}): {sorted(str(p) for p in _debug_gained)}")
 
-            if step_applied == 0:
-                break  # 더 이상 전파 없음
             total_applied += step_applied
+            if step_applied == 0 or self.dry_run:
+                break  # 더 이상 전파 없음 (dry-run은 파일을 수정하지 않으므로 1회만 수행)
 
             # After the first full-project scan, later convergence passes only
             # need to revisit functions affected by newly written annotations.
@@ -9424,6 +9438,8 @@ def main() -> None:
                         help="Disable backward type inference")
     parser.add_argument("--no-pyrefly", action="store_true",
                         help="Disable pyrefly (use only backward inference + LLM)")
+    parser.add_argument("--static-only", action="store_true",
+                        help="Run static analysis (Pyrefly + backward inference) only, without LLM calls")
     parser.add_argument("--static-only-pyrefly", action="store_true",
                         help="Run only raw pyrefly infer and stop; disables backward/static return inference and LLM")
     parser.add_argument("--pyrefly-params-llm", action="store_true",
@@ -9441,7 +9457,11 @@ def main() -> None:
     parser.add_argument("--temperature", type=float, default=0.0,
                         help="temperature for --direct-llm requests (default: 0.0)")
     parser.add_argument("--model", default=AIDER_MODEL,
-                        help=f"LLM model for aider (default: {AIDER_MODEL})")
+                        help=f"Provider-qualified LLM model ID for Aider/LiteLLM (default: {AIDER_MODEL})")
+    parser.add_argument("--api-base", default=None,
+                        help="OpenAI-compatible server URL for local GPU servers or custom gateways (e.g., http://localhost:9000/v1; falls back to SALT_API_BASE)")
+    parser.add_argument("--api-key-env", default=None,
+                        help="Environment variable name holding the API key (overrides automatic provider lookup, e.g., OPENAI_API_KEY, CEREBRAS_API_KEY, or a custom var)")
     parser.add_argument("--model-metadata-file", default="model_metadata.json",
                         help="aider model metadata JSON file (relative to project root)")
     parser.add_argument("--model-settings-file", default=None,
@@ -9457,23 +9477,23 @@ def main() -> None:
     parser.add_argument("--dry-run", action="store_true",
                         help="Show what would be done without making changes")
     parser.add_argument("--backward-workers", type=int, default=1,
-                        help="backward inference 병렬 worker 수 (default: 1, fork 방식)")
+                        help="Number of parallel worker processes for backward inference (default: 1)")
     parser.add_argument("--llm-top-k", type=int, default=None,
-                        help="라운드마다 LLM에 넘길 후보 함수 수 (default: 프로젝트 함수 수의 5%%)")
+                        help="Number of candidate functions to query per round (default: 5%% of project functions)")
     parser.add_argument("--baseline-path", type=Path, default=None,
-                        help="pyrefly baseline 파일 경로. 지정 시 annotation 후 새 에러 검증/revert")
+                        help="Pyrefly baseline file path; when set, reverts annotations introducing new errors")
     parser.add_argument("--verbose", action="store_true",
-                        help="단계별 타이밍 로그 출력")
+                        help="Print per-stage timing and diagnostic logs")
     parser.add_argument("--llm-hints", dest="llm_hints", action="store_true", default=True,
-                        help="backward inference 힌트를 LLM 프롬프트에 포함 (기본: 활성)")
+                        help="Include static backward-inference hints in LLM prompts (default: enabled)")
     parser.add_argument("--no-llm-hints", dest="llm_hints", action="store_false",
-                        help="hint_only backward inference 힌트를 LLM 프롬프트에서 제외")
+                        help="Exclude hint-only backward-inference hints from LLM prompts")
     parser.add_argument("--no-return-inference", action="store_true",
-                        help="return 문 분석 기반 return type 정적 추론 비활성화")
+                        help="Disable static return-type inference from return statements")
     parser.add_argument("--type-check-fix", action="store_true",
-                        help="수렴 후 bad-argument-type 에러 LLM 수정 단계 활성화 (기본: 비활성)")
+                        help="Enable post-convergence LLM repair for bad-argument-type errors (default: disabled)")
     parser.add_argument("--no-llm-typecheck-revert", action="store_true",
-                        help="LLM annotation 직후 pyrefly 새 에러 검증/revert 비활성화")
+                        help="Disable immediate Pyrefly error check/revert after each LLM annotation")
     parser.add_argument("--no-static-filling", action="store_true",
                         help="Keep shadow static evidence/hints, but only the LLM fills output annotations")
     parser.add_argument("--no-context-compression", action="store_true",
@@ -9490,10 +9510,26 @@ def main() -> None:
     if args.pure_callee_first_llm and args.callee_first_llm:
         parser.error("--pure-callee-first-llm and --callee-first-llm are mutually exclusive")
 
+    global API_BASE, API_KEY, API_KEY_TARGET_ENV
+    need_llm_key = not (args.dry_run or args.static_only or args.static_only_pyrefly)
+    try:
+        llm_cfg = resolve_llm_config(
+            args.model,
+            api_base=args.api_base,
+            api_key_env=args.api_key_env,
+            require_api_key=need_llm_key,
+        )
+    except RuntimeError as exc:
+        parser.error(str(exc))
+    API_BASE = llm_cfg.api_base
+    API_KEY = llm_cfg.api_key
+    API_KEY_TARGET_ENV = llm_cfg.target_env_var
+
     runner = TypeInferenceRunner(
         proj_root=args.project,
         use_backward_inference=not args.no_backward_inference,
         use_pyrefly=not args.no_pyrefly,
+        static_only=args.static_only,
         static_only_pyrefly=args.static_only_pyrefly,
         pyrefly_params_llm=args.pyrefly_params_llm,
         callee_first_llm=args.callee_first_llm,
