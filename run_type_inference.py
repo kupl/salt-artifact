@@ -5671,11 +5671,7 @@ def run_aider(
     func_name: str,
     static_hints: str,
     model: str = AIDER_MODEL,
-    model_metadata_file: str | None = None,
     model_settings_file: str | None = None,
-    reasoning_effort: str | None = None,
-    thinking_tokens: int | None = None,
-    check_model_accepts_settings: bool = True,
     log_file=None,
     timeout: int = 300,
     edit_format: str = "type-annotation",
@@ -5734,24 +5730,12 @@ def run_aider(
         )
 
     def _append_aider_model_options(cmd: list[str]) -> None:
-        if model_metadata_file:
-            meta_path = Path(model_metadata_file)
-            if not meta_path.is_absolute():
-                meta_path = proj_root / model_metadata_file
-            if meta_path.exists():
-                cmd += ["--model-metadata-file", str(meta_path)]
         if model_settings_file:
             settings_path = Path(model_settings_file)
             if not settings_path.is_absolute():
                 settings_path = proj_root / model_settings_file
             if settings_path.exists():
                 cmd += ["--model-settings-file", str(settings_path)]
-        if reasoning_effort:
-            cmd += ["--reasoning-effort", reasoning_effort]
-        if thinking_tokens is not None:
-            cmd += ["--thinking-tokens", str(thinking_tokens)]
-        if not check_model_accepts_settings:
-            cmd += ["--no-check-model-accepts-settings"]
         if aider_verbose:
             cmd += ["--verbose"]
 
@@ -5961,11 +5945,7 @@ class TypeInferenceRunner:
         use_backward_inference: bool = True,
         use_pyrefly: bool = True,
         model: str = AIDER_MODEL,
-        model_metadata_file: str | None = str(Path.home() / "model_metadata.json"),
         model_settings_file: str | None = None,
-        reasoning_effort: str | None = None,
-        thinking_tokens: int | None = None,
-        check_model_accepts_settings: bool = True,
         aider_map_tokens: int = 16384,
         log_dir: Path | None = None,
         dry_run: bool = False,
@@ -5992,11 +5972,7 @@ class TypeInferenceRunner:
         self.use_backward_inference = use_backward_inference
         self.use_pyrefly = use_pyrefly
         self.model = model
-        self.model_metadata_file = model_metadata_file
         self.model_settings_file = model_settings_file
-        self.reasoning_effort = reasoning_effort
-        self.thinking_tokens = thinking_tokens
-        self.check_model_accepts_settings = check_model_accepts_settings
         self.aider_map_tokens = aider_map_tokens
         self.aider_prompt_prefix = aider_prompt_prefix
         self.target_rel_files = {str(Path(p).as_posix()) for p in target_rel_files} if target_rel_files else None
@@ -7982,11 +7958,7 @@ class TypeInferenceRunner:
                 func_name,
                 static_hints,
                 model=self.model,
-                model_metadata_file=self.model_metadata_file,
                 model_settings_file=self.model_settings_file,
-                reasoning_effort=self.reasoning_effort,
-                thinking_tokens=self.thinking_tokens,
-                check_model_accepts_settings=self.check_model_accepts_settings,
                 map_tokens=self.aider_map_tokens,
                 aider_verbose=self.verbose,
                 prompt_prefix=self.aider_prompt_prefix,
@@ -8142,16 +8114,6 @@ def main() -> None:
                         help="OpenAI-compatible server URL for local GPU servers or custom gateways (e.g., http://localhost:9000/v1; falls back to SALT_API_BASE)")
     parser.add_argument("--api-key-env", default=None,
                         help="Environment variable name holding the API key (overrides automatic provider lookup, e.g., OPENAI_API_KEY, CEREBRAS_API_KEY, or a custom var)")
-    parser.add_argument("--model-metadata-file", default="model_metadata.json",
-                        help="aider model metadata JSON file (relative to project root)")
-    parser.add_argument("--model-settings-file", default=None,
-                        help="aider model settings YAML file (relative to project root)")
-    parser.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default=None,
-                        help="aider reasoning effort to pass to reasoning models")
-    parser.add_argument("--thinking-tokens", type=int, default=None,
-                        help="aider thinking token budget for supported reasoning models")
-    parser.add_argument("--no-check-model-accepts-settings", action="store_true",
-                        help="Pass reasoning settings even if aider has no model metadata for them")
     parser.add_argument("--log-dir", type=Path, default=None,
                         help="Directory for aider logs")
     parser.add_argument("--dry-run", action="store_true",
@@ -8204,11 +8166,6 @@ def main() -> None:
         pyrefly_params_llm=args.pyrefly_params_llm,
         pure_callee_first_llm=args.pure_callee_first_llm,
         model=args.model,
-        model_metadata_file=args.model_metadata_file,
-        model_settings_file=args.model_settings_file,
-        reasoning_effort=args.reasoning_effort,
-        thinking_tokens=args.thinking_tokens,
-        check_model_accepts_settings=not args.no_check_model_accepts_settings,
         log_dir=args.log_dir,
         dry_run=args.dry_run,
         backward_workers=args.backward_workers,

@@ -269,9 +269,6 @@ def process_project(
     aider_max_output_tokens: int | None = None,
     aider_map_tokens: int | None = None,
     frequency_penalty: float | None = None,
-    reasoning_effort: str | None = None,
-    thinking_tokens: int | None = None,
-    check_model_accepts_settings: bool = True,
     aider_prompt_prefix: str | None = None,
     src_suffix: str = "stripped",
 ) -> dict:
@@ -294,9 +291,6 @@ def process_project(
         model=AIDER_MODEL,
         model_settings_file=str(model_settings_file) if model_settings_file else None,
         **({"aider_map_tokens": aider_map_tokens} if aider_map_tokens is not None else {}),
-        reasoning_effort=reasoning_effort,
-        thinking_tokens=thinking_tokens,
-        check_model_accepts_settings=check_model_accepts_settings,
         aider_prompt_prefix=aider_prompt_prefix,
         log_dir=log_dir,
         dry_run=dry_run,
@@ -448,12 +442,6 @@ def main() -> None:
                         help="Override Aider --map-tokens budget")
     parser.add_argument("--frequency-penalty", type=float, default=None,
                         help="Frequency penalty passed via Aider extra_params.frequency_penalty")
-    parser.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default=None,
-                        help="Reasoning effort passed to Aider for supported models")
-    parser.add_argument("--thinking-tokens", type=int, default=None,
-                        help="Thinking token budget passed to Aider for supported models")
-    parser.add_argument("--no-check-model-accepts-settings", action="store_true",
-                        help="Forward reasoning settings even if Aider metadata does not declare support")
     args = parser.parse_args()
 
     global AIDER_MODEL, API_BASE, API_KEY_ENV
@@ -568,9 +556,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             args.aider_max_output_tokens,
             args.aider_map_tokens,
             args.frequency_penalty,
-            args.reasoning_effort,
-            args.thinking_tokens,
-            not args.no_check_model_accepts_settings,
             args.aider_prompt_prefix,
         )]
         progress: dict = {}
@@ -648,9 +633,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                 args.aider_max_output_tokens,
                 args.aider_map_tokens,
                 args.frequency_penalty,
-                args.reasoning_effort,
-                args.thinking_tokens,
-                not args.no_check_model_accepts_settings,
                 args.aider_prompt_prefix,
             ))
 
@@ -662,7 +644,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             progress_file.write_text(json.dumps(progress, indent=2))
 
     failures = 0
-    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, static_only, edit_fmt, use_ret_inf, ctx_mode, pyrefly_params_llm, pure_callee_first_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
+    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, static_only, edit_fmt, use_ret_inf, ctx_mode, pyrefly_params_llm, pure_callee_first_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, aider_prompt_prefix in pending:
         proj_name = project_path.name
         try:
             if args.pyrefly_only:
@@ -693,9 +675,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                     aider_max_output_tokens=aider_max_output_tokens,
                     aider_map_tokens=aider_map_tokens,
                     frequency_penalty=frequency_penalty,
-                    reasoning_effort=reasoning_effort,
-                    thinking_tokens=thinking_tokens,
-                    check_model_accepts_settings=check_model_accepts_settings,
                     aider_prompt_prefix=aider_prompt_prefix,
                     src_suffix=args.src_suffix,
                 )
