@@ -267,7 +267,6 @@ def process_project(
     use_type_check_fix: bool = False,
     llm_typecheck_revert: bool = True,
     pyrefly_params_llm: bool = False,
-    callee_first_llm: bool = False,
     pure_callee_first_llm: bool = False,
     direct_llm: bool = False,
     temperature: float | None = None,
@@ -317,7 +316,6 @@ def process_project(
         use_type_check_fix=use_type_check_fix,
         llm_typecheck_revert=llm_typecheck_revert,
         pyrefly_params_llm=pyrefly_params_llm,
-        callee_first_llm=callee_first_llm,
         pure_callee_first_llm=pure_callee_first_llm,
         direct_llm=direct_llm,
         direct_temperature=0.0 if temperature is None else temperature,
@@ -441,8 +439,6 @@ def main() -> None:
                         help="Alias for --pyrefly-only")
     parser.add_argument("--pyrefly-params-llm", action="store_true",
                         help="ForwardOnly ablation: raw Pyrefly parameter inference followed by LLM")
-    parser.add_argument("--callee-first-llm", action="store_true",
-                        help="Select LLM candidates by impact, breaking ties in callee-to-caller order")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
                         help="CalleeFirst ablation: select LLM candidates purely in callee-to-caller order")
     parser.add_argument("--direct-llm", action="store_true",
@@ -544,14 +540,7 @@ def main() -> None:
 def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation") -> None:
     output_root = (args.output_root.expanduser().resolve() if args.output_root else
                    PROJECT_ROOT / "cerebras" if args.model.startswith("cerebras") else PROJECT_ROOT)
-    if args.pure_callee_first_llm and args.callee_first_llm:
-        raise SystemExit("--pure-callee-first-llm and --callee-first-llm are mutually exclusive")
-    if args.pure_callee_first_llm:
-        order_suffix = "_pure_callee_first"
-    elif args.callee_first_llm:
-        order_suffix = "_callee_first"
-    else:
-        order_suffix = ""
+    order_suffix = "_pure_callee_first" if args.pure_callee_first_llm else ""
     src_suffix_label = "" if args.src_suffix == "stripped" else f"_{args.src_suffix}"
     # --aider-only / --static-only는 별도 work/log 디렉토리를 사용해 파이프라인 결과와 분리
     if args.aider_only:
@@ -617,7 +606,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             args.type_check_fix,
             not args.no_llm_typecheck_revert,
             args.pyrefly_params_llm,
-            args.callee_first_llm,
             args.pure_callee_first_llm,
             args.direct_llm,
             args.temperature,
@@ -706,7 +694,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                 args.type_check_fix,
                 not args.no_llm_typecheck_revert,
                 args.pyrefly_params_llm,
-                args.callee_first_llm,
                 args.pure_callee_first_llm,
                 args.direct_llm,
                 args.temperature,
@@ -727,7 +714,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             progress_file.write_text(json.dumps(progress, indent=2))
 
     failures = 0
-    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, llm_hints, static_only, edit_fmt, use_ret_inf, ctx_mode, type_check_fix, llm_typecheck_revert, pyrefly_params_llm, callee_first_llm, pure_callee_first_llm, direct_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
+    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, llm_hints, static_only, edit_fmt, use_ret_inf, ctx_mode, type_check_fix, llm_typecheck_revert, pyrefly_params_llm, pure_callee_first_llm, direct_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
         proj_name = project_path.name
         try:
             if args.pyrefly_only:
@@ -756,7 +743,6 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                     use_type_check_fix=type_check_fix,
                     llm_typecheck_revert=llm_typecheck_revert,
                     pyrefly_params_llm=pyrefly_params_llm,
-                    callee_first_llm=callee_first_llm,
                     pure_callee_first_llm=pure_callee_first_llm,
                     direct_llm=direct_llm,
                     temperature=temperature,

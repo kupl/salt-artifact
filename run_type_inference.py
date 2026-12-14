@@ -6816,9 +6816,7 @@ class TypeInferenceRunner:
         skip_backward_params: bool = False,
         static_only_pyrefly: bool = False,
         pyrefly_params_llm: bool = False,
-        callee_first_llm: bool = False,
         pure_callee_first_llm: bool = False,
-        impact_tie_callee_first: bool = False,
         edit_format: str = "type-annotation",
         use_return_inference: bool = True,
         context_mode: str = "full",
@@ -6851,9 +6849,7 @@ class TypeInferenceRunner:
         self.use_llm_hints = use_llm_hints
         self.static_only_pyrefly = static_only_pyrefly
         self.pyrefly_params_llm = pyrefly_params_llm
-        self.callee_first_llm = callee_first_llm
         self.pure_callee_first_llm = pure_callee_first_llm
-        self.impact_tie_callee_first = impact_tie_callee_first
         self.raw_pyrefly_static = static_only_pyrefly or pyrefly_params_llm
         if static_only_pyrefly:
             static_only = True
@@ -8788,8 +8784,6 @@ class TypeInferenceRunner:
             all_candidates = pipeline.select_in_order()
         elif self.pure_callee_first_llm:
             all_candidates = pipeline.select_pure_callee_first(top_k=None)
-        elif self.callee_first_llm:
-            all_candidates = pipeline.select_impact_callee_first(top_k=None)
         else:
             richness_top_n = (
                 max(self.llm_top_k * 4, 64)
@@ -8801,7 +8795,6 @@ class TypeInferenceRunner:
                 top_k=None,
                 cached_hints=self._last_backward_hints,
                 richness_top_n=richness_top_n,
-                impact_tie_callee_first=self.impact_tie_callee_first,
             )
         candidate_select_elapsed = time.perf_counter() - candidate_select_t0
         all_candidates = self._filter_target_scores(all_candidates)
@@ -9166,12 +9159,8 @@ def main() -> None:
                         help="Run only raw pyrefly infer and stop; disables backward/static return inference and LLM")
     parser.add_argument("--pyrefly-params-llm", action="store_true",
                         help="Run raw pyrefly infer with parameter types, then continue with LLM; disables backward/static return inference")
-    parser.add_argument("--callee-first-llm", action="store_true",
-                        help="Select LLM candidates by impact, then callee-to-caller order, without richness")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
                         help="Select LLM candidates only in callee-to-caller order, without impact or richness")
-    parser.add_argument("--impact-tie-callee-first", action="store_true",
-                        help="When impact scores tie, rank LLM candidates in callee-to-caller order before richness")
     parser.add_argument("--direct-llm", action="store_true",
                         help="Call the chat completion API directly instead of using aider")
     parser.add_argument("--context-mode", choices=["full", "filtered", "project-filtered"], default="full",
@@ -9229,8 +9218,6 @@ def main() -> None:
     if not args.project.exists():
         print(f"[!] Project not found: {args.project}")
         sys.exit(1)
-    if args.pure_callee_first_llm and args.callee_first_llm:
-        parser.error("--pure-callee-first-llm and --callee-first-llm are mutually exclusive")
 
     global API_BASE, API_KEY, API_KEY_TARGET_ENV
     need_llm_key = not (args.dry_run or args.static_only or args.static_only_pyrefly)
@@ -9254,9 +9241,7 @@ def main() -> None:
         static_only=args.static_only,
         static_only_pyrefly=args.static_only_pyrefly,
         pyrefly_params_llm=args.pyrefly_params_llm,
-        callee_first_llm=args.callee_first_llm,
         pure_callee_first_llm=args.pure_callee_first_llm,
-        impact_tie_callee_first=args.impact_tie_callee_first,
         model=args.model,
         model_metadata_file=args.model_metadata_file,
         model_settings_file=args.model_settings_file,

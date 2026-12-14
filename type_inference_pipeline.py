@@ -9122,7 +9122,6 @@ class TypeInferencePipeline:
         top_k: int | None = 1,
         cached_hints: dict[ProjectPath, list[BackwardInferenceResult]] | None = None,
         richness_top_n: int | None = None,
-        impact_tie_callee_first: bool = False,
     ) -> list[FunctionScore]:
         """cascade score 기준으로 LLM 후보 함수 선택 (동률 시 전파력으로 tie-break).
 
@@ -9163,18 +9162,8 @@ class TypeInferencePipeline:
                 -s.callee_reach,
             )
 
-        if impact_tie_callee_first:
-            callee_order = self._callee_first_order([s.path for s in scores])
-            callee_rank = {path: idx for idx, path in enumerate(callee_order)}
-            callee_rank_default = len(callee_rank)
-        else:
-            callee_rank = {}
-            callee_rank_default = 0
-
         def _full_key(s: FunctionScore) -> tuple:
-            # reverse=True 정렬이므로 작은 callee-first rank가 앞서도록 음수로 둔다.
-            callee_key = -callee_rank.get(s.path, callee_rank_default)
-            return (*_impact_key(s), callee_key, s.richness_score, s.annotated_score)
+            return (*_impact_key(s), s.richness_score, s.annotated_score)
 
         # impact가 primary이므로 전체 후보에 대해 비싼 richness/backward hint를
         # 계산할 필요가 없다. 먼저 impact만으로 정렬한 뒤 상위 window만 보강한다.
@@ -9193,48 +9182,11 @@ class TypeInferencePipeline:
             hint_scores = scores[:cutoff]
         self._fill_hints(hint_scores, cached_hints=cached_hints)
 
-        # 정렬: impact를 먼저 보고, 옵션이 켜지면 impact 동률 안에서 callee-first를
-        # richness보다 먼저 본다. annotated_score는 static hint가 없는데도 richness를
-        # 높이는 용도로 쓰지 않는다.
+        # 정렬: impact를 먼저 보고, 동률 시 richness/annotated_score로 tie-break한다.
         scores.sort(key=_full_key, reverse=True)
 
         selected = scores if top_k is None else scores[:top_k]
         return selected
-
-    def select_impact_callee_first(self, top_k: int | None = 1) -> list[FunctionScore]:
-        """Select candidates by impact, then callee-before-caller order, without richness."""
-        annotated_set: set[ProjectPath] = {
-            p for p in self._all_func_paths() if self._is_fully_annotated(p)
-        }
-        scores = [
-            self._score(p, annotated_set)
-            for p in self._all_func_paths()
-            if p not in annotated_set
-        ]
-        self._last_select_hint_stats = {
-            "window": 0,
-            "hits": 0,
-            "misses": 0,
-            "infer_time": 0.0,
-            "richness_time": 0.0,
-        }
-        if not scores:
-            return []
-
-        name_key = lambda path: (len(str(path)), str(path))
-        callee_order = self._callee_first_order(
-            [s.path for s in scores],
-            ready_key=name_key,
-            include_potential=True,
-        )
-        callee_rank = {path: idx for idx, path in enumerate(callee_order)}
-        missing_rank = len(callee_rank)
-
-        # Stable sorts: shortest names break ties, then callee-first order, then impact.
-        scores.sort(key=lambda s: name_key(s.path))
-        scores.sort(key=lambda s: callee_rank.get(s.path, missing_rank))
-        scores.sort(key=lambda s: s.cascade_count, reverse=True)
-        return scores if top_k is None else scores[:top_k]
 
     def select_in_order(self) -> list[FunctionScore]:
         """aider-only 모드용: callee를 caller보다 먼저 처리한다."""

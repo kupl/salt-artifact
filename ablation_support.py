@@ -70,9 +70,6 @@ class _FrozenPipeline:
     def select_pure_callee_first(self, *args, **kwargs):
         return self._select("select_pure_callee_first", *args, **kwargs)
 
-    def select_impact_callee_first(self, *args, **kwargs):
-        return self._select("select_impact_callee_first", *args, **kwargs)
-
 
 class AblationSupport:
     def __init__(self, runner, log_dir: Path | None):
