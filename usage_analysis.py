@@ -1060,10 +1060,6 @@ class ModuleAnalysis:
                     )
 
 
-# keep old name for compatibility
-ModuleAnlaysis = ModuleAnalysis
-
-
 class _VisitKind(enum.Enum):
     Root = enum.auto()
     Class = enum.auto()
