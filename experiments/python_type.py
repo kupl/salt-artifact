@@ -60,10 +60,6 @@ class PythonType:
             yield from arg.all_names()
 
     @staticmethod
-    def from_name(name: str) -> "PythonType":
-        return PythonType((name,))
-
-    @staticmethod
     def Any() -> "PythonType":
         return PythonType(("Any",))
 
