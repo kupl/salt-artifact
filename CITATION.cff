@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "SALT: Static Analysis-Guided LLM Type Annotation for Python"
+message: "If you use this software or artifact in your research, please cite the accompanying paper."
+type: software
+authors:
+  - family-names: Oh
+    given-names: Wonseok
+    affiliation: Korea University
+    email: wonseok_oh@korea.ac.kr
+  - family-names: Pradel
+    given-names: Michael
+    affiliation: CISPA Helmholtz Center for Information Security
+    email: michael@binaervarianz.de
+  - family-names: Oh
+    given-names: Hakjoo
+    affiliation: Korea University
+    email: hakjoo_oh@korea.ac.kr
+repository-code: "https://github.com/kupl/salt-artifact"
+doi: "10.5281/zenodo.23788803"
+license: MIT
+keywords:
+  - python
+  - type inference
+  - type annotation
+  - static analysis
+  - large language models
+preferred-citation:
+  type: article
+  title: "Prompt Less, Infer More: Static Analysis-Guided LLM Type Annotation for Python"
+  authors:
+    - family-names: Oh
+      given-names: Wonseok
+      affiliation: Korea University
+    - family-names: Pradel
+      given-names: Michael
+      affiliation: CISPA Helmholtz Center for Information Security
+    - family-names: Oh
+      given-names: Hakjoo
+      affiliation: Korea University
+  year: 2026
+  identifiers:
+    - type: other
+      value: "arXiv:2610.41617"
+    - type: doi
+      value: "10.5281/zenodo.23788803"
+  url: "https://arxiv.org/abs/2610.41617"
