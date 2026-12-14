@@ -2759,7 +2759,6 @@ def _strip_not_implemented_type(type_str: str) -> str:
 
 
 
-_IO_ANYSTR_PARTS: frozenset[str] = frozenset({"_io.BufferedReader", "_io.TextIOWrapper"})
 _IO_BUFFERED_READER_NAMES: frozenset[str] = frozenset({"BufferedReader", "_io.BufferedReader", "io.BufferedReader"})
 _IO_TEXT_WRAPPER_NAMES: frozenset[str] = frozenset({"TextIOWrapper", "_io.TextIOWrapper", "io.TextIOWrapper"})
 
