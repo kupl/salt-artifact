@@ -738,16 +738,6 @@ class UsageAnalysis:
     user2used: dict[ProjectPath, list[ProjectUsage]]
     used2user: dict[ProjectPath, list[ProjectUsage]]
 
-    def get_var(self, path: ProjectPath) -> PythonVariable:
-        v = self.path2elem[path]
-        assert isinstance(v, PythonVariable)
-        return v
-
-    def get_func(self, path: ProjectPath) -> PythonFunction:
-        v = self.path2elem[path]
-        assert isinstance(v, PythonFunction)
-        return v
-
     def __init__(
         self,
         project: PythonProject,
