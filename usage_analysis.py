@@ -119,20 +119,6 @@ def show_expr(expr: cst.CSTNode, quoted: bool = True) -> str:
 
 
 # ---------------------------------------------------------------------------
-# AnnotCat (extracted from type_env.py, no pyrsistent needed)
-# ---------------------------------------------------------------------------
-
-
-@enum.unique
-class AnnotCat(enum.Enum):
-    FuncArg = enum.auto()
-    FuncReturn = enum.auto()
-    ClassAtribute = enum.auto()
-    GlobalVar = enum.auto()
-    LocalVar = enum.auto()
-
-
-# ---------------------------------------------------------------------------
 # Everything below is ported from static_analysis.py
 # ---------------------------------------------------------------------------
 
@@ -317,11 +303,6 @@ class VariableSignature:
     def n_annots(self) -> int:
         return 1
 
-    def get_annotated(self):
-        if self.annot is not None:
-            cat = AnnotCat.ClassAtribute if self.in_class else AnnotCat.GlobalVar
-            yield cat, self.annot
-
     def updated(self, other: "VariableSignature") -> "VariableSignature":
         if other.annot is not None:
             return VariableSignature(other.annot, self.in_class)
@@ -361,13 +342,6 @@ class FunctionSignature:
 
     def n_annots(self) -> int:
         return len(self.params) + 1
-
-    def get_annotated(self) -> Generator[tuple[AnnotCat, cst.Annotation], None, None]:
-        for a in self.params.values():
-            if a is not None:
-                yield AnnotCat.FuncArg, a
-        if self.returns is not None:
-            yield AnnotCat.FuncReturn, self.returns
 
     def updated(self, other: "FunctionSignature") -> "FunctionSignature":
         params = copy.deepcopy(self.params)
