@@ -354,12 +354,6 @@ class FunctionSignature:
         func.params.visit(extractor)
         return FunctionSignature(extractor.annots, func.returns, in_class)
 
-    def apply(self, func: cst.FunctionDef) -> cst.FunctionDef:
-        applier = FunctionSignature._ParamsApplier(self)
-        new_params = func.params.visit(applier)
-        assert isinstance(new_params, cst.Parameters)
-        return func.with_changes(params=new_params, returns=self.returns)
-
     class _ParamsExtractor(cst.CSTVisitor):
         def __init__(self) -> None:
             self.annots: dict[str, cst.Annotation | None] = {}
@@ -368,21 +362,6 @@ class FunctionSignature:
             if node.name.value not in ("self", "cls"):
                 self.annots[node.name.value] = node.annotation
             return False
-
-    class _ParamsApplier(cst.CSTTransformer):
-        def __init__(self, func_signature: "FunctionSignature") -> None:
-            self.params = func_signature.params
-
-        def visit_Param(self, node) -> bool:
-            return False
-
-        def leave_Param(self, node, updated: "cst.Param") -> Param:
-            if updated.name.value == "self":
-                return updated
-            pname = updated.name.value
-            if pname not in self.params:
-                raise LookupError(f"param {pname} not in {self.params.keys()}")
-            return updated.with_changes(annotation=self.params[pname])
 
 
 ElemSignature = VariableSignature | FunctionSignature
