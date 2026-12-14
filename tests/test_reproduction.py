@@ -105,3 +105,44 @@ def test_inference_exception_is_not_marked_success(tmp_path, monkeypatch):
     with pytest.raises(RuntimeError, match="inference failed"):
         experiment.process_project(tmp_path, tmp_path / "logs", False, False, True, None, 1)
     assert closed == [True]
+
+
+def test_static_run_and_dry_run_under_dot_directory_parent(tmp_path):
+    """Regression: parent dot-directories must not hide project .py files, and --dry-run must not crash."""
+    hidden_root = tmp_path / ".hidden_workspace"
+    data = hidden_root / "data"
+    original = data / "toy/original_repo"
+    stripped = data / "toy/repo_stripped"
+    original.mkdir(parents=True)
+    stripped.mkdir()
+    (original / "sample.py").write_text(
+        "def callee(x: str) -> str:\n    return x\n\ndef caller(y: str) -> str:\n    return callee(y)\n"
+    )
+    (stripped / "sample.py").write_text(
+        "def callee(x: str) -> str:\n    return x\n\ndef caller(y):\n    return callee(y)\n"
+    )
+    (data / "split.json").write_text(json.dumps({"test1": ["toy"]}))
+    env = dict(
+        os.environ,
+        TYPYBENCH_ROOT=str(data),
+        PATH=str(Path(sys.executable).parent) + os.pathsep + os.environ["PATH"],
+    )
+
+    static_out = hidden_root / "static_out"
+    run("experiments/my_experiment_pipeline.py", "--model", "cerebras-gpt", "--static-only",
+        "--projects", "toy", "--output-root", static_out, env=env)
+    work = static_out / "processed_typybench_pipeline_static_run1"
+    inferred = (work / "toy/sample.py").read_text()
+    assert "def caller(y: str)" in inferred
+
+    dry_out = hidden_root / "dry_out"
+    run("experiments/my_experiment_pipeline.py", "--model", "cerebras-gpt", "--dry-run",
+        "--projects", "toy", "--output-root", dry_out, env=env)
+    progress = json.loads((dry_out / "logs/typybench_pipeline_cerebras-gpt_run1/progress.json").read_text())
+    assert progress["toy"]["status"] == "dry_run" and progress["toy"]["llm_calls"] == 0
+
+
+def test_kick_the_tires_script_passes(tmp_path):
+    result = run(ROOT / "scripts/kick_the_tires.py", "--skip-artifacts", "--output-root", tmp_path / "ktt")
+    assert "[OK] Kick-the-Tires passed" in result.stdout
+    assert "100.00%" in result.stdout
