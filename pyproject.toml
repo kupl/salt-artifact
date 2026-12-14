@@ -24,7 +24,7 @@ dev = [
 ]
 
 [tool.setuptools]
-py-modules = ["type_inference_pipeline", "usage_analysis", "run_type_inference", "ablation_support"]
+py-modules = ["type_inference_pipeline", "usage_analysis", "run_type_inference", "ablation_support", "llm_config"]
 
 [tool.setuptools.packages.find]
 include = ["experiments", "experiments.ablations"]
