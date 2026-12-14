@@ -6133,10 +6133,6 @@ class BackwardInferenceEngine:
                 result[attr] = _annot_to_str(sig.annot)
         return result
 
-    def _class_attr_types(self, cls_path: "ProjectPath") -> dict[str, str]:
-        """하위 호환: _dataclass_attr_types 위임."""
-        return self._dataclass_attr_types(cls_path)
-
     @staticmethod
     def _assigned_names_in_simple_block(block: cst.IndentedBlock) -> set[str] | None:
         names: set[str] = set()
