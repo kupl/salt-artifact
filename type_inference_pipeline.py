@@ -9566,46 +9566,6 @@ class TypeInferencePipeline:
                 s.annotated_score = self._compute_annotated_score(s)
                 stats["richness_time"] = float(stats["richness_time"]) + (_time.perf_counter() - t0)
 
-    def _collect_reachable_callers(self, start: ProjectPath) -> set[ProjectPath]:
-        """start를 호출하는 방향으로 전파 가능한 함수 집합(전이 closure)."""
-        seen: set[ProjectPath] = set()
-        queue = [start]
-
-        while queue:
-            cur = queue.pop()
-            for usage in self.ua.used2user.get(cur, []):
-                if not usage.is_certain:
-                    continue
-                caller = usage.user
-                if caller == start or caller in seen:
-                    continue
-                if self._get_func(caller) is None:
-                    continue
-                seen.add(caller)
-                queue.append(caller)
-
-        return seen
-
-    def _collect_reachable_callees(self, start: ProjectPath) -> set[ProjectPath]:
-        """start가 호출하는 방향으로 전파 가능한 함수 집합(전이 closure)."""
-        seen: set[ProjectPath] = set()
-        queue = [start]
-
-        while queue:
-            cur = queue.pop()
-            for usage in self.ua.user2used.get(cur, []):
-                if not usage.is_certain:
-                    continue
-                callee = usage.used
-                if callee == start or callee in seen:
-                    continue
-                if self._get_func(callee) is None:
-                    continue
-                seen.add(callee)
-                queue.append(callee)
-
-        return seen
-
     def _is_fully_annotated(self, path: ProjectPath) -> bool:
         """params + return 모두 annotated된 함수인지 확인."""
         func = self._get_func(path)
