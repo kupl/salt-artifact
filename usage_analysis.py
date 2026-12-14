@@ -23,22 +23,17 @@ from libcst._nodes.expression import Annotation
 import copy
 import ast
 import enum
-from abc import ABC
-from collections import defaultdict
 from dataclasses import dataclass, field
 from functools import cache, cached_property, lru_cache
 from pathlib import Path
 from typing import (
-    Any,
     Callable,
     Collection,
     Generator,
-    Generic,
     Iterable,
     Mapping,
     NamedTuple,
     Optional,
-    Sequence,
     TypeVar,
     cast,
 )
