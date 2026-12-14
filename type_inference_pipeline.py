@@ -117,44 +117,6 @@ def _replace_self_type_with_class(type_str: str, class_name: str) -> str:
     return " | ".join(dict.fromkeys(replaced))
 
 
-def _literal_type(expr: cst.BaseExpression) -> str | None:
-    """CST 리터럴 / 단순 생성자 호출에서 타입 문자열 추론.
-
-    annotation이 없는 self.attr = <expr> 패턴에서 사용한다.
-    원소 타입 없이 bare 컨테이너만 반환하므로, 반환 타입 추론보단
-    attr 존재 확인 / 파라미터 타입 추론 등 더 느슨한 용도에 적합하다.
-    """
-    if isinstance(expr, cst.List):
-        return "list"
-    if isinstance(expr, cst.Dict):
-        return "dict"
-    if isinstance(expr, cst.Set):
-        return "set"
-    if isinstance(expr, cst.Tuple):
-        return "tuple"
-    if isinstance(expr, (cst.SimpleString, cst.FormattedString, cst.ConcatenatedString)):
-        return "str"
-    if isinstance(expr, cst.Integer):
-        return "int"
-    if isinstance(expr, cst.Float):
-        return "float"
-    if isinstance(expr, cst.Name):
-        if expr.value in ("True", "False"):
-            return "bool"
-        if expr.value == "None":
-            return "None"
-    if isinstance(expr, cst.Call) and isinstance(expr.func, cst.Name):
-        name = expr.func.value
-        _BUILTINS = {"set": "set", "dict": "dict", "list": "list",
-                     "tuple": "tuple", "str": "str", "int": "int",
-                     "float": "float", "bool": "bool"}
-        if name in _BUILTINS:
-            return _BUILTINS[name]
-        if name and name[0].isupper():
-            return name  # 생성자 호출: Visitor() → "Visitor"
-    return None
-
-
 def _is_stub_smalls(smalls: Sequence[BaseSmallStatement]) -> bool:
     """pass/ellipsis/docstring/raise NotImplementedError 로만 이뤄진 small statement 시퀀스인지 확인."""
     for small in smalls:
