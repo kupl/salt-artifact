@@ -3009,16 +3009,11 @@ class _NoneCheckCollector(cst.CSTVisitor):
 
     explicit_none_checked: `x is None` / `x is not None` — 명시적 None 비교.
     truthy_none_checked:   `if x:` / `if not x:` — truthy 검사 (empty string check일 수 있음).
-    none_checked:          두 집합의 합집합 (하위 호환).
     """
 
     def __init__(self) -> None:
         self.explicit_none_checked: list[str] = []  # x is None / x is not None
         self.truthy_none_checked: list[str] = []    # if x: / if not x:
-
-    @property
-    def none_checked(self) -> list[str]:
-        return self.explicit_none_checked + self.truthy_none_checked
 
     def visit_If(self, node: cst.If) -> bool:
         explicit, truthy = self._extract_none_checked_var(node.test)
