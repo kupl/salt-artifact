@@ -123,14 +123,6 @@ def show_expr(expr: cst.CSTNode, quoted: bool = True) -> str:
 # ---------------------------------------------------------------------------
 
 
-def remove_imports(
-    m: cst.Module,
-) -> tuple[cst.Module, list[cst.Import | cst.ImportFrom]]:
-    remover = ImportsRemover()
-    m = m.visit(remover)
-    return m, list(remover.import_stmts)
-
-
 def remove_comments(m: CNode) -> CNode:
     return cast(CNode, m.visit(CommentRemover()))
 
@@ -1379,22 +1371,6 @@ class CommentRemover(cst.CSTTransformer):
                 return True
             case _:
                 return False
-
-
-class ImportsRemover(cst.CSTTransformer):
-    def __init__(self) -> None:
-        self.import_stmts: set[cst.Import | cst.ImportFrom] = set()
-
-    def leave_Import(self, node: cst.Import, updated: cst.Import) -> RemovalSentinel:
-        self.import_stmts.add(updated)
-        return cst.RemoveFromParent()
-
-    def leave_ImportFrom(self, node: cst.ImportFrom, updated: cst.ImportFrom) -> RemovalSentinel:
-        self.import_stmts.add(updated)
-        return cst.RemoveFromParent()
-
-    def visit_FunctionDef(self, node) -> bool:
-        return False
 
 
 def guess_src_root(proj_root: Path) -> Path:
