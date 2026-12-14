@@ -879,25 +879,6 @@ class _StubReturnAnnotationCollector(cst.CSTVisitor):
         return True
 
 
-def snapshot_stub_return_annotations(
-    proj_root: Path,
-    files: Iterable[Path] | None = None,
-) -> dict[Path, set[tuple[str, str]]]:
-    """pyrefly 실행 전, return annotation이 있는 stub 함수 스냅샷."""
-    result: dict[Path, set[tuple[str, str]]] = {}
-    for py_file in _iter_project_py_files(proj_root, files):
-        try:
-            src = py_file.read_text(encoding="utf-8")
-            module = cst.parse_module(src)
-            collector = _StubReturnAnnotationCollector()
-            module.visit(collector)
-            if collector.found:
-                result[py_file] = collector.found
-        except Exception:
-            pass
-    return result
-
-
 class _PyreflyPreSnapshotCollector(cst.CSTVisitor):
     """Collect pyrefly pre-snapshot data in one CST traversal."""
 
