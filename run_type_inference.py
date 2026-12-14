@@ -879,33 +879,6 @@ class _StubReturnAnnotationCollector(cst.CSTVisitor):
         return True
 
 
-def snapshot_funcs_with_return_annotations(
-    proj_root: Path,
-    files: Iterable[Path] | None = None,
-) -> dict[Path, set[str]]:
-    """pyrefly 실행 전, return annotation이 있는 모든 함수 이름 스냅샷 (stub 여부 무관).
-
-    strip_complex_return_types의 보호 목록으로 사용: LLM이 이미 쓴 복잡한 return
-    annotation이 pyrefly 이후 strip_complex_return_types에 의해 제거되는 것을 막는다.
-    """
-    result: dict[Path, set[str]] = {}
-    for py_file in _iter_project_py_files(proj_root, files):
-        try:
-            src = py_file.read_text(encoding="utf-8")
-            tree = _ast_mod.parse(src)
-            funcs_with_ret = {
-                node.name
-                for node in _ast_mod.walk(tree)
-                if isinstance(node, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef))
-                and node.returns is not None
-            }
-            if funcs_with_ret:
-                result[py_file.resolve()] = funcs_with_ret
-        except Exception:
-            pass
-    return result
-
-
 def snapshot_stub_return_annotations(
     proj_root: Path,
     files: Iterable[Path] | None = None,
