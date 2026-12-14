@@ -946,35 +946,6 @@ class UsageAnalysis:
             case QualifiedNameSource.LOCAL:
                 yield from resolve_local_usages(qname.name)
 
-    def assert_usages(self, caller: str, *callees: tuple[str, bool]) -> None:
-        caller_p = ProjectPath.from_str(caller)
-        expect = set()
-        for callee, certain in callees:
-            callee_p = ProjectPath.from_str(callee)
-            expect.add((callee_p, certain))
-
-        actual = {(u.used, u.is_certain) for u in self.user2used.get(caller_p, list())}
-
-        try:
-            assert_eq(actual, expect)
-        except Exception:
-            usages = self.mod2analysis[caller_p.module].compute_module_usages()
-            usages = groupby(usages, lambda x: x[0]).get(caller_p, [])
-            print("Raw callees:")
-            for u in usages:
-                print("\t", u[2])
-            raise
-
-    def get_stats(self) -> dict:
-        usages = self.all_usages
-        n_certain = sum(1 for u in usages if u.is_certain)
-        n_potential = len(usages) - n_certain
-        return {
-            "n_usages": len(usages),
-            "n_certain": n_certain,
-            "n_potential": n_potential,
-        }
-
 
 def _resolve_lazy(mapping: dict) -> dict:
     """libcst >=1.x returns LazyValue for some QualifiedNameProvider entries.
