@@ -231,11 +231,6 @@ _DEBUG_INFER: bool = False  # True로 설정하면 infer() 각 단계 타이밍 
 # Sentinel stored in _vars when a variable is assigned but the type is unknown.
 # This distinguishes "was never assigned" from "was assigned to something we can't resolve",
 # so that if-branch merges don't let the pre-if value survive incorrectly.
-# callsite 인자 타입으로 사용하기엔 너무 vague한 bare 컨테이너 타입들.
-# list, dict 등 타입 인자 없는 리터럴([], {})에서 나오며 union을 오염시킴.
-_BARE_CONTAINERS: frozenset[str] = frozenset({
-    "list", "tuple", "set", "dict", "frozenset",
-})
 
 _STATIC_EXCLUDED_PARAM_NAMES: frozenset[str] = frozenset({"node", "leaf"})
 
