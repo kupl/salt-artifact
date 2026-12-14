@@ -365,35 +365,6 @@ class FunctionSignature:
 
 
 ElemSignature = VariableSignature | FunctionSignature
-SignatureMap = dict[ProjectPath, ElemSignature]
-
-
-def reorder_signature_map(
-    pred_map: SignatureMap, label_map: SignatureMap
-) -> SignatureMap:
-    new_sigmap: SignatureMap = {}
-    for path in label_map:
-        match pred_map.get(path), label_map.get(path):
-            case FunctionSignature(params=pred_params) as pred_sig, FunctionSignature(
-                params=label_params
-            ):
-                new_params = {
-                    p: pred_params[p] for p in label_params if p in pred_params
-                }
-                for p in pred_params:
-                    if p not in new_params:
-                        new_params[p] = pred_params[p]
-                new_sigmap[path] = FunctionSignature(
-                    new_params, pred_sig.returns, pred_sig.in_class
-                )
-            case _:
-                pass
-
-    for path in pred_map:
-        if path not in new_sigmap:
-            new_sigmap[path] = pred_map[path]
-
-    return new_sigmap
 
 
 @dataclass
