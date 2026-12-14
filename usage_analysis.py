@@ -1340,22 +1340,6 @@ def is_access_chain(node: cst.CSTNode) -> bool:
             return False
 
 
-def as_access_chain(node: cst.CSTNode) -> list[str] | None:
-    result: list[str] = []
-    while True:
-        match node:
-            case cst.Attribute(lhs, cst.Name(value=n)):
-                result.append(n)
-                node = lhs
-            case cst.Name(value=n):
-                result.append(n)
-                break
-            case _:
-                return None
-    result.reverse()
-    return result
-
-
 def stub_from_module(
     m: cst.Module, lightweight: bool=True, rm_comments: bool=True, rm_imports: bool=True
 ) -> cst.Module:
