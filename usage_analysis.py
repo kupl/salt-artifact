@@ -1336,21 +1336,6 @@ def is_access_chain(node: cst.CSTNode) -> bool:
             return False
 
 
-def stub_from_module(
-    m: cst.Module, lightweight: bool=True, rm_comments: bool=True, rm_imports: bool=True
-) -> cst.Module:
-    if rm_comments:
-        m = remove_comments(m)
-    if rm_imports:
-        m, _ = remove_imports(m)
-    if lightweight:
-        m = m.visit(LightStubGenerator())
-    else:
-        m = m.visit(StubGenerator())
-    m = remove_empty_lines(m)
-    return m
-
-
 @dataclass
 class ClassNamespace:
     all_elems: set[str] = field(default_factory=set)
