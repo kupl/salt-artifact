@@ -1342,68 +1342,6 @@ class ClassNamespace:
     declared_elems: set[str] = field(default_factory=set)
 
 
-class LightStubGenerator(cst.CSTTransformer):
-    OMIT = cst.SimpleStatementLine([cst.Expr(cst.Ellipsis())])
-
-    def __init__(self) -> None:
-        self.nest_level = 0
-
-    def visit_ClassDef(self, node: cst.ClassDef) -> None:
-        self.nest_level += 1
-
-    def leave_ClassDef(self, node, updated: cst.ClassDef) -> ClassDef:
-        self.nest_level -= 1
-        return updated.with_changes(body=cst.IndentedBlock([self.OMIT]))
-
-    def visit_FunctionDef(self, node) -> None:
-        self.nest_level += 1
-
-    def leave_FunctionDef(self, node, updated: cst.FunctionDef) -> RemovalSentinel:
-        self.nest_level -= 1
-        return cst.RemoveFromParent()
-
-    def leave_Annotation(self, node, updated: cst.Annotation) -> Annotation:
-        return updated.with_changes(annotation=cst.Ellipsis())
-
-    def leave_AnnAssign(self, node, updated: cst.AnnAssign) -> RemovalSentinel:
-        return cst.RemoveFromParent()
-
-    def leave_Assign(self, node, updated: cst.Assign) -> Assign | RemovalSentinel:
-        match updated:
-            case cst.Assign(targets=targets, value=rhs) if self.nest_level == 0:
-                if all(map(is_type_lhs, targets)) and is_type_rhs(rhs):
-                    return updated
-        return cst.RemoveFromParent()
-
-    def leave_Decorator(self, node, updated: cst.Decorator) -> Decorator:
-        match updated.decorator:
-            case cst.Call(func=f):
-                new_call = cst.Call(f, [cst.Arg(cst.Ellipsis())])
-                updated = updated.with_changes(decorator=new_call)
-        return updated
-
-
-def is_type_lhs(target: cst.AssignTarget) -> bool:
-    return isinstance(target.target, cst.Name)
-
-
-_TypeDeclareRHS = {"TypeVar", "NamedTuple", "namedtuple"}
-
-
-def is_type_rhs(expr: cst.BaseExpression) -> bool:
-    match expr:
-        case _ if is_access_chain(expr):
-            return True
-        case cst.Subscript(value=value):
-            return is_access_chain(value)
-        case cst.Call(
-            func=cst.Name(value=name) | cst.Attribute(attr=cst.Name(value=name))
-        ) if name in _TypeDeclareRHS:
-            return True
-        case _:
-            return False
-
-
 def mask_assign_type(node: cst.AnnAssign) -> cst.Assign | cst.AnnAssign:
     if node.value is not None:
         return cst.Assign([cst.AssignTarget(node.target)], node.value)
