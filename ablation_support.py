@@ -18,7 +18,7 @@ from pathlib import Path
 import libcst as cst
 
 from type_inference_pipeline import BackwardInferenceResult, TypeInferencePipeline
-from usage_analysis import FunctionSignature, PythonFunction, UsageAnalysis
+from usage_analysis import PythonFunction, UsageAnalysis
 
 
 _COPY_IGNORE = shutil.ignore_patterns(
