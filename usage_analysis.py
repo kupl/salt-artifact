@@ -153,10 +153,6 @@ def remove_empty_lines(m: CNode) -> CNode:
     return cast(CNode, m.visit(EmptyLineRemove()))
 
 
-def remove_types(m: CNode, type_mask: str="...") -> CNode:
-    return cast(CNode, m.visit(AnnotRemover(type_mask)))
-
-
 def mask_types(m: CNode, type_mask=SpecialNames.TypeMask) -> CNode:
     class AnnotMasker(cst.CSTTransformer):
         def leave_Annotation(self, node, updated: cst.Annotation) -> Annotation:
@@ -1562,22 +1558,6 @@ class ImportsRemover(cst.CSTTransformer):
 
     def visit_FunctionDef(self, node) -> bool:
         return False
-
-
-class AnnotRemover(cst.CSTTransformer):
-    def __init__(self, type_mask: str = "...") -> None:
-        super().__init__()
-        self.type_mask = cst.Ellipsis() if type_mask == "..." else cst.Name(type_mask)
-
-    def leave_FunctionDef(self, node, updated: cst.FunctionDef) -> cst.FunctionDef:
-        return updated.with_changes(returns=None)
-
-    def leave_Param(self, node, updated: cst.Param) -> cst.Param:
-        return updated.with_changes(annotation=None)
-
-    def leave_AnnAssign(self, node, updated: cst.AnnAssign) -> AnnAssign | Assign:
-        updated = updated.with_changes(annotation=cst.Annotation(self.type_mask))
-        return mask_assign_type(updated)
 
 
 def guess_src_root(proj_root: Path) -> Path:
