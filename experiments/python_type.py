@@ -45,9 +45,6 @@ class PythonType:
     def is_any(self) -> bool:
         return self.head_name() == "Any"
 
-    def is_none(self) -> bool:
-        return self.head_name() == "None"
-
     def is_union(self) -> bool:
         return self.head_name() in ("Union", "<|>")
 
