@@ -4542,42 +4542,6 @@ def _is_func_fully_annotated(tree: _ast_mod.Module, func_path: str) -> bool:
     return True
 
 
-def _func_sig_stub(
-    source_lines: list[str],
-    func_path: str,
-    tree: _ast_mod.Module,
-) -> str | None:
-    """함수의 def 시그니처 줄(들)만 추출하고 바디를 ... 으로 치환.
-
-    multi-line 시그니처(파라미터가 여러 줄에 걸친 경우)도 처리한다.
-    """
-    parts = func_path.split(".", 1)
-    func_node: _ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef | None = None
-    if len(parts) == 2:
-        cls_name, method_name = parts
-        for node in _ast_mod.walk(tree):
-            if isinstance(node, _ast_mod.ClassDef) and node.name == cls_name:
-                for item in node.body:
-                    if isinstance(item, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef)) and item.name == method_name:
-                        func_node = item
-                        break
-    else:
-        for node in tree.body:
-            if isinstance(node, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef)) and node.name == parts[0]:
-                func_node = node
-                break
-    if func_node is None or not func_node.body:
-        return None
-    # 시그니처: 데코레이터(있으면)부터 body 첫 statement 직전 줄까지
-    sig_start = func_node.decorator_list[0].lineno if func_node.decorator_list else func_node.lineno
-    sig_end = func_node.body[0].lineno - 1
-    sig_lines = source_lines[sig_start - 1 : sig_end]
-    if not sig_lines:
-        return None
-    indent = len(sig_lines[0]) - len(sig_lines[0].lstrip())
-    return "".join(sig_lines).rstrip() + "\n" + " " * (indent + 4) + "..."
-
-
 def _get_func_self_attr_names(
     func_node: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef",
 ) -> set[str]:
