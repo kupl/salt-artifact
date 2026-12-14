@@ -255,8 +255,8 @@ def test_member_type_heuristic_keeps_single_external_callee_type() -> None:
 
     class Keyring:
         def get_password(self, name, username):
-            import keyring
-            return keyring.get_password(name, username)
+            import textwrap
+            return textwrap.indent(name, username)
     """
     result = _infer(src, "Keyring.get_password")
     assert result.get("username") == "str", f"got {result}"

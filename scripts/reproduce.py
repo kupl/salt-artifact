@@ -39,7 +39,11 @@ def commands(args):
         # Component runs save raw + normalized evaluations themselves.
         return [command]
     condition = args.variant if args.rq == "rq3" else args.system
-    output = args.output_root / args.rq / model / condition
+    output = (
+        args.output_root / args.rq / condition
+        if args.rq == "static"
+        else args.output_root / args.rq / model / condition
+    )
     infer = [python, "experiments/my_experiment_pipeline.py", "--model", model,
              "--projects", *projects, "--output-root", str(output),
              "--context-mode", "filtered", "--temperature", "1" if model == "cerebras-glm47" else "0",

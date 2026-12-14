@@ -45,6 +45,8 @@ def test_dataset_preparation_entrypoint_imports(tmp_path):
     (["rq3", "--variant", "forward_only"], ["--pyrefly-params-llm"]),
     (["rq3", "--variant", "callee_first"], ["--pure-callee-first-llm"]),
     (["rq3", "--variant", "no_context_compression"], ["--variants no_context_compression", "--aider-source-root"]),
+    (["static", "--system", "pyrefly"], ["--pyrefly-only", "--precision-only"]),
+    (["static", "--system", "salt"], ["--static-only", "--precision-only"]),
 ])
 def test_paper_command_plans_do_not_create_outputs(tmp_path, args, required):
     output = tmp_path / "not-created"
@@ -146,3 +148,25 @@ def test_kick_the_tires_script_passes(tmp_path):
     result = run(ROOT / "scripts/kick_the_tires.py", "--skip-artifacts", "--output-root", tmp_path / "ktt")
     assert "[OK] Kick-the-Tires passed" in result.stdout
     assert "100.00%" in result.stdout
+
+
+def test_pyrefly_infer_respects_project_search_path_under_hyphenated_parent(tmp_path):
+    """Regression: pyrefly infer must not walk up to an enclosing pyproject.toml and emit broken imports."""
+    import ast
+    import run_type_inference as rti
+
+    (tmp_path / "pyproject.toml").write_text('[project]\nname = "enclosing"\n')
+    proj = tmp_path / "runs" / "hyphen-dir" / "mypkg_repo"
+    pkg = proj / "mypkg"
+    pkg.mkdir(parents=True)
+    (pkg / "__init__.py").write_text("")
+    (pkg / "models.py").write_text("class Item:\n    pass\n")
+    (pkg / "service.py").write_text(
+        "from .models import Item\n\ndef make_item():\n    return Item()\n"
+    )
+
+    assert rti.run_pyrefly(proj, parameter_types=True)
+    inferred = (pkg / "service.py").read_text()
+    ast.parse(inferred)
+    assert "hyphen-dir" not in inferred
+    assert "-> Item:" in inferred

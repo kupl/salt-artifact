@@ -419,7 +419,7 @@ def get_fully_annotated_set(proj: PythonProject) -> set[ProjectPath]:
 def run_pyrefly(proj_root: Path, parameter_types: bool = True) -> bool:
     """pyrefly infer 실행. 성공 여부 반환."""
     src = guess_src_root(proj_root)
-    cmd = ["pyrefly", "infer"]
+    cmd = ["pyrefly", "infer", "--search-path", str(src)]
     if not parameter_types:
         cmd.append("--parameter-types=false")
     cmd.append(str(src))
