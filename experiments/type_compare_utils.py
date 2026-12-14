@@ -1,12 +1,11 @@
 """
-Shared type comparison utilities for evaluate_typybench.py and compare_aider_vs_pipeline.py.
+Shared type comparison utilities for evaluate_typybench.py and postprocess_type_aliases.py.
 
 Provides:
   - build_import_map(tree)    : ast.Module → alias → FQN map
   - resolve_type(s, alias_map): replace aliases with FQNs in a type string
   - normalize(t)              : canonical form for comparison (strips quotes,
                                 Optional/Union, typing. prefix, capitalised builtins)
-  - types_match(a, b)         : True if two type strings are semantically equal
 """
 
 from __future__ import annotations
@@ -177,74 +176,3 @@ def normalize(t: str | None) -> str | None:
     s = re.sub(r"\bSet\b",   "set",   s)
     s = _canonicalize_literal_args(s)
     return s
-
-
-_resolve_class_cache: dict[str, type | None] = {}
-
-# ctypes alias 해석에 사용할 모듈 목록 (단일 이름 폴백용)
-_CTYPES_MODULES = ("ctypes", "ctypes.wintypes")
-
-
-def _resolve_type_class(type_str: str) -> type | None:
-    """'module.Type' 또는 'Type' 문자열을 실제 class 객체로 해석. 실패 시 None."""
-    if type_str in _resolve_class_cache:
-        return _resolve_class_cache[type_str]
-    import importlib
-    result: type | None = None
-    parts = type_str.split(".")
-    # 점(.) 이 있는 경우: 마지막 부분이 클래스명, 앞이 모듈
-    if len(parts) >= 2:
-        for i in range(len(parts) - 1, 0, -1):
-            mod_name = ".".join(parts[:i])
-            attr_path = parts[i:]
-            for prefix in [mod_name, f"ctypes.{mod_name}"]:
-                try:
-                    mod = importlib.import_module(prefix)
-                    obj = mod
-                    for attr in attr_path:
-                        obj = getattr(obj, attr)
-                    if isinstance(obj, type):
-                        result = obj
-                        break
-                except Exception:
-                    continue
-            if result is not None:
-                break
-    else:
-        # 단일 이름: ctypes 관련 모듈에서 탐색
-        for mod_name in _CTYPES_MODULES:
-            try:
-                mod = importlib.import_module(mod_name)
-                obj = getattr(mod, type_str, None)
-                if isinstance(obj, type):
-                    result = obj
-                    break
-            except Exception:
-                continue
-    _resolve_class_cache[type_str] = result
-    return result
-
-
-def types_match(a: str | None, b: str | None) -> bool:
-    """Return ``True`` when *a* and *b* are semantically equal type strings.
-
-    Comparison is done after :func:`normalize`.  Union members are compared
-    as unordered sets, so ``int|str`` == ``str|int``.
-    ctypes type aliases (e.g. wintypes.HANDLE == c_void_p) are resolved via
-    importlib so that semantically identical types compare as equal.
-    """
-    na, nb = normalize(a), normalize(b)
-    if na == nb:
-        return True
-    if na and nb:
-        if set(na.split("|")) == set(nb.split("|")):
-            return True
-        # ctypes alias 해석: 양쪽을 실제 class로 resolve해서 동일 객체면 match
-        a_parts = na.split("|")
-        b_parts = nb.split("|")
-        if len(a_parts) == len(b_parts) == 1:
-            ca = _resolve_type_class(na)
-            cb = _resolve_type_class(nb)
-            if ca is not None and cb is not None and ca is cb:
-                return True
-    return False
