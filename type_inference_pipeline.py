@@ -595,19 +595,6 @@ def _split_union(s: str) -> list[str]:
     return [p for p in parts if p]
 
 
-def _single_after_strip_none(type_str: str) -> str | None:
-    """Union에서 None을 제거했을 때 단일 타입이면 반환, 아니면 None.
-
-    예) 'Sequence[str] | None' → 'Sequence[str]'
-        'str | None'           → 'str'
-        'str | bytes'          → None  (여전히 multi-type)
-        'str'                  → 'str'
-    """
-    parts = _split_union(type_str)
-    non_none = [p for p in parts if p.lower() != "none"]
-    return non_none[0] if len(non_none) == 1 else None
-
-
 def _isinstance_type_str(node: cst.BaseExpression) -> str | None:
     """isinstance의 두 번째 인자에서 타입 문자열 추출."""
     match node:
