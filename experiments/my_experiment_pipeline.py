@@ -461,8 +461,6 @@ def main() -> None:
                         help="Enable post-convergence LLM repair for bad-argument-type errors (default: disabled)")
     parser.add_argument("--no-llm-typecheck-revert", action="store_true",
                         help="Disable immediate Pyrefly error check/revert after LLM annotations")
-    parser.add_argument("--no-lca-collapse", action="store_true",
-                        help="Disable MRO-based LCA collapsing for isinstance unions (e.g., ast.Constant | ast.Delete -> ast.AST)")
     parser.add_argument("--no-strip-bad-sum", action="store_true",
                         help="Disable stripping erroneous -> int return annotations inferred by Pyrefly for sum()")
     parser.add_argument("--project-path", default=None, metavar="PATH",
@@ -505,12 +503,8 @@ def main() -> None:
     _proj_root = str(Path(__file__).parent.parent)
     if _proj_root not in _sys.path:
         _sys.path.insert(0, _proj_root)
-    import type_inference_pipeline as _tip
     import run_type_inference as _rti
-    _tip.USE_LCA_COLLAPSE = not args.no_lca_collapse
     _rti.STRIP_BAD_SUM_RETURNS = not args.no_strip_bad_sum
-    if not _tip.USE_LCA_COLLAPSE:
-        print("[*] LCA collapse disabled")
     if not _rti.STRIP_BAD_SUM_RETURNS:
         print("[*] strip_bad_sum_returns disabled")
 

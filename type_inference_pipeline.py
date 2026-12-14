@@ -221,11 +221,6 @@ def _split_generic_type(type_str: str) -> tuple[str, str] | None:
 
 
 # ---------------------------------------------------------------------------
-# Feature flags (my_experiment_pipeline.py에서 실행 전에 세팅 가능)
-# ---------------------------------------------------------------------------
-
-#: isinstance union을 MRO 기반 LCA로 축약 (ast.Constant | ast.Delete → ast.AST)
-USE_LCA_COLLAPSE: bool = True
 _DEBUG_INFER: bool = False  # True로 설정하면 infer() 각 단계 타이밍 출력
 
 # Sentinel stored in _vars when a variable is assigned but the type is unknown.
@@ -4875,8 +4870,7 @@ class BackwardInferenceEngine:
                             )
                     stripped.append(r)
                 rs = stripped
-            if USE_LCA_COLLAPSE:
-                rs = _apply_lca_to_results(rs)
+            rs = _apply_lca_to_results(rs)
             rs = [r for r in rs if not _is_static_excluded_param_name(r.param_name)]
             # richness_weight 태깅
             import dataclasses as _dc
