@@ -4124,11 +4124,6 @@ def _contains_unknown_or_never(type_str: str) -> bool:
     return bool(re.search(r'\b(?:Unknown|Never)\b', type_str))
 
 
-def _is_empty_container_bottom_type(type_str: str) -> bool:
-    s = _strip_type_quotes(type_str).strip()
-    return bool(re.match(r'^(?:list|dict|set|tuple)\[.*\bNever\b.*\]$', s))
-
-
 def _empty_container_bottom_to_bare(type_str: str) -> str | None:
     s = _strip_type_quotes(type_str).strip()
     m = re.match(r'^(list|dict|set|tuple)\[.*\bNever\b.*\]$', s)
