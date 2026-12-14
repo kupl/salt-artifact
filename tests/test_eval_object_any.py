@@ -44,10 +44,10 @@ def test_evaluate_treats_style_type_alias_as_style_or_str(tmp_path: Path) -> Non
         "rich.style.StyleType",
         {},
         {},
-        [],
-        expand_map,
-        short_map,
-        None,
+        reexport_sorted=[],
+        alias_expand_map=expand_map,
+        typevar_short_map=short_map,
+        self_class=None,
     ) == (True, True)
 
 
@@ -60,10 +60,10 @@ def test_evaluate_treats_annotated_alias_and_expanded_alias_as_equivalent() -> N
         "Union[dict[int, Any], dict[str, Any], None, set[int], set[str]]",
         {},
         {},
-        [],
-        alias_expand_map,
-        {},
-        None,
+        reexport_sorted=[],
+        alias_expand_map=alias_expand_map,
+        typevar_short_map={},
+        self_class=None,
     ) == (True, True)
 
 
@@ -76,10 +76,10 @@ def test_evaluate_treats_literal_order_as_equivalent() -> None:
         "Literal['head', 'row', 'mid', 'foot']",
         {},
         {},
-        [],
-        {},
-        {},
-        None,
+        reexport_sorted=[],
+        alias_expand_map={},
+        typevar_short_map={},
+        self_class=None,
     ) == (True, True)
 
 
@@ -99,10 +99,10 @@ def test_evaluate_treats_literal_values_as_alias_equivalent(tmp_path: Path) -> N
         "Literal['default', 'left', 'center', 'right', 'full']",
         {},
         {},
-        [],
-        expand_map,
-        short_map,
-        None,
+        reexport_sorted=[],
+        alias_expand_map=expand_map,
+        typevar_short_map=short_map,
+        self_class=None,
     ) == (True, True)
 
 
@@ -112,10 +112,10 @@ def test_evaluate_treats_wintypes_handle_as_c_void_p() -> None:
         "ctypes.c_void_p",
         {},
         {},
-        [],
-        {},
-        {},
-        None,
+        reexport_sorted=[],
+        alias_expand_map={},
+        typevar_short_map={},
+        self_class=None,
     ) == (True, True)
 
 
@@ -130,10 +130,10 @@ def test_evaluate_treats_mapping_pred_as_dict_gt() -> None:
             pred,
             {},
             {},
-            [],
-            {},
-            {},
-            None,
+            reexport_sorted=[],
+            alias_expand_map={},
+            typevar_short_map={},
+            self_class=None,
         ) == (True, True)
 
 
@@ -150,10 +150,10 @@ def test_evaluate_treats_pydantic_error_details_as_dict_str_any() -> None:
             pred,
             {},
             {},
-            [],
-            {},
-            {},
-            None,
+            reexport_sorted=[],
+            alias_expand_map={},
+            typevar_short_map={},
+            self_class=None,
         ) == (True, True)
 
 def test_evaluate_treats_tuple_of_union_as_union_of_tuples_with_any_wildcard() -> None:
@@ -162,10 +162,10 @@ def test_evaluate_treats_tuple_of_union_as_union_of_tuples_with_any_wildcard() -
         "Union[tuple[Any, None], tuple[None, list[pydantic_core.ErrorDetails]]]",
         {},
         {},
-        [],
-        {},
-        {},
-        None,
+        reexport_sorted=[],
+        alias_expand_map={},
+        typevar_short_map={},
+        self_class=None,
     ) == (True, True)
 
 def test_evaluate_does_not_treat_any_as_wildcard_in_tuple_slot() -> None:
@@ -174,10 +174,10 @@ def test_evaluate_does_not_treat_any_as_wildcard_in_tuple_slot() -> None:
         "tuple[None, list[dict[str, Any]]]",
         {},
         {},
-        [],
-        {},
-        {},
-        None,
+        reexport_sorted=[],
+        alias_expand_map={},
+        typevar_short_map={},
+        self_class=None,
     ) == (False, True)
 
 
@@ -188,11 +188,11 @@ def test_evaluate_treats_self_as_parent_class_return() -> None:
         "Self",
         {},
         {},
-        [],
-        {},
-        {},
-        "Link",
-        {"MarkdownElement"},
+        reexport_sorted=[],
+        alias_expand_map={},
+        typevar_short_map={},
+        self_class="Link",
+        self_base_classes={"MarkdownElement"},
     ) == (True, True)
 
 
@@ -202,11 +202,11 @@ def test_evaluate_treats_self_as_own_class_return() -> None:
         "Self",
         {},
         {},
-        [],
-        {},
-        {},
-        "Link",
-        {"MarkdownElement"},
+        reexport_sorted=[],
+        alias_expand_map={},
+        typevar_short_map={},
+        self_class="Link",
+        self_base_classes={"MarkdownElement"},
     ) == (True, True)
 
 
