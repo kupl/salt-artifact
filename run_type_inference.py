@@ -911,34 +911,6 @@ class _PyreflyPreSnapshotCollector(cst.CSTVisitor):
         return True
 
 
-def snapshot_pyrefly_pre_annotations(
-    proj_root: Path,
-    files: Iterable[Path] | None = None,
-) -> tuple[
-    dict[Path, set[tuple[str, str]]],
-    dict[Path, set[tuple[str, str]]],
-    dict[Path, set[str]],
-]:
-    """Combined pre-pyrefly snapshot for call defaults, stubs, and returns."""
-    call_defaults: dict[Path, set[tuple[str, str]]] = {}
-    stub_returns: dict[Path, set[tuple[str, str]]] = {}
-    return_funcs: dict[Path, set[str]] = {}
-    for py_file in _iter_project_py_files(proj_root, files):
-        try:
-            module = cst.parse_module(py_file.read_text(encoding="utf-8"))
-            collector = _PyreflyPreSnapshotCollector()
-            module.visit(collector)
-            if collector.call_defaults:
-                call_defaults[py_file] = collector.call_defaults
-            if collector.stub_returns:
-                stub_returns[py_file] = collector.stub_returns
-            if collector.return_funcs:
-                return_funcs[py_file.resolve()] = collector.return_funcs
-        except Exception:
-            pass
-    return call_defaults, stub_returns, return_funcs
-
-
 class _OverloadNameCollector(cst.CSTVisitor):
     """scope별 @overload 함수 이름 수집."""
 
