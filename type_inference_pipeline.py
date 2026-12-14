@@ -8436,35 +8436,6 @@ class TypeInferencePipeline:
         self._last_select_hint_stats: dict[str, float | int] = {}
         self.annotated: set[ProjectPath] = set(self.annotated_sigs)
 
-    # ------------------------------------------------------------------
-    # Public API
-    # ------------------------------------------------------------------
-
-    def mark_annotated(self, path: ProjectPath, sig: FunctionSignature) -> None:
-        # assert_ 함수: LLM이 달아준 annotation에서도 불필요한 None 제거.
-        # default=None인 파라미터만 예외 처리.
-        if path.path.split(".")[-1].startswith("assert_"):
-            func = self._get_func(path)
-            none_defaults: set[str] = set()
-            if func is not None:
-                for param in func.tree.params.params:
-                    if param.default is not None and isinstance(param.default, cst.Name) and param.default.value == "None":
-                        none_defaults.add(param.name.value)
-            new_params: dict[str, cst.Annotation | None] = {}
-            for pname, annot in sig.params.items():
-                if annot is not None and pname not in none_defaults:
-                    annot_str = annot.annotation
-                    if isinstance(annot_str, cst.Attribute | cst.Name | cst.Subscript | cst.BinaryOperation):
-                        s = _annot_to_str(annot)
-                        stripped = _remove_from_union(s, "None")
-                        if stripped and stripped != s:
-                            annot = cst.Annotation(annotation=cst.parse_expression(stripped))
-                new_params[pname] = annot
-            sig = FunctionSignature(new_params, sig.returns)
-        self.annotated.add(path)
-        self.annotated_sigs[path] = sig
-
-
     def _same_module_class_names(self, module_name: str) -> set[str]:
         mod = self.project.modules.get(module_name)
         if mod is None:
