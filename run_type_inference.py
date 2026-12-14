@@ -23,11 +23,8 @@ import hashlib
 import os
 import re
 import subprocess
-import tempfile
-
-#: pyrefly가 sum(iterable, non_int_start)에서 잘못 추론한 -> int 제거 기능
-STRIP_BAD_SUM_RETURNS: bool = True
 import sys
+import tempfile
 import textwrap
 import time
 from dataclasses import dataclass, field
@@ -5976,7 +5973,6 @@ class TypeInferenceRunner:
         llm_top_k: int | None = None,
         baseline_path: Path | None = None,
         verbose: bool = False,
-        use_llm_hints: bool = True,
         static_only: bool = False,
         skip_backward_params: bool = False,
         static_only_pyrefly: bool = False,
@@ -5985,7 +5981,6 @@ class TypeInferenceRunner:
         edit_format: str = "type-annotation",
         use_return_inference: bool = True,
         context_mode: str = "full",
-        llm_typecheck_revert: bool = True,
         aider_prompt_prefix: str | None = None,
         target_rel_files: set[str] | None = None,
         use_static_filling: bool = True,
@@ -6008,7 +6003,6 @@ class TypeInferenceRunner:
         self.dry_run = dry_run
         self.baseline_path = baseline_path
         self.verbose = verbose
-        self.use_llm_hints = use_llm_hints
         self.static_only_pyrefly = static_only_pyrefly
         self.pyrefly_params_llm = pyrefly_params_llm
         self.pure_callee_first_llm = pure_callee_first_llm
@@ -6034,7 +6028,6 @@ class TypeInferenceRunner:
         self.context_mode = context_mode if use_context_compression else "full"
         self.repo_map_mode = "type" if use_context_compression else "default"
         self.aider_source_root = aider_source_root
-        self.llm_typecheck_revert = llm_typecheck_revert
         self._llm_top_k_override = llm_top_k  # None = auto (5% of total funcs)
 
         if log_dir:
@@ -6580,11 +6573,10 @@ class TypeInferenceRunner:
                         "restore_max_dict",
                         lambda: restore_max_dict_value_alias_returns(self.proj_root, files=pyrefly_changed_files),
                     )
-                    if STRIP_BAD_SUM_RETURNS:
-                        _time_pyrefly_postprocess_part(
-                            "strip_bad_sum",
-                            lambda: strip_bad_sum_returns(self.proj_root, files=pyrefly_changed_files),
-                        )
+                    _time_pyrefly_postprocess_part(
+                        "strip_bad_sum",
+                        lambda: strip_bad_sum_returns(self.proj_root, files=pyrefly_changed_files),
+                    )
                     _time_pyrefly_postprocess_part(
                         "strip_complex_return",
                         lambda: strip_complex_return_types(
@@ -7272,7 +7264,7 @@ class TypeInferenceRunner:
             file_path, func_name, proj_path, before_src
         ):
             return False
-        if not self.llm_typecheck_revert or self.baseline_path is None or self.dry_run:
+        if self.baseline_path is None or self.dry_run:
             return True
         after_errors = self._llm_validation_errors(file_path, func_name)
         if before_errors is not None:
@@ -7933,7 +7925,7 @@ class TypeInferenceRunner:
             _annotated_params = set((_existing_annotations.get("params") or {}).keys())
             static_hints = _format_static_hints(
                 score,
-                include_hints=self.use_llm_hints,
+                include_hints=True,
                 annotated_params=_annotated_params,
             )
             retry_feedback = self._llm_typecheck_feedback.get(score.path)
@@ -7961,7 +7953,7 @@ class TypeInferenceRunner:
                 llm_src_before = ""
             llm_errors_before = (
                 self._llm_validation_errors(file_path, func_name)
-                if self.llm_typecheck_revert and self.baseline_path and not self.dry_run
+                if self.baseline_path and not self.dry_run
                 else None
             )
             aider_t0 = time.perf_counter()
@@ -8172,14 +8164,8 @@ def main() -> None:
                         help="Pyrefly baseline file path; when set, reverts annotations introducing new errors")
     parser.add_argument("--verbose", action="store_true",
                         help="Print per-stage timing and diagnostic logs")
-    parser.add_argument("--llm-hints", dest="llm_hints", action="store_true", default=True,
-                        help="Include static backward-inference hints in LLM prompts (default: enabled)")
-    parser.add_argument("--no-llm-hints", dest="llm_hints", action="store_false",
-                        help="Exclude hint-only backward-inference hints from LLM prompts")
     parser.add_argument("--no-return-inference", action="store_true",
                         help="Disable static return-type inference from return statements")
-    parser.add_argument("--no-llm-typecheck-revert", action="store_true",
-                        help="Disable immediate Pyrefly error check/revert after each LLM annotation")
     parser.add_argument("--no-static-filling", action="store_true",
                         help="Keep shadow static evidence/hints, but only the LLM fills output annotations")
     parser.add_argument("--no-context-compression", action="store_true",
@@ -8229,9 +8215,7 @@ def main() -> None:
         llm_top_k=args.llm_top_k,
         baseline_path=args.baseline_path,
         verbose=args.verbose,
-        use_llm_hints=args.llm_hints,
         use_return_inference=not args.no_return_inference,
-        llm_typecheck_revert=not args.no_llm_typecheck_revert,
         context_mode=args.context_mode,
         use_static_filling=not args.no_static_filling,
         use_context_compression=not args.no_context_compression,

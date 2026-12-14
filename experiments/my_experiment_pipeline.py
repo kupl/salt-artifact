@@ -259,12 +259,10 @@ def process_project(
     backward_workers: int,
     baseline_path: Path | None = None,
     verbose: bool = False,
-    use_llm_hints: bool = True,
     static_only: bool = False,
     edit_format: str = "type-annotation",
     use_return_inference: bool = True,
     context_mode: str = "full",
-    llm_typecheck_revert: bool = True,
     pyrefly_params_llm: bool = False,
     pure_callee_first_llm: bool = False,
     temperature: float | None = None,
@@ -306,12 +304,10 @@ def process_project(
         backward_workers=backward_workers,
         baseline_path=baseline_path,
         verbose=verbose,
-        use_llm_hints=use_llm_hints,
         static_only=static_only,
         edit_format=edit_format,
         use_return_inference=use_return_inference,
         context_mode=context_mode,
-        llm_typecheck_revert=llm_typecheck_revert,
         pyrefly_params_llm=pyrefly_params_llm,
         pure_callee_first_llm=pure_callee_first_llm,
         target_rel_files=_sample_target_files(project_path.name, src_suffix),
@@ -436,20 +432,10 @@ def main() -> None:
                         help="ForwardOnly ablation: raw Pyrefly parameter inference followed by LLM")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
                         help="CalleeFirst ablation: select LLM candidates purely in callee-to-caller order")
-    parser.add_argument("--no-pyrefly-validation", action="store_true",
-                        help="Disable Pyrefly baseline error validation (keeps Pyrefly inference)")
     parser.add_argument("--verbose", action="store_true",
                         help="Print per-stage timing logs")
-    parser.add_argument("--llm-hints", dest="llm_hints", action="store_true", default=True,
-                        help="Include static backward-inference hints in LLM prompts (default: enabled)")
-    parser.add_argument("--no-llm-hints", dest="llm_hints", action="store_false",
-                        help="Exclude static backward-inference hints from LLM prompts")
     parser.add_argument("--no-return-inference", action="store_true",
                         help="Disable static return-type inference from return statements")
-    parser.add_argument("--no-llm-typecheck-revert", action="store_true",
-                        help="Disable immediate Pyrefly error check/revert after LLM annotations")
-    parser.add_argument("--no-strip-bad-sum", action="store_true",
-                        help="Disable stripping erroneous -> int return annotations inferred by Pyrefly for sum()")
     parser.add_argument("--project-path", default=None, metavar="PATH",
                         help="Run the pipeline directly on an arbitrary project directory instead of typybenchdata")
     parser.add_argument("--context-mode", choices=["full", "filtered"], default="full",
@@ -484,16 +470,6 @@ def main() -> None:
     API_KEY_ENV = args.api_key_env or cfg.get("api_key_env")
     key_note = f", api_key_env: {API_KEY_ENV}" if API_KEY_ENV else ""
     print(f"[*] Using model: {AIDER_MODEL}  (api_base: {API_BASE}{key_note})")
-
-    # feature flags
-    import sys as _sys
-    _proj_root = str(Path(__file__).parent.parent)
-    if _proj_root not in _sys.path:
-        _sys.path.insert(0, _proj_root)
-    import run_type_inference as _rti
-    _rti.STRIP_BAD_SUM_RETURNS = not args.no_strip_bad_sum
-    if not _rti.STRIP_BAD_SUM_RETURNS:
-        print("[*] strip_bad_sum_returns disabled")
 
     edit_format = "diff" if args.aider_only else "type-annotation"
 
@@ -572,11 +548,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
         proj_log_dir = log_root / project_path.name
         proj_log_dir.mkdir(parents=True, exist_ok=True)
         use_pyrefly = not args.no_pyrefly
-        baseline = (
-            proj_log_dir / "pyrefly_baseline.json"
-            if use_pyrefly and not args.no_pyrefly_validation
-            else None
-        )
+        baseline = proj_log_dir / "pyrefly_baseline.json" if use_pyrefly else None
         pending = [(
             project_path, proj_log_dir,
             not args.no_backward_inference,
@@ -586,12 +558,10 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             args.backward_workers,
             baseline,
             args.verbose,
-            args.llm_hints,
             args.static_only,
             edit_format,
             not args.no_return_inference,
             args.context_mode,
-            not args.no_llm_typecheck_revert,
             args.pyrefly_params_llm,
             args.pure_callee_first_llm,
             args.temperature,
@@ -658,11 +628,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             proj_log_dir = log_root / project_path.name
             proj_log_dir.mkdir(parents=True, exist_ok=True)
             use_pyrefly = not args.no_pyrefly
-            baseline = (
-                proj_log_dir / "pyrefly_baseline.json"
-                if use_pyrefly and not args.no_pyrefly_validation
-                else None
-            )
+            baseline = proj_log_dir / "pyrefly_baseline.json" if use_pyrefly else None
             pending.append((
                 project_path, proj_log_dir,
                 not args.no_backward_inference,
@@ -672,12 +638,10 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                 args.backward_workers,
                 baseline,
                 args.verbose,
-                args.llm_hints,
                 args.static_only,
                 edit_format,
                 not args.no_return_inference,
                 args.context_mode,
-                not args.no_llm_typecheck_revert,
                 args.pyrefly_params_llm,
                 args.pure_callee_first_llm,
                 args.temperature,
@@ -698,7 +662,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             progress_file.write_text(json.dumps(progress, indent=2))
 
     failures = 0
-    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, llm_hints, static_only, edit_fmt, use_ret_inf, ctx_mode, llm_typecheck_revert, pyrefly_params_llm, pure_callee_first_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
+    for project_path, proj_log_dir, use_bi, use_pyrefly, dry_run, llm_top_k, backward_workers, baseline, verbose, static_only, edit_fmt, use_ret_inf, ctx_mode, pyrefly_params_llm, pure_callee_first_llm, temperature, aider_max_output_tokens, aider_map_tokens, frequency_penalty, reasoning_effort, thinking_tokens, check_model_accepts_settings, aider_prompt_prefix in pending:
         proj_name = project_path.name
         try:
             if args.pyrefly_only:
@@ -719,12 +683,10 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
                     backward_workers,
                     baseline_path=baseline,
                     verbose=verbose,
-                    use_llm_hints=llm_hints,
                     static_only=static_only,
                     edit_format=edit_fmt,
                     use_return_inference=use_ret_inf,
                     context_mode=ctx_mode,
-                    llm_typecheck_revert=llm_typecheck_revert,
                     pyrefly_params_llm=pyrefly_params_llm,
                     pure_callee_first_llm=pure_callee_first_llm,
                     temperature=temperature,
