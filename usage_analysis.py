@@ -224,13 +224,6 @@ def get_decorator_name(dec: cst.Decorator) -> str | None:
 
 
 @dataclass
-class LabelInfo:
-    annot: cst.Annotation
-    cat: AnnotCat
-    attached_to: cst.CSTNode
-
-
-@dataclass
 class PythonFunction:
     name: str
     path: ProjectPath
@@ -249,23 +242,6 @@ class PythonFunction:
 
     def get_signature(self) -> "FunctionSignature":
         return FunctionSignature.from_function(self.tree, self.parent_class is not None)
-
-    def get_labels(self) -> list[LabelInfo]:
-        is_method = self.in_class
-        labels: list[LabelInfo] = []
-
-        class LabelsFinder(cst.CSTVisitor):
-            def visit_Param(self, node: "cst.Param") -> Optional[bool]:
-                if not (is_method and node.name.value == "self") and node.annotation:
-                    label = LabelInfo(node.annotation, AnnotCat.FuncArg, node.name)
-                    labels.append(label)
-
-        self.tree.params.visit(LabelsFinder())
-        rannot = self.tree.returns
-        if rannot is not None:
-            return_info = LabelInfo(rannot, AnnotCat.FuncReturn, self.tree)
-            labels.append(return_info)
-        return labels
 
     @cached_property
     def is_fixture(self) -> bool:
@@ -311,12 +287,6 @@ class PythonVariable:
                 annot = a.annotation
                 break
         return VariableSignature(annot, self.parent_class is not None)
-
-    def get_labels(self) -> Generator[LabelInfo, None, None]:
-        sig = self.get_signature()
-        if sig.annot is not None:
-            cat = AnnotCat.ClassAtribute if self.in_class else AnnotCat.GlobalVar
-            yield LabelInfo(sig.annot, cat, self.tree)
 
 
 PythonElem = PythonFunction | PythonVariable
