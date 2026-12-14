@@ -8,6 +8,16 @@ Follow [the installation commands](README.md#install). The paper used Linux (Deb
 
 Use the bundled Aider in the same environment as SALT. Installing only the root package does not install Aider. `reproduce/constraints-py313.txt` pins the release validation environment; `vendor/requirements.txt` declares the Aider requirements. The root `reproduce` extra includes the paper's Jedi/Pyrefly versions. Baselines with incompatible dependencies use separate environments.
 
+## 1.5. Kick the Tires (quick sanity check)
+
+Before downloading TypyBench or configuring API keys, verify the installation end-to-end (~20 seconds):
+
+```bash
+python scripts/kick_the_tires.py
+```
+
+This checks the Python/Aider/Pyrefly environment, executes SALT's forward+backward static inference, query prioritization, type-guided context pruning, `--dry-run` loop, and exact-match evaluator on the paper's Figure 1 motivating example (`examples/kick_the_tires/`), and runs `scripts/verify_artifacts.py`. Use `--skip-artifacts` to skip checksum verification (~5 seconds), or `--keep-output` to retain the generated files under `reproduction_runs/kick_the_tires/`.
+
 ## 2. Dataset
 
 Download `typybenchdata.zip` from the dataset link in the [official TypyBench repository](https://github.com/typybench/typybench#dataset-download-link). Then run:
@@ -52,7 +62,7 @@ For a small preparation check, add `--projects flake8`. If a hash check fails, u
 | `cerebras-glm47` | `cerebras/zai-glm-4.7` | temperature 1, map budget 49,152, output cap 10,240, frequency penalty 0.2 |
 | RQ2 automatically selects GPT-5.5 | `openai/gpt-5.5` | temperature 0, map budget 16,384 |
 
-Export `CEREBRAS_API_KEY` for Cerebras and `OPENAI_API_KEY` for GPT-5.5 in your shell. Credentials are read from the environment and excluded from the Git artifact. For an existing Gemma server, pass `--api-base http://HOST:PORT/v1`. The default is `http://localhost:9000/v1`; no laboratory endpoint is required. Use `--model-name` if the server exposes a different model identifier, and `--api-key-env VARIABLE_NAME` if it requires authentication. For example:
+Export `CEREBRAS_API_KEY` for Cerebras and `OPENAI_API_KEY` for GPT-5.5 in your shell or a `.env` file (see `.env.example`), or set the unified fallback `SALT_API_KEY`. Credentials are excluded from the Git artifact. For any local GPU server (vLLM, SGLang, Ollama, etc.), pass `--api-base http://HOST:PORT/v1` (or set `SALT_API_BASE` / `SALT_GEMMA_API_BASE`); no API key is required unless the server enforces authentication. Use `--model-name` to override the provider/model identifier (e.g., `openai/gpt-5.5`, `anthropic/claude-sonnet-4-5`, `openai/google/gemma-4-E4B-it`), and `--api-key-env VARIABLE_NAME` to read credentials from a custom environment variable. For example:
 
 ```bash
 python scripts/reproduce.py rq1 --model gemma --system salt \
@@ -168,6 +178,16 @@ Use the [HiTyper wrapper](other_tools/HiTyper/README.md) for the third static ba
 ## RQ4: case study
 
 RQ4 is a qualitative case study and has no separate experiment run or directory in this artifact. Its selected GLM-4.7 predictions and interaction logs are included under [RQ1](results/rq1/README.md).
+
+## Section V-A: type-checker results and standalone `Any`
+
+After preparing TypyBench (`TYPYBENCH_ROOT`), reproduce the Section V-A analysis over the six published RQ1 prediction snapshots without API keys:
+
+```bash
+python scripts/reproduce_section_va.py
+```
+
+This reproduces the standalone `Any` usage and mismatch rates (+82.3% Aider vs. SALT; 66.7% vs. 49.0% mismatched) and runs Pyrefly 1.0.0 over all six RQ1 snapshots to report type-related alarms beyond `original_repo`. Pass `--mismatch-relaxation --projects flake8 --max-per-project 20` to also exercise the per-mismatch `Any`-replacement check.
 
 ## Validation boundary
 
