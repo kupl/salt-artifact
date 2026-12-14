@@ -141,10 +141,6 @@ def parse_module_with_ast_fallback(src: str) -> cst.Module:
         return cst.parse_module(normalized)
 
 
-def remove_empty_lines(m: CNode) -> CNode:
-    return cast(CNode, m.visit(EmptyLineRemove()))
-
-
 def mask_types(m: CNode, type_mask=SpecialNames.TypeMask) -> CNode:
     class AnnotMasker(cst.CSTTransformer):
         def leave_Annotation(self, node, updated: cst.Annotation) -> Annotation:
@@ -1326,13 +1322,6 @@ def is_access_chain(node: cst.CSTNode) -> bool:
             return True
         case _:
             return False
-
-
-class EmptyLineRemove(cst.CSTTransformer):
-    def on_leave(self, node, updated):
-        if hasattr(updated, "leading_lines") and updated.leading_lines:
-            return updated.with_changes(leading_lines=[])
-        return updated
 
 
 class CommentRemover(cst.CSTTransformer):
