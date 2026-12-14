@@ -410,17 +410,6 @@ class PythonClass:
     def __repr__(self) -> str:
         return f"PythonClass(path={self.path}, n_attrs={len(self.attributes)}, n_methods={len(self.methods)})"
 
-    @cached_property
-    def is_dataclass(self) -> bool:
-        for dec in self.tree.decorators:
-            if get_decorator_name(dec) == "dataclass":
-                return True
-        if self.superclasses:
-            for sc in self.superclasses:
-                if "NamedTuple" in sc.name.split("."):
-                    return True
-        return False
-
     def all_elements(self) -> Generator[PythonElem, None, None]:
         yield from self.attributes.values()
         yield from self.methods.values()
