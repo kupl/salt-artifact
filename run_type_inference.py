@@ -205,24 +205,6 @@ def _module_dict_dispatch_focus_extra(
 
     return extra - focus
 
-BAD_ARG_PROMPT_TEMPLATE = """\
-### Task: Fix Parameter Type Annotation
-- **Target Function**: {func_name}
-- **Problem**: pyrefly bad-argument-type errors — callers pass types that don't match the current annotation.
-
-### Type mismatch details:
-{static_hints}
-
-### Instructions:
-1. Use the context (callee body + caller call sites shown below) to determine the correct parameter type.
-2. Use exactly ONE `SEARCH/REPLACE` block.
-3. Only change the annotated parameter(s) listed above — do NOT change the function body.
-4. Add imports (from typing import ...) only if strictly needed.
-5. Replace the current (wrong) annotation with the type that callers actually pass.
-
-Please provide the corrected type annotation now.
-"""
-
 _TOKEN_RE = re.compile(
     r"Tokens:\s+([\d,]+)\s+sent.*?\s+([\d,]+)\s+received", re.IGNORECASE
 )
@@ -510,56 +492,6 @@ class PyreflyError:
     message: str = ""
 
 _PYREFLY_ERROR_RE = re.compile(r"^\s*-->\s*(.+\.py):(\d+):\d+", re.MULTILINE)
-
-# Matches: ERROR Argument `A` is not assignable to parameter `p` with type `T` in function `F` [bad-argument-type]
-#          --> path/to/file.py:line:col
-_PYREFLY_BAD_ARG_TYPE_RE = re.compile(
-    r"ERROR Argument `([^`]+)` is not assignable to parameter `([^`]+)` with type `([^`]+)`"
-    r" in function `([^`]+)` \[bad-argument-type\]\s*\n\s*-->\s*(.+?\.py):(\d+):\d+",
-    re.MULTILINE,
-)
-
-
-@dataclass
-class BadArgumentError:
-    actual_type: str    # type the caller actually passes
-    param_name: str     # parameter name in callee
-    declared_type: str  # currently declared type in callee
-    callee_func: str    # fully qualified callee function name (e.g. "mod.Class.method")
-    callsite_file: Path
-    callsite_line: int
-
-
-def run_pyrefly_bad_arg_errors(proj_root: Path) -> list[BadArgumentError]:
-    """Run pyrefly check and collect all bad-argument-type errors."""
-    src = guess_src_root(proj_root)
-    try:
-        result = subprocess.run(
-            ["pyrefly", "check", str(src)],
-            cwd=proj_root, capture_output=True, text=True, timeout=120,
-        )
-        errors: list[BadArgumentError] = []
-        text = result.stdout + result.stderr
-        for m in _PYREFLY_BAD_ARG_TYPE_RE.finditer(text):
-            actual_type = m.group(1)
-            param_name = m.group(2)
-            declared_type = m.group(3)
-            callee_func = m.group(4)
-            raw_path = m.group(5)
-            line_str = m.group(6)
-            p = Path(raw_path)
-            abs_path = p if p.is_absolute() else (proj_root / p).resolve()
-            errors.append(BadArgumentError(
-                actual_type=actual_type,
-                param_name=param_name,
-                declared_type=declared_type,
-                callee_func=callee_func,
-                callsite_file=abs_path,
-                callsite_line=int(line_str),
-            ))
-        return errors
-    except (subprocess.TimeoutExpired, FileNotFoundError):
-        return []
 
 
 def run_pyrefly_update_baseline(proj_root: Path, baseline_path: Path) -> bool:
@@ -6743,51 +6675,6 @@ def run_aider(
 
 
 # ---------------------------------------------------------------------------
-# bad-argument-type helpers
-# ---------------------------------------------------------------------------
-
-
-def _find_proj_path_by_str(proj: "PythonProject", callee_str: str) -> "ProjectPath | None":
-    """Resolve a pyrefly callee string (e.g. 'mod.Class.method') → ProjectPath."""
-    for func in proj.all_funcs():
-        full = f"{func.path.module}.{func.path.path}"
-        if full == callee_str:
-            return func.path
-        # pyrefly may omit module prefix for short names
-        if callee_str.endswith(f".{func.path.path}") or func.path.path == callee_str:
-            return func.path
-    return None
-
-
-def _find_enclosing_func_source(file_path: Path, line: int) -> str:
-    """Return the source of the function that contains the given line.
-
-    Falls back to a ±5-line snippet around the callsite if no function is found.
-    """
-    try:
-        src = file_path.read_text(encoding="utf-8")
-        tree = _ast_mod.parse(src)
-    except Exception:
-        return ""
-    src_lines = src.splitlines()
-    best: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef | None" = None
-    best_size = float("inf")
-    for node in _ast_mod.walk(tree):
-        if not isinstance(node, (_ast_mod.FunctionDef, _ast_mod.AsyncFunctionDef)):
-            continue
-        start, end = node.lineno, node.end_lineno or node.lineno
-        if start <= line <= end and (end - start) < best_size:
-            best_size = end - start
-            best = node
-    if best is not None:
-        return "\n".join(src_lines[best.lineno - 1 : best.end_lineno])
-    # fallback: snippet
-    lo = max(0, line - 5)
-    hi = min(len(src_lines), line + 4)
-    return "\n".join(src_lines[lo:hi])
-
-
-# ---------------------------------------------------------------------------
 # Main runner
 # ---------------------------------------------------------------------------
 
@@ -6820,7 +6707,6 @@ class TypeInferenceRunner:
         edit_format: str = "type-annotation",
         use_return_inference: bool = True,
         context_mode: str = "full",
-        use_type_check_fix: bool = False,
         llm_typecheck_revert: bool = True,
         direct_llm: bool = False,
         direct_temperature: float | None = 0.0,
@@ -6874,9 +6760,6 @@ class TypeInferenceRunner:
         self.aider_source_root = aider_source_root
         if direct_llm and (not use_context_compression or not use_feedback_propagation):
             raise ValueError("Context/feedback ablations require the Aider backend")
-        if use_type_check_fix and (not use_static_filling or not use_feedback_propagation):
-            raise ValueError("Post-convergence type-check fixing is outside these ablations")
-        self.use_type_check_fix = use_type_check_fix
         self.llm_typecheck_revert = llm_typecheck_revert
         self.direct_llm = direct_llm
         self.direct_temperature = direct_temperature
@@ -7119,10 +7002,6 @@ class TypeInferenceRunner:
             if not changed:
                 print("\n[*] No progress — converged.")
                 break
-
-        # Post-convergence: fix bad-argument-type errors
-        if not self.static_only and self.use_type_check_fix:
-            self._fix_bad_argument_types()
 
         if self.log_file:
             self.log_file.close()
@@ -8433,143 +8312,6 @@ class TypeInferenceRunner:
 
         return to_revert
 
-    def _fix_bad_argument_types(self) -> int:
-        """bad-argument-type pyrefly 에러를 분석하고 callee param annotation 수정.
-
-        각 에러에 대해:
-          1. callee 함수 특정
-          2. filtered context 빌드 (callee 본문 + caller 콜사이트 스니펫)
-          3. LLM에 parameter annotation 수정 요청
-
-        Returns:
-            LLM 호출 횟수 (callee 기준으로 그룹화).
-        """
-        print("\n[bad-argument-type] Checking for argument type mismatches...")
-        errors = run_pyrefly_bad_arg_errors(self.proj_root)
-        if not errors:
-            print("  [bad-argument-type] No errors found.")
-            return 0
-        print(f"  [bad-argument-type] {len(errors)} error(s) found.")
-
-        proj = parse_project(self.proj_root)
-        from usage_analysis import UsageAnalysis as _UA
-        ua = _UA(proj)
-        annotated_sigs = self._read_annotated_sigs_cached(proj)
-
-        # Group errors by callee function string
-        callee_groups: dict[str, list[BadArgumentError]] = {}
-        for err in errors:
-            callee_groups.setdefault(err.callee_func, []).append(err)
-
-        llm_calls = 0
-        for callee_str, err_list in callee_groups.items():
-            callee_proj_path = _find_proj_path_by_str(proj, callee_str)
-            if callee_proj_path is None:
-                print(f"  [bad-argument-type] callee not in project: {callee_str}")
-                continue
-
-            callee_file = path_to_file(self.proj_root, callee_proj_path)
-            if callee_file is None:
-                print(f"  [bad-argument-type] file not found for: {callee_proj_path}")
-                continue
-
-            rel_file = str(callee_file.relative_to(self.proj_root))
-
-            # Build context: callee filtered context + per-error caller snippets
-            context_parts: list[str] = []
-
-            callee_ctx = build_filtered_context(callee_file, callee_proj_path, ua, annotated_sigs)
-            context_parts.append(f"# {rel_file}\n{callee_ctx}")
-
-            seen_callsites: set[tuple[Path, int]] = set()
-            for err in err_list:
-                key = (err.callsite_file, err.callsite_line)
-                if key in seen_callsites:
-                    continue
-                seen_callsites.add(key)
-                snippet = _find_enclosing_func_source(err.callsite_file, err.callsite_line)
-                if snippet:
-                    try:
-                        caller_rel = str(err.callsite_file.relative_to(self.proj_root))
-                    except ValueError:
-                        caller_rel = str(err.callsite_file)
-                    context_parts.append(
-                        f"# Caller in {caller_rel} (line {err.callsite_line},"
-                        f" passes `{err.actual_type}` to `{err.param_name}`):\n{snippet}"
-                    )
-
-            filtered_content = "\n\n".join(context_parts)
-
-            # Build static_hints describing the mismatches
-            mismatch_lines = [
-                f"  - `{e.param_name}`: declared `{e.declared_type}`,"
-                f" callers pass `{e.actual_type}`"
-                for e in err_list
-            ]
-            static_hints = "\n".join(mismatch_lines)
-
-            print(f"  [bad-argument-type] Fixing {callee_proj_path.path}:")
-            for line in mismatch_lines:
-                print(f"   {line}")
-
-            if self.dry_run:
-                print(f"    [dry] would call aider on {rel_file}::{callee_proj_path.path}")
-                llm_calls += 1
-                continue
-
-            snap_before = self._snap_file_call_defaults(callee_file)
-            aider_t0 = time.perf_counter()
-            aider_result = run_aider(
-                self.proj_root,
-                rel_file,
-                callee_proj_path.path,
-                static_hints,
-                model=self.model,
-                model_metadata_file=self.model_metadata_file,
-                model_settings_file=self.model_settings_file,
-                reasoning_effort=self.reasoning_effort,
-                thinking_tokens=self.thinking_tokens,
-                check_model_accepts_settings=self.check_model_accepts_settings,
-                map_tokens=self.aider_map_tokens,
-                aider_verbose=self.verbose,
-                prompt_prefix=self.aider_prompt_prefix,
-                log_file=self.log_file,
-                edit_format=self.edit_format,
-                context_mode="filtered",
-                filtered_content=filtered_content,
-                prompt_template=BAD_ARG_PROMPT_TEMPLATE,
-            )
-            aider_elapsed = time.perf_counter() - aider_t0
-            _aider_timings = dict(aider_result.timings)
-            _aider_timings["total"] = aider_elapsed
-            print(
-                "    [time] aider detail: "
-                + " ".join(f"{k}={v:.2f}s" for k, v in _aider_timings.items()),
-                flush=True,
-            )
-            self._total_sent += aider_result.tokens_sent
-            self._total_received += aider_result.tokens_received
-            self._total_reasoning += aider_result.tokens_reasoning
-            self._total_cached += aider_result.tokens_cached
-            self._total_llm_calls += 1
-            llm_calls += 1
-
-            new_pairs = self._snap_file_call_defaults(callee_file) - snap_before
-            if new_pairs:
-                self._permanent_call_default_skip.setdefault(callee_file.resolve(), set()).update(new_pairs)
-
-            if aider_result.tokens_sent:
-                reasoning_part = f"  reasoning={aider_result.tokens_reasoning:,}" if aider_result.tokens_reasoning else ""
-                cached_part = f"  cached={aider_result.tokens_cached:,}" if aider_result.tokens_cached else ""
-                print(
-                    f"    [tokens] sent={aider_result.tokens_sent:,}"
-                    f"  received={aider_result.tokens_received:,}"
-                    f"{reasoning_part}"
-                    f"{cached_part}  elapsed={aider_elapsed:.1f}s"
-                )
-
-        return llm_calls
-
     def _get_updated_proj(self) -> PythonProject:
         """캐시된 PythonProject를 반환하되, mtime이 바뀐 파일만 다시 파싱해 업데이트."""
         if self._cached_proj is None:
@@ -9201,8 +8943,6 @@ def main() -> None:
                         help="Exclude hint-only backward-inference hints from LLM prompts")
     parser.add_argument("--no-return-inference", action="store_true",
                         help="Disable static return-type inference from return statements")
-    parser.add_argument("--type-check-fix", action="store_true",
-                        help="Enable post-convergence LLM repair for bad-argument-type errors (default: disabled)")
     parser.add_argument("--no-llm-typecheck-revert", action="store_true",
                         help="Disable immediate Pyrefly error check/revert after each LLM annotation")
     parser.add_argument("--no-static-filling", action="store_true",
@@ -9256,7 +8996,6 @@ def main() -> None:
         verbose=args.verbose,
         use_llm_hints=args.llm_hints,
         use_return_inference=not args.no_return_inference,
-        use_type_check_fix=args.type_check_fix,
         llm_typecheck_revert=not args.no_llm_typecheck_revert,
         context_mode=args.context_mode,
         direct_llm=args.direct_llm,
