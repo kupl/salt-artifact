@@ -4,7 +4,6 @@ Shared type comparison utilities for evaluate_typybench.py and compare_aider_vs_
 Provides:
   - build_import_map(tree)    : ast.Module → alias → FQN map
   - resolve_type(s, alias_map): replace aliases with FQNs in a type string
-  - file_import_map(path)     : read a file and return its import alias map
   - normalize(t)              : canonical form for comparison (strips quotes,
                                 Optional/Union, typing. prefix, capitalised builtins)
   - types_match(a, b)         : True if two type strings are semantically equal
@@ -14,8 +13,6 @@ from __future__ import annotations
 
 import ast
 import re
-import warnings
-from pathlib import Path
 
 
 # ---------------------------------------------------------------------------
@@ -71,18 +68,6 @@ def resolve_type(type_str: str, alias_map: dict[str, str]) -> str:
         return full
 
     return re.sub(r"\b[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", _replace, type_str)
-
-
-def file_import_map(file_path: Path) -> dict[str, str]:
-    """Parse *file_path* and return its import alias map. Returns ``{}`` on failure."""
-    try:
-        src = file_path.read_text(encoding="utf-8", errors="ignore")
-        with warnings.catch_warnings():
-            warnings.simplefilter("ignore")
-            tree = ast.parse(src)
-        return build_import_map(tree)
-    except Exception:
-        return {}
 
 
 # ---------------------------------------------------------------------------
