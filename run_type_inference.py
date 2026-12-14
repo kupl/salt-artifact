@@ -4490,48 +4490,6 @@ def _get_func_line_range(
     return None
 
 
-def _get_return_obj_attrs(
-    func_node: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef",
-) -> "dict[str, set[str]]":
-    """return 문에서 `obj.attr` 패턴을 추출 → {obj_name: {attr_name, ...}}.
-
-    예: `return visitor.builtin_type_calls` → {"visitor": {"builtin_type_calls"}}
-    """
-    result: dict[str, set[str]] = {}
-    for node in _ast_mod.walk(func_node):
-        if isinstance(node, _ast_mod.Return) and node.value is not None:
-            val = node.value
-            if isinstance(val, _ast_mod.Attribute) and isinstance(val.value, _ast_mod.Name):
-                result.setdefault(val.value.id, set()).add(val.attr)
-    return result
-
-
-def _get_local_class_instances(
-    func_node: "_ast_mod.FunctionDef | _ast_mod.AsyncFunctionDef",
-) -> "dict[str, str]":
-    """함수 body에서 `var = ClassName(...)` 패턴 → {var_name: class_name}.
-
-    예: `visitor = Visitor(...)` → {"visitor": "Visitor"}
-    """
-    result: dict[str, str] = {}
-    for node in _ast_mod.walk(func_node):
-        if isinstance(node, _ast_mod.Assign):
-            if isinstance(node.value, _ast_mod.Call) and isinstance(node.value.func, _ast_mod.Name):
-                cls_name = node.value.func.id
-                for target in node.targets:
-                    if isinstance(target, _ast_mod.Name):
-                        result[target.id] = cls_name
-        elif isinstance(node, _ast_mod.AnnAssign):
-            if (
-                node.value is not None
-                and isinstance(node.value, _ast_mod.Call)
-                and isinstance(node.value.func, _ast_mod.Name)
-                and isinstance(node.target, _ast_mod.Name)
-            ):
-                result[node.target.id] = node.value.func.id
-    return result
-
-
 def _is_func_fully_annotated(tree: _ast_mod.Module, func_path: str) -> bool:
     """AST에서 함수가 fully annotated인지 확인.
 
