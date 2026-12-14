@@ -18,6 +18,7 @@ logs/
 !results/**
 !experiments/ablations/configs/*.json
 !reproduce/*.json
+!examples/kick_the_tires/*.json
 !vendor/aider/resources/model-metadata.json
 
 # Local execution output and credentials; compact published evidence is in results/.
