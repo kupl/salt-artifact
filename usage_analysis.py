@@ -309,9 +309,6 @@ class VariableSignature:
         else:
             return self
 
-    def drop_types(self) -> "VariableSignature":
-        return VariableSignature(None, self.in_class)
-
 
 @dataclass
 class FunctionSignature:
@@ -350,9 +347,6 @@ class FunctionSignature:
                 params[p] = a
         returns = other.returns if other.returns is not None else self.returns
         return FunctionSignature(params, returns, self.in_class)
-
-    def drop_types(self) -> "FunctionSignature":
-        return FunctionSignature({p: None for p in self.params}, None, self.in_class)
 
     @staticmethod
     def from_function(func: cst.FunctionDef, in_class: bool) -> "FunctionSignature":
