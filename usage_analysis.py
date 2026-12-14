@@ -481,11 +481,6 @@ class PythonProject:
     def name(self) -> str:
         return self.root_dir.name
 
-    def get_elem_location(self, path: ProjectPath) -> tuple[Path, CodeRange]:
-        file = self.module2src_file[path.module]
-        span = self.modules[path.module].elem2pos[path.path]
-        return file, span
-
     def verify_paths_unique(self) -> None:
         path_set: set[ProjectPath] = set()
         for m in self.modules.values():
@@ -571,9 +566,6 @@ class PythonProject:
     def all_elems(self) -> Generator[PythonElem, None, None]:
         for module in self.modules.values():
             yield from module.all_elements()
-
-    def get_sigmap(self) -> SignatureMap:
-        return {e.path: e.get_signature() for e in self.all_elems()}
 
     def mask_types(self) -> Self:
         newp = copy.copy(self)
