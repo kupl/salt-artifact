@@ -8100,7 +8100,7 @@ def main() -> None:
                         help="Disable pyrefly (use only backward inference + LLM)")
     parser.add_argument("--static-only", action="store_true",
                         help="Run static analysis (Pyrefly + backward inference) only, without LLM calls")
-    parser.add_argument("--static-only-pyrefly", action="store_true",
+    parser.add_argument("--pyrefly-only", action="store_true",
                         help="Run only raw pyrefly infer and stop; disables backward/static return inference and LLM")
     parser.add_argument("--pyrefly-params-llm", action="store_true",
                         help="Run raw pyrefly infer with parameter types, then continue with LLM; disables backward/static return inference")
@@ -8126,8 +8126,6 @@ def main() -> None:
                         help="Pyrefly baseline file path; when set, reverts annotations introducing new errors")
     parser.add_argument("--verbose", action="store_true",
                         help="Print per-stage timing and diagnostic logs")
-    parser.add_argument("--no-return-inference", action="store_true",
-                        help="Disable static return-type inference from return statements")
     parser.add_argument("--no-static-filling", action="store_true",
                         help="Keep shadow static evidence/hints, but only the LLM fills output annotations")
     parser.add_argument("--no-context-compression", action="store_true",
@@ -8143,7 +8141,7 @@ def main() -> None:
         sys.exit(1)
 
     global API_BASE, API_KEY, API_KEY_TARGET_ENV
-    need_llm_key = not (args.dry_run or args.static_only or args.static_only_pyrefly)
+    need_llm_key = not (args.dry_run or args.static_only or args.pyrefly_only)
     try:
         llm_cfg = resolve_llm_config(
             args.model,
@@ -8162,7 +8160,7 @@ def main() -> None:
         use_backward_inference=not args.no_backward_inference,
         use_pyrefly=not args.no_pyrefly,
         static_only=args.static_only,
-        static_only_pyrefly=args.static_only_pyrefly,
+        static_only_pyrefly=args.pyrefly_only,
         pyrefly_params_llm=args.pyrefly_params_llm,
         pure_callee_first_llm=args.pure_callee_first_llm,
         model=args.model,
@@ -8172,7 +8170,6 @@ def main() -> None:
         llm_top_k=args.llm_top_k,
         baseline_path=args.baseline_path,
         verbose=args.verbose,
-        use_return_inference=not args.no_return_inference,
         context_mode=args.context_mode,
         use_static_filling=not args.no_static_filling,
         use_context_compression=not args.no_context_compression,

@@ -40,17 +40,9 @@ GLM_ANTI_REPETITION_PROMPT = """\
 """
 
 MODEL_CONFIGS = {
-    "gpt": {
-        "model":    "openai/openai/gpt-oss-120b",
-        "api_base": os.environ.get("SALT_GPT_API_BASE") or os.environ.get("SALT_API_BASE", "http://localhost:9003/v1"),
-    },
     "gemma": {
         "model":    "openai/google/gemma-4-E4B-it",
         "api_base": os.environ.get("SALT_GEMMA_API_BASE") or os.environ.get("SALT_API_BASE", "http://localhost:9000/v1"),
-    },
-    "qwen": {
-        "model":    "openai/Qwen/Qwen3.6-27B-FP8",
-        "api_base": os.environ.get("SALT_QWEN_API_BASE") or os.environ.get("SALT_API_BASE", "http://localhost:9004/v1"),
     },
     "cerebras-gpt": {
         "model":    "cerebras/gpt-oss-120b",
@@ -67,12 +59,12 @@ MODEL_CONFIGS = {
     "openai-gpt55": {
         "model":    "openai/gpt-5.5",
         "api_base": "",
-    }
+    },
 }
 
-AIDER_MODEL = MODEL_CONFIGS["gpt"]["model"]
-API_BASE    = MODEL_CONFIGS["gpt"]["api_base"]
-API_KEY     = "anything"
+AIDER_MODEL = MODEL_CONFIGS["cerebras-gpt"]["model"]
+API_BASE    = MODEL_CONFIGS["cerebras-gpt"]["api_base"]
+API_KEY     = ""
 API_KEY_ENV = None
 # ========================================
 
@@ -390,12 +382,10 @@ def main() -> None:
     parser.add_argument("--model-name", help="Override the provider-qualified model identifier")
     parser.add_argument("--api-key-env", help="Environment variable holding the API key; never pass a key on the command line")
     parser.add_argument("--output-root", type=Path, help="Root for fresh work copies and logs")
-    parser.add_argument("--model", choices=list(MODEL_CONFIGS.keys()), default="gpt",
-                        help="LLM model preset to use (default: gpt)")
+    parser.add_argument("--model", choices=list(MODEL_CONFIGS.keys()), default="cerebras-gpt",
+                        help="LLM model preset to use (default: cerebras-gpt)")
     parser.add_argument("--run", type=int, default=1, metavar="N",
-                        help="Last experiment run index to execute (default: 1)")
-    parser.add_argument("--start-run", type=int, default=1, metavar="N",
-                        help="First experiment run index to execute (default: 1)")
+                        help="Number of experiment runs to execute (default: 1)")
     parser.add_argument("--start-project", default=None, metavar="REPO",
                         help="Resume starting from this project (skip earlier ones)")
     parser.add_argument("--projects", nargs="+", default=None, metavar="REPO",
@@ -420,18 +410,12 @@ def main() -> None:
                         help="Run static analysis (Pyrefly + backward inference) only, without LLM calls")
     parser.add_argument("--pyrefly-only", dest="pyrefly_only", action="store_true",
                         help="Run raw Pyrefly infer only (no backward inference, postprocessing, or LLM)")
-    parser.add_argument("--static-only-pyrefly", dest="pyrefly_only", action="store_true",
-                        help="Alias for --pyrefly-only")
     parser.add_argument("--pyrefly-params-llm", action="store_true",
                         help="ForwardOnly ablation: raw Pyrefly parameter inference followed by LLM")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
                         help="CalleeFirst ablation: select LLM candidates purely in callee-to-caller order")
     parser.add_argument("--verbose", action="store_true",
                         help="Print per-stage timing logs")
-    parser.add_argument("--no-return-inference", action="store_true",
-                        help="Disable static return-type inference from return statements")
-    parser.add_argument("--project-path", default=None, metavar="PATH",
-                        help="Run the pipeline directly on an arbitrary project directory instead of typybenchdata")
     parser.add_argument("--context-mode", choices=["full", "filtered"], default="full",
                         help="LLM context mode: full=entire file, filtered=same-file pruning")
     parser.add_argument("--temperature", type=float, default=None,
@@ -461,6 +445,7 @@ def main() -> None:
 
     edit_format = "diff" if args.aider_only else "type-annotation"
 
+    args.use_return_inference = True
     if args.aider_only:
         args.no_backward_inference = True
         args.no_pyrefly = True
@@ -469,7 +454,7 @@ def main() -> None:
     if args.pyrefly_params_llm:
         args.no_backward_inference = True
         args.no_pyrefly = False
-        args.no_return_inference = True
+        args.use_return_inference = False
 
     if args.temperature is not None and args.temperature < 0:
         raise SystemExit("--temperature must be >= 0")
@@ -479,13 +464,10 @@ def main() -> None:
         raise SystemExit("--aider-map-tokens must be >= 0")
     if args.frequency_penalty is not None and not -2 <= args.frequency_penalty <= 2:
         raise SystemExit("--frequency-penalty must be between -2 and 2")
+    if args.run < 1:
+        raise SystemExit("--run must be >= 1")
 
-    if args.start_run < 1:
-        raise SystemExit("--start-run must be >= 1")
-    if args.start_run > args.run:
-        raise SystemExit("--start-run must be <= --run")
-
-    for run_id in range(args.start_run, args.run + 1):
+    for run_id in range(1, args.run + 1):
         print(f"\n{'='*60}")
         print(f"[*] Run {run_id} / {args.run}")
         print(f"{'='*60}\n")
@@ -520,7 +502,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
 
     # 0. reset
     if args.reset:
-        if not args.project_path and work_root.exists():
+        if work_root.exists():
             print(f"[reset] 삭제: {work_root}")
             shutil.rmtree(work_root)
         if progress_file.exists():
@@ -530,14 +512,60 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
 
     log_root.mkdir(parents=True, exist_ok=True)
 
-    # --project-path: copy 없이 지정 경로 직접 처리
-    if args.project_path:
-        project_path = Path(args.project_path).expanduser().resolve()
+    allowed_projects = [
+        "pre-commit-hooks", "flake8", "typer", "flask", "pre-commit",
+        "fastapi", "click", "urllib3", "black", "jinja2", "werkzeug",
+        "rich", "private-gpt", "vnpy", "poetry",
+    ]
+    allowed_set = set(args.projects) if args.projects else set(allowed_projects)
+
+    # 1. repo_{src_suffix} 복사 — allowed 프로젝트만 strip/copy
+    print(f"[*] Copying repo_{args.src_suffix} from {SOURCE_ROOT} ({len(allowed_set)} projects)...")
+    copy_typybench(work_root, src_suffix=args.src_suffix, allowed=allowed_set)
+    print("[*] Copy complete.\n")
+
+    # 2. progress 로드
+    progress: dict = {}
+    if progress_file.exists():
+        try:
+            progress = json.loads(progress_file.read_text())
+            print(f"[*] Resuming from progress: {progress_file}")
+        except Exception:
+            pass
+
+    # 3. 코드량 적은 순 정렬
+    projects = sorted(
+        [d for d in work_root.iterdir() if d.is_dir()],
+        key=count_py_lines,
+    )
+
+    skip = args.start_project is not None
+    total_sent = total_received = total_reasoning = total_cached = 0
+    pending: list[tuple] = []
+
+    for project_path in projects:
+        if project_path.name not in allowed_set:
+            continue
+
+        if args.start_project and project_path.name == args.start_project:
+            skip = False
+        if skip:
+            continue
+
+        proj_status = progress.get(project_path.name, {})
+        if proj_status.get("done"):
+            total_sent      += proj_status.get("tokens_sent", 0)
+            total_received  += proj_status.get("tokens_received", 0)
+            total_reasoning += proj_status.get("tokens_reasoning", 0)
+            total_cached    += proj_status.get("tokens_cached", 0)
+            print(f"[~] Already done, skipping: {project_path.name}")
+            continue
+
         proj_log_dir = log_root / project_path.name
         proj_log_dir.mkdir(parents=True, exist_ok=True)
         use_pyrefly = not args.no_pyrefly
         baseline = proj_log_dir / "pyrefly_baseline.json" if use_pyrefly else None
-        pending = [(
+        pending.append((
             project_path, proj_log_dir,
             not args.no_backward_inference,
             use_pyrefly,
@@ -548,7 +576,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             args.verbose,
             args.static_only,
             edit_format,
-            not args.no_return_inference,
+            args.use_return_inference,
             args.context_mode,
             args.pyrefly_params_llm,
             args.pure_callee_first_llm,
@@ -557,84 +585,7 @@ def _run_once(args: Namespace, run_id: int, edit_format: str = "type-annotation"
             args.aider_map_tokens,
             args.frequency_penalty,
             args.aider_prompt_prefix,
-        )]
-        progress: dict = {}
-        total_sent = total_received = total_reasoning = total_cached = 0
-    else:
-        allowed_projects = [
-            "pre-commit-hooks", "flake8", "typer", "flask", "pre-commit",
-            "fastapi", "click", "urllib3", "black", "jinja2", "werkzeug",
-            "rich", "private-gpt", "vnpy", "poetry",
-        ]
-        allowed_set = set(args.projects) if args.projects else set(allowed_projects)
-
-        # 1. repo_{src_suffix} 복사 — allowed 프로젝트만 strip/copy
-        print(f"[*] Copying repo_{args.src_suffix} from {SOURCE_ROOT} ({len(allowed_set)} projects)...")
-        copy_typybench(work_root, src_suffix=args.src_suffix, allowed=allowed_set)
-        print("[*] Copy complete.\n")
-
-        # 2. progress 로드
-        progress: dict = {}
-        if progress_file.exists():
-            try:
-                progress = json.loads(progress_file.read_text())
-                print(f"[*] Resuming from progress: {progress_file}")
-            except Exception:
-                pass
-
-        # 3. 코드량 적은 순 정렬
-        projects = sorted(
-            [d for d in work_root.iterdir() if d.is_dir()],
-            key=count_py_lines,
-        )
-
-        skip = args.start_project is not None
-        total_sent = total_received = total_reasoning = total_cached = 0
-        pending: list[tuple] = []
-
-        for project_path in projects:
-            if project_path.name not in allowed_set:
-                continue
-
-            if args.start_project and project_path.name == args.start_project:
-                skip = False
-            if skip:
-                continue
-
-            proj_status = progress.get(project_path.name, {})
-            if proj_status.get("done"):
-                total_sent      += proj_status.get("tokens_sent", 0)
-                total_received  += proj_status.get("tokens_received", 0)
-                total_reasoning += proj_status.get("tokens_reasoning", 0)
-                total_cached    += proj_status.get("tokens_cached", 0)
-                print(f"[~] Already done, skipping: {project_path.name}")
-                continue
-
-            proj_log_dir = log_root / project_path.name
-            proj_log_dir.mkdir(parents=True, exist_ok=True)
-            use_pyrefly = not args.no_pyrefly
-            baseline = proj_log_dir / "pyrefly_baseline.json" if use_pyrefly else None
-            pending.append((
-                project_path, proj_log_dir,
-                not args.no_backward_inference,
-                use_pyrefly,
-                args.dry_run,
-                args.llm_top_k,
-                args.backward_workers,
-                baseline,
-                args.verbose,
-                args.static_only,
-                edit_format,
-                not args.no_return_inference,
-                args.context_mode,
-                args.pyrefly_params_llm,
-                args.pure_callee_first_llm,
-                args.temperature,
-                args.aider_max_output_tokens,
-                args.aider_map_tokens,
-                args.frequency_penalty,
-                args.aider_prompt_prefix,
-            ))
+        ))
 
     print(f"\n[*] {len(pending)} projects to process\n")
 
