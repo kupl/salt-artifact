@@ -87,7 +87,7 @@ def test_format_static_hints_skips_already_annotated_params() -> None:
     assert "y: candidate type int" in rendered
 
 
-def test_format_static_hints_includes_node_param() -> None:
+def test_format_static_hints_excludes_static_excluded_node_param() -> None:
     score = FunctionScore(
         path=ProjectPath("black.nodes", "Visitor.visit"),
         cascade_count=0,
@@ -113,7 +113,7 @@ def test_format_static_hints_includes_node_param() -> None:
 
     rendered = _format_static_hints(score)
 
-    assert "node: candidate type Node" in rendered
+    assert "node: candidate type Node" not in rendered
     assert "mode: candidate type Mode" in rendered
 
 
