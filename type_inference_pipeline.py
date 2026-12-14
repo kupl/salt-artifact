@@ -145,14 +145,6 @@ def _is_stub_smalls(smalls: Sequence[BaseSmallStatement]) -> bool:
     return True
 
 
-def _is_dataclass(elem: object) -> bool:
-    """PythonClass가 @dataclass 데코레이터를 가지는지 확인."""
-    from usage_analysis import PythonClass
-    if not isinstance(elem, PythonClass):
-        return False
-    return _classdef_is_dataclass(elem.tree)
-
-
 def _classdef_is_dataclass(classdef: cst.ClassDef) -> bool:
     """CST ClassDef 노드에 @dataclass 데코레이터가 있는지 확인."""
     for dec in classdef.decorators:
