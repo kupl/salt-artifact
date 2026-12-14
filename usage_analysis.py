@@ -23,7 +23,7 @@ from libcst._nodes.expression import Annotation
 import copy
 import ast
 import enum
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from functools import cache, cached_property, lru_cache
 from pathlib import Path
 from typing import (
@@ -1334,92 +1334,6 @@ def is_access_chain(node: cst.CSTNode) -> bool:
             return True
         case _:
             return False
-
-
-@dataclass
-class ClassNamespace:
-    all_elems: set[str] = field(default_factory=set)
-    declared_elems: set[str] = field(default_factory=set)
-
-
-def mask_assign_type(node: cst.AnnAssign) -> cst.Assign | cst.AnnAssign:
-    if node.value is not None:
-        return cst.Assign([cst.AssignTarget(node.target)], node.value)
-    else:
-        return node
-
-
-class StubGenerator(cst.CSTTransformer):
-    OMIT = cst.SimpleStatementSuite([cst.Expr(cst.Ellipsis())])
-
-    def __init__(self) -> None:
-        self.ns_stack: list[ClassNamespace] = []
-        self.nest_level = 0
-
-    def register_elem(self, name: str, declared: bool) -> None:
-        if self.ns_stack:
-            s = self.ns_stack[-1]
-            s.all_elems.add(name)
-            if declared:
-                s.declared_elems.add(name)
-
-    def visit_ClassDef(self, node: cst.ClassDef) -> None:
-        self.nest_level += 1
-        self.ns_stack.append(ClassNamespace())
-
-    def leave_ClassDef(self, node, updated: cst.ClassDef) -> ClassDef:
-        s = self.ns_stack.pop()
-        to_declare = s.all_elems.difference(s.declared_elems)
-        if to_declare:
-            more_stmts = [cst.parse_statement(f"{n}: ...") for n in to_declare]
-            new_stmts = list(updated.body.body) + more_stmts
-            updated = updated.with_changes(
-                body=updated.body.with_changes(body=new_stmts)
-            )
-        self.nest_level -= 1
-        return updated
-
-    def visit_FunctionDef(self, node) -> None:
-        self.nest_level += 1
-
-    def leave_FunctionDef(self, node, updated: cst.FunctionDef) -> FunctionDef:
-        self.register_elem(updated.name.value, True)
-        self.nest_level -= 1
-        return updated.with_changes(body=StubGenerator.OMIT, returns=None)
-
-    def leave_Annotation(self, node, updated: cst.Annotation) -> Annotation:
-        return updated.with_changes(annotation=cst.Ellipsis())
-
-    def leave_Param(self, node, updated: cst.Param) -> Param:
-        if updated.default is not None:
-            updated = updated.with_changes(default=cst.Ellipsis())
-        return updated.with_changes(annotation=None)
-
-    def leave_AnnAssign(self, node, updated: cst.AnnAssign) -> AnnAssign | Assign:
-        if self.nest_level > 0 and updated.value is not None:
-            updated = updated.with_changes(value=cst.Ellipsis())
-        return mask_assign_type(updated)
-
-    def leave_Assign(self, node, updated: cst.AnnAssign) -> AnnAssign:
-        if self.nest_level == 0:
-            return updated
-        return updated.with_changes(value=cst.Ellipsis())
-
-    def leave_Attribute(self, node, updated: cst.Assign) -> Assign:
-        match updated:
-            case cst.Attribute(
-                value=cst.Name(value="self"),
-                attr=cst.Name(value=elem_name),
-            ):
-                self.register_elem(elem_name, False)
-        return updated
-
-    def leave_Decorator(self, node, updated: cst.Decorator) -> Decorator:
-        match updated.decorator:
-            case cst.Call(func=f):
-                new_call = cst.Call(f, [cst.Arg(cst.Ellipsis())])
-                updated = updated.with_changes(decorator=new_call)
-        return updated
 
 
 class EmptyLineRemove(cst.CSTTransformer):
