@@ -26,6 +26,10 @@ from pathlib import Path
 # ================= 설정 =================
 HOME        = Path.home()
 PROJECT_ROOT = Path(__file__).parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+from llm_config import load_dotenv_if_present
+load_dotenv_if_present(PROJECT_ROOT)
 SOURCE_ROOT = Path(os.environ.get("TYPYBENCH_ROOT", HOME / "typybenchdata")).expanduser().resolve()
 
 GLM_ANTI_REPETITION_PROMPT = """\
@@ -38,15 +42,15 @@ GLM_ANTI_REPETITION_PROMPT = """\
 MODEL_CONFIGS = {
     "gpt": {
         "model":    "openai/openai/gpt-oss-120b",
-        "api_base": os.environ.get("SALT_GPT_API_BASE", "http://localhost:9003/v1"),
+        "api_base": os.environ.get("SALT_GPT_API_BASE") or os.environ.get("SALT_API_BASE", "http://localhost:9003/v1"),
     },
     "gemma": {
         "model":    "openai/google/gemma-4-E4B-it",
-        "api_base": os.environ.get("SALT_GEMMA_API_BASE", "http://localhost:9000/v1"),
+        "api_base": os.environ.get("SALT_GEMMA_API_BASE") or os.environ.get("SALT_API_BASE", "http://localhost:9000/v1"),
     },
     "qwen": {
         "model":    "openai/Qwen/Qwen3.6-27B-FP8",
-        "api_base": os.environ.get("SALT_QWEN_API_BASE", "http://localhost:9004/v1"),
+        "api_base": os.environ.get("SALT_QWEN_API_BASE") or os.environ.get("SALT_API_BASE", "http://localhost:9004/v1"),
     },
     "cerebras-gpt": {
         "model":    "cerebras/gpt-oss-120b",
@@ -63,7 +67,6 @@ MODEL_CONFIGS = {
     "openai-gpt55": {
         "model":    "openai/gpt-5.5",
         "api_base": "",
-        "api_key_env": "OPENAI_API_KEY",
     }
 }
 
@@ -83,7 +86,7 @@ EXCLUDE_DIRS = {"venv", ".venv", "__pycache__", "build", "dist"}
 def count_py_lines(project_path: Path) -> int:
     total = 0
     for f in project_path.rglob("*.py"):
-        if any(part in f.parts for part in EXCLUDE_DIRS):
+        if any(part in f.relative_to(project_path).parts for part in EXCLUDE_DIRS):
             continue
         try:
             total += sum(1 for _ in f.open(encoding="utf-8", errors="ignore"))
@@ -201,20 +204,22 @@ def _sample_target_files(project: str, src_suffix: str) -> set[str] | None:
 # ──────────────────────────────────────────────
 
 def _load_pipeline(require_api_key: bool = True):
-    """run_type_inference 모듈을 HOME에서 로드하고 API 설정을 주입."""
+    """Load run_type_inference and apply unified LLM endpoint/key configuration."""
     _proj_root = str(Path(__file__).parent.parent)
     if _proj_root not in sys.path:
         sys.path.insert(0, _proj_root)
     import run_type_inference as rti
-    # 이 스크립트의 API 설정으로 override
-    rti.API_BASE = API_BASE
-    if API_KEY_ENV:
-        key = os.environ.get(API_KEY_ENV)
-        if not key and require_api_key:
-            raise RuntimeError(f"{API_KEY_ENV} is not set")
-        rti.API_KEY = key or API_KEY
-    else:
-        rti.API_KEY = API_KEY
+    from llm_config import resolve_llm_config
+
+    llm_cfg = resolve_llm_config(
+        AIDER_MODEL,
+        api_base=API_BASE,
+        api_key_env=API_KEY_ENV,
+        require_api_key=require_api_key,
+    )
+    rti.API_BASE = llm_cfg.api_base
+    rti.API_KEY = llm_cfg.api_key
+    rti.API_KEY_TARGET_ENV = llm_cfg.target_env_var
     return rti
 
 
@@ -403,83 +408,81 @@ def main() -> None:
     parser.add_argument("--api-key-env", help="Environment variable holding the API key; never pass a key on the command line")
     parser.add_argument("--output-root", type=Path, help="Root for fresh work copies and logs")
     parser.add_argument("--model", choices=list(MODEL_CONFIGS.keys()), default="gpt",
-                        help="사용할 LLM 모델 선택 (기본: gpt)")
+                        help="LLM model preset to use (default: gpt)")
     parser.add_argument("--run", type=int, default=1, metavar="N",
-                        help="마지막 실험 회차 번호 (기본: 1)")
+                        help="Last experiment run index to execute (default: 1)")
     parser.add_argument("--start-run", type=int, default=1, metavar="N",
-                        help="이 실험 회차부터 시작 (기본: 1)")
+                        help="First experiment run index to execute (default: 1)")
     parser.add_argument("--start-project", default=None, metavar="REPO",
-                        help="이 프로젝트부터 시작 (이전은 skip)")
+                        help="Resume starting from this project (skip earlier ones)")
     parser.add_argument("--projects", nargs="+", default=None, metavar="REPO",
-                        help="실행할 프로젝트 이름 목록 (예: --projects flake8 flask)")
+                        help="Project names to run (e.g., --projects flake8 flask)")
     parser.add_argument("--no-backward-inference", action="store_true",
-                        help="backward inference 비활성화")
+                        help="Disable backward type inference")
     parser.add_argument("--no-pyrefly", action="store_true",
-                        help="pyrefly 비활성화")
+                        help="Disable Pyrefly inference")
     parser.add_argument("--dry-run", action="store_true",
-                        help="파일을 실제로 수정하지 않고 동작만 확인")
+                        help="Run discovery and planning without modifying files or calling LLMs")
     parser.add_argument("--llm-top-k", type=int, default=None,
-                        help="라운드마다 LLM에 넘길 후보 함수 수 (default: 프로젝트 함수 수의 5%%)")
+                        help="Candidate functions per LLM round (default: 5%% of project functions)")
     parser.add_argument("--backward-workers", type=int, default=8,
-                        help="backward inference 병렬 worker 수")
+                        help="Parallel worker processes for backward inference (default: 8)")
     parser.add_argument("--src-suffix", default="stripped",
-                        help="복사 원본 디렉토리 이름: repo_{suffix} (기본: stripped)")
+                        help="Input repository suffix repo_{suffix} to copy (default: stripped)")
     parser.add_argument("--reset", action="store_true",
-                        help="작업 디렉토리와 progress를 초기화하고 처음부터 재실행")
+                        help="Reset working copies and progress and restart from scratch")
     parser.add_argument("--aider-only", action="store_true",
-                        help="backward inference / pyrefly 없이 aider만 사용 (별도 디렉토리에 저장)")
+                        help="Run Aider baseline without Pyrefly or backward inference")
     parser.add_argument("--static-only", action="store_true",
-                        help="LLM 없이 정적분석(pyrefly + backward)만 실행 (별도 디렉토리에 저장)")
+                        help="Run static analysis (Pyrefly + backward inference) only, without LLM calls")
     parser.add_argument("--pyrefly-only", dest="pyrefly_only", action="store_true",
-                        help="raw pyrefly infer만 실행, backward/후처리/LLM 없음 (별도 디렉토리에 저장)")
+                        help="Run raw Pyrefly infer only (no backward inference, postprocessing, or LLM)")
     parser.add_argument("--static-only-pyrefly", dest="pyrefly_only", action="store_true",
-                        help="--pyrefly-only alias: raw pyrefly infer만 실행")
+                        help="Alias for --pyrefly-only")
     parser.add_argument("--pyrefly-params-llm", action="store_true",
-                        help="parameter 포함 raw pyrefly infer 후 LLM 실행, backward/후처리/return 정적추론 없음")
+                        help="ForwardOnly ablation: raw Pyrefly parameter inference followed by LLM")
     parser.add_argument("--callee-first-llm", action="store_true",
-                        help="impact 우선 후 동률에서 callee→caller 순서로 LLM 후보 처리")
+                        help="Select LLM candidates by impact, breaking ties in callee-to-caller order")
     parser.add_argument("--pure-callee-first-llm", action="store_true",
-                        help="impact/richness 없이 callee→caller 순서만으로 LLM 후보 처리")
+                        help="CalleeFirst ablation: select LLM candidates purely in callee-to-caller order")
     parser.add_argument("--direct-llm", action="store_true",
-                        help="aider subprocess 없이 chat completion API를 직접 호출해 signature만 적용")
+                        help="Call the chat completion API directly without Aider")
     parser.add_argument("--no-pyrefly-validation", action="store_true",
-                        help="pyrefly baseline validation 비활성화 (pyrefly는 유지)")
+                        help="Disable Pyrefly baseline error validation (keeps Pyrefly inference)")
     parser.add_argument("--verbose", action="store_true",
-                        help="단계별 타이밍 로그 출력")
+                        help="Print per-stage timing logs")
     parser.add_argument("--llm-hints", dest="llm_hints", action="store_true", default=True,
-                        help="backward inference 힌트를 LLM 프롬프트에 포함 (기본: 활성)")
+                        help="Include static backward-inference hints in LLM prompts (default: enabled)")
     parser.add_argument("--no-llm-hints", dest="llm_hints", action="store_false",
-                        help="backward inference 힌트를 LLM 프롬프트에서 제외")
+                        help="Exclude static backward-inference hints from LLM prompts")
     parser.add_argument("--no-return-inference", action="store_true",
-                        help="return 문 분석 기반 return type 정적 추론 비활성화")
+                        help="Disable static return-type inference from return statements")
     parser.add_argument("--type-check-fix", action="store_true",
-                        help="수렴 후 bad-argument-type 에러 LLM 수정 단계 활성화 (기본: 비활성)")
+                        help="Enable post-convergence LLM repair for bad-argument-type errors (default: disabled)")
     parser.add_argument("--no-llm-typecheck-revert", action="store_true",
-                        help="LLM annotation 직후 pyrefly 새 에러 검증/revert 비활성화")
+                        help="Disable immediate Pyrefly error check/revert after LLM annotations")
     parser.add_argument("--no-lca-collapse", action="store_true",
-                        help="isinstance union을 MRO 기반 LCA로 축약하는 기능 비활성화 "
-                             "(예: ast.Constant | ast.Delete → ast.AST)")
+                        help="Disable MRO-based LCA collapsing for isinstance unions (e.g., ast.Constant | ast.Delete -> ast.AST)")
     parser.add_argument("--no-strip-bad-sum", action="store_true",
-                        help="pyrefly가 sum(iterable, non_int_start)에서 잘못 추론한 "
-                             "-> int return annotation 제거 기능 비활성화")
+                        help="Disable stripping erroneous -> int return annotations inferred by Pyrefly for sum()")
     parser.add_argument("--project-path", default=None, metavar="PATH",
-                        help="typybenchdata 대신 지정한 디렉토리에 직접 파이프라인 실행")
+                        help="Run the pipeline directly on an arbitrary project directory instead of typybenchdata")
     parser.add_argument("--context-mode", choices=["full", "filtered", "project-filtered"], default="full",
-                        help="LLM 컨텍스트 모드: full=전체 파일, filtered=같은 파일 pruning, project-filtered=외부 caller/callee 포함")
+                        help="LLM context mode: full=entire file, filtered=same-file pruning, project-filtered=include cross-file snippets")
     parser.add_argument("--temperature", type=float, default=None,
-                        help="aider model settings로 전달할 temperature")
+                        help="Temperature passed to Aider model settings")
     parser.add_argument("--aider-max-output-tokens", type=int, default=None, metavar="N",
-                        help="aider model settings extra_params.max_tokens로 전달할 output token cap")
+                        help="Output token cap passed via Aider extra_params.max_tokens")
     parser.add_argument("--aider-map-tokens", type=int, default=None, metavar="N",
-                        help="aider --map-tokens 값 override")
+                        help="Override Aider --map-tokens budget")
     parser.add_argument("--frequency-penalty", type=float, default=None,
-                        help="aider model settings extra_params.frequency_penalty로 전달")
+                        help="Frequency penalty passed via Aider extra_params.frequency_penalty")
     parser.add_argument("--reasoning-effort", choices=["low", "medium", "high"], default=None,
-                        help="aider에 전달할 reasoning effort (지원 모델에서만 사용)")
+                        help="Reasoning effort passed to Aider for supported models")
     parser.add_argument("--thinking-tokens", type=int, default=None,
-                        help="aider에 전달할 thinking token budget (지원 모델에서만 사용)")
+                        help="Thinking token budget passed to Aider for supported models")
     parser.add_argument("--no-check-model-accepts-settings", action="store_true",
-                        help="aider 모델 메타데이터가 reasoning 설정 지원 여부를 몰라도 옵션 전달")
+                        help="Forward reasoning settings even if Aider metadata does not declare support")
     args = parser.parse_args()
 
     global AIDER_MODEL, API_BASE, API_KEY_ENV
